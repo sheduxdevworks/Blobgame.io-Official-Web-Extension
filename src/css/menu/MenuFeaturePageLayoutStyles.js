@@ -1,177 +1,196 @@
 export function buildMenuPageLayoutCss({ className, hiddenClass, toolbarClass }) {
+  const h = 'html.' + className;
   return `
-html.${className} .social {
+${h} .social,
+${h} .${hiddenClass} {
   display: none !important;
 }
 
-html.${className} .${hiddenClass} {
-  display: none !important;
-}
-
-html.${className} footer.footer {
+${h} footer.footer {
   display: block !important;
   min-height: 150px !important;
   visibility: hidden !important;
   pointer-events: none !important;
 }
 
-html.${className} footer.footer * {
+${h} footer.footer * {
   visibility: hidden !important;
   pointer-events: none !important;
 }
 
-html.${className} .blobio-main-menu-align-target {
+${h} .blobio-main-menu-align-target {
   transform: translateX(-40px) !important;
-  transition: transform 160ms ease;
+  transition: transform 160ms var(--blobio-ease);
 }
 
-html.${className} .aside.aside-2 {
+${h} .aside.aside-2 {
   max-width: 260px !important;
   padding: 8px !important;
+  font-family: var(--blobio-font) !important;
   font-size: 12px !important;
-  line-height: 1.25 !important;
+  line-height: 1.35 !important;
+  color: var(--blobio-fg-muted) !important;
 }
 
-html.${className} .aside.aside-2 h1,
-html.${className} .aside.aside-2 h2,
-html.${className} .aside.aside-2 h3,
-html.${className} .aside.aside-2 h4 {
+${h} .aside.aside-2 h1,
+${h} .aside.aside-2 h2,
+${h} .aside.aside-2 h3,
+${h} .aside.aside-2 h4 {
   margin: 0 0 6px !important;
+  color: var(--blobio-fg) !important;
   font-size: 13px !important;
-  line-height: 1.1 !important;
+  font-weight: 600 !important;
+  line-height: 1.2 !important;
 }
 
-html.${className} .history-wrapper {
+${h} .history-wrapper {
   max-height: 158px !important;
   overflow: auto !important;
-  padding: 6px !important;
-  border: 1px solid rgba(112, 255, 150, 0.24) !important;
-  border-radius: 8px !important;
-  background: rgba(0, 20, 12, 0.36) !important;
+  padding: 8px !important;
+  border: 1px solid var(--blobio-border) !important;
+  border-radius: var(--blobio-radius) !important;
+  background: var(--blobio-card) !important;
 }
 
-html.${className} img.inputs-background-img {
+${h} img.inputs-background-img {
   display: none !important;
 }
 
-html.${className} .inputs-container input,
-html.${className} .inputs-container .choose-skin-btn,
-html.${className} .inputs-container button,
-html.${className} #game-wrapper .custom-select,
-html.${className} .progress-bar,
-html.${className} .progress-bar-title {
-  border: 1px solid rgba(142, 255, 174, 0.42) !important;
-  border-radius: 8px !important;
-  background-color: rgba(3, 28, 17, 0.46) !important;
-  box-shadow: 0 0 13px rgba(79, 255, 130, 0.24), inset 0 0 10px rgba(79, 255, 130, 0.12) !important;
-}
-
-html.${className} .inputs-container input,
-html.${className} .inputs-container .choose-skin-btn,
-html.${className} .inputs-container button,
-html.${className} #game-wrapper .custom-select-display,
-html.${className} #game-wrapper .custom-select-option,
-html.${className} .progress-bar,
-html.${className} .progress-bar-title {
-  color: #dfffe6 !important;
+/* controls */
+${h} .inputs-container input,
+${h} .inputs-container .choose-skin-btn,
+${h} .inputs-container button,
+${h} #game-wrapper .custom-select,
+${h} .progress-bar,
+${h} .progress-bar-title {
+  box-sizing: border-box !important;
+  border: 1px solid var(--blobio-border) !important;
+  border-radius: var(--blobio-radius) !important;
+  background-color: var(--blobio-card) !important;
+  background-image: none !important;
+  box-shadow: none !important;
+  color: var(--blobio-fg) !important;
   fill: currentColor !important;
-  font-weight: 700 !important;
-  text-shadow: 0 0 6px rgba(118, 255, 154, 0.62) !important;
+  font-family: var(--blobio-font) !important;
+  font-weight: 500 !important;
+  text-shadow: none !important;
+  transition: border-color 140ms var(--blobio-ease), background-color 140ms var(--blobio-ease) !important;
 }
 
-html.${className} #game-wrapper .custom-select-display {
-  background: rgba(3, 28, 17, 0.46) !important;
+${h} .inputs-container input:hover,
+${h} .inputs-container .choose-skin-btn:hover,
+${h} .inputs-container button:hover,
+${h} #game-wrapper .custom-select:hover {
+  border-color: var(--blobio-border-strong) !important;
+  background-color: var(--blobio-muted) !important;
 }
 
-html.${className} #game-wrapper .custom-select {
-  position: relative !important;
+${h} .inputs-container input:focus-visible,
+${h} .inputs-container button:focus-visible,
+${h} #game-wrapper .custom-select:focus-within {
+  outline: 2px solid var(--blobio-ring) !important;
+  outline-offset: 2px !important;
 }
 
-html.${className} #game-wrapper .blobio-menu-layered-select {
-  z-index: 6 !important;
+${h} #game-wrapper .custom-select-display,
+${h} #game-wrapper .custom-select-option {
+  color: var(--blobio-fg) !important;
+  font-family: var(--blobio-font) !important;
+  font-weight: 500 !important;
+  text-shadow: none !important;
 }
 
-html.${className} app-settings .blobio-menu-layered-select,
-html.${className} app-skins .blobio-menu-layered-select,
-html.${className} app-profile .blobio-menu-layered-select,
-html.${className} app-shop .blobio-menu-layered-select {
-  z-index: auto !important;
-}
-
-html.${className} #game-wrapper .custom-select-option {
-  background: rgba(3, 44, 23, 0.78) !important;
-}
-
-html.${className} .progress-bar {
-  border: 1px solid rgba(142, 255, 174, 0.38) !important;
-  background-color: rgba(3, 44, 23, 0.46) !important;
-  box-shadow: 0 0 14px rgba(79, 255, 130, 0.24), inset 0 0 10px rgba(79, 255, 130, 0.12) !important;
-}
-
-html.${className} .progress-bar-title {
+${h} #game-wrapper .custom-select-display {
   background: transparent !important;
 }
 
-html.${className} #game-wrapper .custom-select-options {
-  position: absolute !important;
-  border: 1px solid rgba(142, 255, 174, 0.42) !important;
-  border-radius: 8px !important;
-  background: rgba(3, 44, 23, 0.92) !important;
-  box-shadow: 0 0 13px rgba(79, 255, 130, 0.24), inset 0 0 10px rgba(79, 255, 130, 0.12) !important;
+${h} #game-wrapper .custom-select {
+  position: relative !important;
 }
 
-html.${className} #game-wrapper .blobio-menu-layered-select .custom-select-options {
+${h} #game-wrapper .blobio-menu-layered-select {
+  z-index: 6 !important;
+}
+
+${h} app-settings .blobio-menu-layered-select,
+${h} app-skins .blobio-menu-layered-select,
+${h} app-profile .blobio-menu-layered-select,
+${h} app-shop .blobio-menu-layered-select {
+  z-index: auto !important;
+}
+
+${h} .progress-bar-title {
+  background: transparent !important;
+  border-color: transparent !important;
+}
+
+${h} #game-wrapper .custom-select-options {
+  position: absolute !important;
+  overflow: hidden !important;
+  border: 1px solid var(--blobio-border) !important;
+  border-radius: var(--blobio-radius) !important;
+  background: var(--blobio-popover) !important;
+  box-shadow: var(--blobio-shadow) !important;
+}
+
+${h} #game-wrapper .custom-select-option {
+  background: transparent !important;
+}
+
+${h} #game-wrapper .blobio-menu-layered-select .custom-select-options {
   z-index: 7 !important;
 }
 
-html.${className} #game-wrapper .custom-select-option.selected,
-html.${className} #game-wrapper .custom-select-option:hover {
-  background: rgba(10, 69, 35, 0.7) !important;
+${h} #game-wrapper .custom-select-option.selected,
+${h} #game-wrapper .custom-select-option:hover {
+  background: var(--blobio-accent) !important;
 }
 
-html.${className} #ip-container {
+${h} #ip-container {
   position: relative !important;
   z-index: 5 !important;
 }
 
-html.${className} app-settings,
-html.${className} app-skins,
-html.${className} app-shop,
-html.${className} .modal,
-html.${className} .popup,
-html.${className} .dialog,
-html.${className} .cdk-overlay-container {
+${h} app-settings,
+${h} app-skins,
+${h} app-shop,
+${h} .modal,
+${h} .popup,
+${h} .dialog,
+${h} .cdk-overlay-container {
   position: relative !important;
   z-index: 900 !important;
 }
 
-html.${className} app-settings *,
-html.${className} app-skins *,
-html.${className} app-profile *,
-html.${className} app-shop * {
+${h} app-settings *,
+${h} app-skins *,
+${h} app-profile *,
+${h} app-shop * {
   isolation: auto;
 }
 
-html.${className} app-settings .custom-select-options,
-html.${className} app-skins .custom-select-options,
-html.${className} app-profile .custom-select-options,
-html.${className} app-shop .custom-select-options {
+${h} app-settings .custom-select-options,
+${h} app-skins .custom-select-options,
+${h} app-profile .custom-select-options,
+${h} app-shop .custom-select-options {
   z-index: 901 !important;
 }
 
-html.${className} #profile-modal {
+/* profile modal */
+${h} #profile-modal {
   z-index: 900 !important;
   box-sizing: border-box !important;
   overflow: visible !important;
-  border: 2px solid rgba(142, 255, 174, 0.64) !important;
-  outline: 1px solid rgba(213, 255, 224, 0.36) !important;
-  outline-offset: 2px !important;
-  border-radius: 12px !important;
-  background: linear-gradient(145deg, rgba(3, 31, 19, 0.94), rgba(1, 10, 7, 0.94)) !important;
-  box-shadow: inset 0 0 24px rgba(79, 255, 130, 0.14), 0 0 25px rgba(79, 255, 130, 0.36), 0 0 7px rgba(194, 255, 210, 0.42) !important;
+  border: 1px solid var(--blobio-border) !important;
+  outline: 0 !important;
+  border-radius: var(--blobio-radius-lg) !important;
+  background: var(--blobio-bg) !important;
+  box-shadow: var(--blobio-shadow) !important;
+  color: var(--blobio-fg) !important;
+  font-family: var(--blobio-font) !important;
 }
 
-html.${className} #profile-modal app-profile {
+${h} #profile-modal app-profile {
   display: flex !important;
   box-sizing: border-box !important;
   width: 100% !important;
@@ -183,109 +202,111 @@ html.${className} #profile-modal app-profile {
   box-shadow: none !important;
 }
 
-html.${className} #profile-modal .profile-records {
+${h} #profile-modal .profile-records {
   flex: 1 1 390px !important;
   min-width: 390px !important;
   box-sizing: border-box !important;
 }
 
-html.${className} #profile-modal .profile-records-title,
-html.${className} #profile-modal .profile-records-list,
-html.${className} #profile-modal .profile-records-list table {
+${h} #profile-modal .profile-records-title,
+${h} #profile-modal .profile-records-list,
+${h} #profile-modal .profile-records-list table {
   width: 100% !important;
   box-sizing: border-box !important;
 }
 
-html.${className} #profile-modal .profile-records-title-userid,
-html.${className} #profile-modal .profile-records-title-text,
-html.${className} #profile-modal .profile-records-list th,
-html.${className} #profile-modal .profile-records-list td {
+${h} #profile-modal .profile-records-title-userid,
+${h} #profile-modal .profile-records-title-text,
+${h} #profile-modal .profile-records-list th,
+${h} #profile-modal .profile-records-list td {
   white-space: nowrap !important;
 }
 
-html.${className} #profile-modal .profile-records-list table {
+${h} #profile-modal .profile-records-list table {
   table-layout: auto !important;
   border-collapse: collapse !important;
 }
 
-html.${className} #profile-modal .profile-records-list th:first-child,
-html.${className} #profile-modal .profile-records-list td:first-child {
+${h} #profile-modal .profile-records-list th:first-child,
+${h} #profile-modal .profile-records-list td:first-child {
   width: 48% !important;
   text-align: left !important;
 }
 
-html.${className} #profile-modal .profile-records-list .rtd {
+${h} #profile-modal .profile-records-list .rtd {
   min-width: 92px !important;
   text-align: right !important;
 }
 
 @media (max-width: 740px) {
-  html.${className} #profile-modal app-profile {
+  ${h} #profile-modal app-profile {
     min-width: calc(100vw - 20px) !important;
   }
 
-  html.${className} #profile-modal .profile-records {
+  ${h} #profile-modal .profile-records {
     min-width: 0 !important;
   }
 }
 
-html.${className} #ip-container table {
+${h} #ip-container table {
   padding: 2px 8px !important;
-  border: 1px solid rgba(142, 255, 174, 0.58) !important;
-  border-radius: 9px !important;
-  background: rgba(3, 44, 23, 0.48) !important;
-  box-shadow: 0 0 16px rgba(79, 255, 130, 0.26), inset 0 0 10px rgba(79, 255, 130, 0.12) !important;
+  border: 1px solid var(--blobio-border) !important;
+  border-radius: var(--blobio-radius) !important;
+  background: var(--blobio-card) !important;
+  box-shadow: none !important;
 }
 
-html.${className} #ip-container td {
-  color: #dfffe6 !important;
-  font-weight: 700 !important;
-  text-shadow: 0 0 6px rgba(118, 255, 154, 0.58) !important;
+${h} #ip-container td {
+  color: var(--blobio-fg-muted) !important;
+  font-family: var(--blobio-font) !important;
+  font-weight: 500 !important;
+  text-shadow: none !important;
 }
 
-html.${className} #custom-host-input {
+${h} #custom-host-input {
   height: 24px !important;
-  border: 1px solid rgba(142, 255, 174, 0.48) !important;
-  border-radius: 6px !important;
-  background: rgba(0, 0, 0, 0.62) !important;
-  color: #effff1 !important;
-  font-weight: 700 !important;
+  border: 1px solid var(--blobio-border) !important;
+  border-radius: var(--blobio-radius-sm) !important;
+  background: var(--blobio-bg) !important;
+  color: var(--blobio-fg) !important;
+  font-family: var(--blobio-mono) !important;
+  font-weight: 500 !important;
   text-align: center !important;
-  text-shadow: 0 0 6px rgba(118, 255, 154, 0.72) !important;
-  box-shadow: inset 0 0 8px rgba(79, 255, 130, 0.18) !important;
+  text-shadow: none !important;
+  box-shadow: none !important;
 }
 
-html.${className} .fleft.username {
+/* username: plain text, subtle wave */
+${h} .fleft.username {
   position: relative !important;
   color: transparent !important;
   text-shadow: none !important;
   white-space: nowrap !important;
 }
 
-html.${className} .fleft.username .blobio-username-animated {
+${h} .fleft.username .blobio-username-animated {
   position: absolute;
   top: 0;
   left: 0;
   display: inline-flex;
-  color: #dfffe6;
+  color: var(--blobio-fg);
+  font-family: var(--blobio-font);
+  font-weight: 600;
   line-height: inherit;
   white-space: nowrap;
   pointer-events: none;
-  text-shadow: 0 0 7px rgba(118, 255, 154, 0.72);
 }
 
-html.${className} .fleft.username .blobio-username-animated .blobio-username-letter {
+${h} .fleft.username .blobio-username-animated .blobio-username-letter {
   display: inline-block;
-  color: #dfffe6;
+  color: var(--blobio-fg);
   transform-origin: center bottom;
-  text-shadow: 0 0 7px rgba(118, 255, 154, 0.72);
   animation-name: blobio-username-letter-wave, blobio-username-all-glow;
   animation-duration: var(--blobio-username-duration, 5200ms), var(--blobio-username-duration, 5200ms);
   animation-timing-function: ease-in-out, ease-in-out;
   animation-iteration-count: infinite, infinite;
   animation-delay: var(--blobio-letter-delay, 0ms), var(--blobio-username-glow-delay, 0ms);
-  will-change: transform, text-shadow, color;
+  will-change: transform, color;
 }
-
 `;
 }

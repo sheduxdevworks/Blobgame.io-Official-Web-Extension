@@ -75,7 +75,7 @@ export class BackgroundFeature {
 html.${this.className},
 body.${this.className} {
   min-height: 100%;
-  background-color: #050607 !important;
+  background-color: #09090b !important;
   background-image: none !important;
 }
 
@@ -94,22 +94,11 @@ html.${this.className} body::after {
   inset: 0;
   z-index: -1;
   pointer-events: none;
-  background-image: url("${this.backgroundUrl}");
+  background-image: linear-gradient(rgba(9, 9, 11, 0.8), rgba(9, 9, 11, 0.8)), url("${this.backgroundUrl}");
   background-position: center;
   background-repeat: no-repeat;
   background-size: cover;
   transform: translateZ(0);
-}
-
-html.${this.className} body::before {
-  content: "";
-  position: fixed;
-  inset: 10px;
-  z-index: 2147483000;
-  pointer-events: none;
-  border: 1px solid rgba(142, 255, 174, 0.42);
-  border-radius: 10px;
-  box-shadow: inset 0 0 22px rgba(76, 255, 128, 0.34), 0 0 18px rgba(76, 255, 128, 0.2);
 }
 `.trim();
   }

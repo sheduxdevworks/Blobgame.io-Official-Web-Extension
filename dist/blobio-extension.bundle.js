@@ -9409,7 +9409,7 @@ html.blobio-fps-saver-toast-lite .swal2-hide {
 html.${this.className},
 body.${this.className} {
   min-height: 100%;
-  background-color: #050607 !important;
+  background-color: #09090b !important;
   background-image: none !important;
 }
 
@@ -9428,22 +9428,11 @@ html.${this.className} body::after {
   inset: 0;
   z-index: -1;
   pointer-events: none;
-  background-image: url("${this.backgroundUrl}");
+  background-image: linear-gradient(rgba(9, 9, 11, 0.8), rgba(9, 9, 11, 0.8)), url("${this.backgroundUrl}");
   background-position: center;
   background-repeat: no-repeat;
   background-size: cover;
   transform: translateZ(0);
-}
-
-html.${this.className} body::before {
-  content: "";
-  position: fixed;
-  inset: 10px;
-  z-index: 2147483000;
-  pointer-events: none;
-  border: 1px solid rgba(142, 255, 174, 0.42);
-  border-radius: 10px;
-  box-shadow: inset 0 0 22px rgba(76, 255, 128, 0.34), 0 0 18px rgba(76, 255, 128, 0.2);
 }
 `.trim();
     }
@@ -11361,33 +11350,14 @@ html.${this.className} body::before {
   var TASK_COMPLETED_CSS = `
 .blobio-task-completed {
   width: fit-content;
-  padding: 2px 7px;
-  border: 1px solid rgba(156, 255, 183, .86);
+  padding: 2px 8px;
+  border: 1px solid var(--blobio-border-strong);
   border-radius: 999px;
-  background: rgba(67, 229, 111, .24);
-  color: #c8ffd7;
-  font-size: 9px;
-  font-weight: 900;
-  letter-spacing: .09em;
-  box-shadow: 0 0 9px rgba(77, 255, 133, .42);
-  animation: blobio-task-completed-pulse 2.2s ease-in-out infinite;
-  animation-play-state: paused;
-}
-
-.blobio-menu-panel.is-open .blobio-task-completed,
-.blobio-chat-settings-panel.is-tasks .blobio-task-completed {
-  animation-play-state: running;
-}
-
-@keyframes blobio-task-completed-pulse {
-  50% {
-    background: rgba(94, 255, 145, .4);
-    box-shadow: 0 0 15px rgba(97, 255, 151, .72);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .blobio-task-completed { animation: none; }
+  background: var(--blobio-muted);
+  color: var(--blobio-fg);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: .04em;
 }
 `;
   var CHAT_SETTINGS_STYLE_ID = "blobio-chat-settings-style";
@@ -18728,180 +18698,224 @@ ${TASK_COMPLETED_CSS}
     };
     animation.oncancel = record.restore;
   }
+  var THEME_TOKENS_CSS = `
+:root {
+  --blobio-bg: #09090b;
+  --blobio-card: #0c0c0f;
+  --blobio-popover: #111113;
+  --blobio-muted: #18181b;
+  --blobio-accent: #27272a;
+  --blobio-border: #27272a;
+  --blobio-border-strong: #3f3f46;
+  --blobio-fg: #fafafa;
+  --blobio-fg-muted: #a1a1aa;
+  --blobio-fg-subtle: #71717a;
+  --blobio-primary: #fafafa;
+  --blobio-primary-fg: #18181b;
+  --blobio-ring: rgba(250, 250, 250, 0.32);
+  --blobio-danger: #f87171;
+  --blobio-radius: 8px;
+  --blobio-radius-sm: 6px;
+  --blobio-radius-lg: 12px;
+  --blobio-shadow: 0 8px 24px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(255, 255, 255, 0.04);
+  --blobio-font: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Inter, Roboto, sans-serif;
+  --blobio-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --blobio-ease: cubic-bezier(0.32, 0.72, 0, 1);
+}
+`;
   function buildMenuPageLayoutCss({ className, hiddenClass, toolbarClass }) {
+    const h = "html." + className;
     return `
-html.${className} .social {
+${h} .social,
+${h} .${hiddenClass} {
   display: none !important;
 }
 
-html.${className} .${hiddenClass} {
-  display: none !important;
-}
-
-html.${className} footer.footer {
+${h} footer.footer {
   display: block !important;
   min-height: 150px !important;
   visibility: hidden !important;
   pointer-events: none !important;
 }
 
-html.${className} footer.footer * {
+${h} footer.footer * {
   visibility: hidden !important;
   pointer-events: none !important;
 }
 
-html.${className} .blobio-main-menu-align-target {
+${h} .blobio-main-menu-align-target {
   transform: translateX(-40px) !important;
-  transition: transform 160ms ease;
+  transition: transform 160ms var(--blobio-ease);
 }
 
-html.${className} .aside.aside-2 {
+${h} .aside.aside-2 {
   max-width: 260px !important;
   padding: 8px !important;
+  font-family: var(--blobio-font) !important;
   font-size: 12px !important;
-  line-height: 1.25 !important;
+  line-height: 1.35 !important;
+  color: var(--blobio-fg-muted) !important;
 }
 
-html.${className} .aside.aside-2 h1,
-html.${className} .aside.aside-2 h2,
-html.${className} .aside.aside-2 h3,
-html.${className} .aside.aside-2 h4 {
+${h} .aside.aside-2 h1,
+${h} .aside.aside-2 h2,
+${h} .aside.aside-2 h3,
+${h} .aside.aside-2 h4 {
   margin: 0 0 6px !important;
+  color: var(--blobio-fg) !important;
   font-size: 13px !important;
-  line-height: 1.1 !important;
+  font-weight: 600 !important;
+  line-height: 1.2 !important;
 }
 
-html.${className} .history-wrapper {
+${h} .history-wrapper {
   max-height: 158px !important;
   overflow: auto !important;
-  padding: 6px !important;
-  border: 1px solid rgba(112, 255, 150, 0.24) !important;
-  border-radius: 8px !important;
-  background: rgba(0, 20, 12, 0.36) !important;
+  padding: 8px !important;
+  border: 1px solid var(--blobio-border) !important;
+  border-radius: var(--blobio-radius) !important;
+  background: var(--blobio-card) !important;
 }
 
-html.${className} img.inputs-background-img {
+${h} img.inputs-background-img {
   display: none !important;
 }
 
-html.${className} .inputs-container input,
-html.${className} .inputs-container .choose-skin-btn,
-html.${className} .inputs-container button,
-html.${className} #game-wrapper .custom-select,
-html.${className} .progress-bar,
-html.${className} .progress-bar-title {
-  border: 1px solid rgba(142, 255, 174, 0.42) !important;
-  border-radius: 8px !important;
-  background-color: rgba(3, 28, 17, 0.46) !important;
-  box-shadow: 0 0 13px rgba(79, 255, 130, 0.24), inset 0 0 10px rgba(79, 255, 130, 0.12) !important;
-}
-
-html.${className} .inputs-container input,
-html.${className} .inputs-container .choose-skin-btn,
-html.${className} .inputs-container button,
-html.${className} #game-wrapper .custom-select-display,
-html.${className} #game-wrapper .custom-select-option,
-html.${className} .progress-bar,
-html.${className} .progress-bar-title {
-  color: #dfffe6 !important;
+/* controls */
+${h} .inputs-container input,
+${h} .inputs-container .choose-skin-btn,
+${h} .inputs-container button,
+${h} #game-wrapper .custom-select,
+${h} .progress-bar,
+${h} .progress-bar-title {
+  box-sizing: border-box !important;
+  border: 1px solid var(--blobio-border) !important;
+  border-radius: var(--blobio-radius) !important;
+  background-color: var(--blobio-card) !important;
+  background-image: none !important;
+  box-shadow: none !important;
+  color: var(--blobio-fg) !important;
   fill: currentColor !important;
-  font-weight: 700 !important;
-  text-shadow: 0 0 6px rgba(118, 255, 154, 0.62) !important;
+  font-family: var(--blobio-font) !important;
+  font-weight: 500 !important;
+  text-shadow: none !important;
+  transition: border-color 140ms var(--blobio-ease), background-color 140ms var(--blobio-ease) !important;
 }
 
-html.${className} #game-wrapper .custom-select-display {
-  background: rgba(3, 28, 17, 0.46) !important;
+${h} .inputs-container input:hover,
+${h} .inputs-container .choose-skin-btn:hover,
+${h} .inputs-container button:hover,
+${h} #game-wrapper .custom-select:hover {
+  border-color: var(--blobio-border-strong) !important;
+  background-color: var(--blobio-muted) !important;
 }
 
-html.${className} #game-wrapper .custom-select {
-  position: relative !important;
+${h} .inputs-container input:focus-visible,
+${h} .inputs-container button:focus-visible,
+${h} #game-wrapper .custom-select:focus-within {
+  outline: 2px solid var(--blobio-ring) !important;
+  outline-offset: 2px !important;
 }
 
-html.${className} #game-wrapper .blobio-menu-layered-select {
-  z-index: 6 !important;
+${h} #game-wrapper .custom-select-display,
+${h} #game-wrapper .custom-select-option {
+  color: var(--blobio-fg) !important;
+  font-family: var(--blobio-font) !important;
+  font-weight: 500 !important;
+  text-shadow: none !important;
 }
 
-html.${className} app-settings .blobio-menu-layered-select,
-html.${className} app-skins .blobio-menu-layered-select,
-html.${className} app-profile .blobio-menu-layered-select,
-html.${className} app-shop .blobio-menu-layered-select {
-  z-index: auto !important;
-}
-
-html.${className} #game-wrapper .custom-select-option {
-  background: rgba(3, 44, 23, 0.78) !important;
-}
-
-html.${className} .progress-bar {
-  border: 1px solid rgba(142, 255, 174, 0.38) !important;
-  background-color: rgba(3, 44, 23, 0.46) !important;
-  box-shadow: 0 0 14px rgba(79, 255, 130, 0.24), inset 0 0 10px rgba(79, 255, 130, 0.12) !important;
-}
-
-html.${className} .progress-bar-title {
+${h} #game-wrapper .custom-select-display {
   background: transparent !important;
 }
 
-html.${className} #game-wrapper .custom-select-options {
-  position: absolute !important;
-  border: 1px solid rgba(142, 255, 174, 0.42) !important;
-  border-radius: 8px !important;
-  background: rgba(3, 44, 23, 0.92) !important;
-  box-shadow: 0 0 13px rgba(79, 255, 130, 0.24), inset 0 0 10px rgba(79, 255, 130, 0.12) !important;
+${h} #game-wrapper .custom-select {
+  position: relative !important;
 }
 
-html.${className} #game-wrapper .blobio-menu-layered-select .custom-select-options {
+${h} #game-wrapper .blobio-menu-layered-select {
+  z-index: 6 !important;
+}
+
+${h} app-settings .blobio-menu-layered-select,
+${h} app-skins .blobio-menu-layered-select,
+${h} app-profile .blobio-menu-layered-select,
+${h} app-shop .blobio-menu-layered-select {
+  z-index: auto !important;
+}
+
+${h} .progress-bar-title {
+  background: transparent !important;
+  border-color: transparent !important;
+}
+
+${h} #game-wrapper .custom-select-options {
+  position: absolute !important;
+  overflow: hidden !important;
+  border: 1px solid var(--blobio-border) !important;
+  border-radius: var(--blobio-radius) !important;
+  background: var(--blobio-popover) !important;
+  box-shadow: var(--blobio-shadow) !important;
+}
+
+${h} #game-wrapper .custom-select-option {
+  background: transparent !important;
+}
+
+${h} #game-wrapper .blobio-menu-layered-select .custom-select-options {
   z-index: 7 !important;
 }
 
-html.${className} #game-wrapper .custom-select-option.selected,
-html.${className} #game-wrapper .custom-select-option:hover {
-  background: rgba(10, 69, 35, 0.7) !important;
+${h} #game-wrapper .custom-select-option.selected,
+${h} #game-wrapper .custom-select-option:hover {
+  background: var(--blobio-accent) !important;
 }
 
-html.${className} #ip-container {
+${h} #ip-container {
   position: relative !important;
   z-index: 5 !important;
 }
 
-html.${className} app-settings,
-html.${className} app-skins,
-html.${className} app-shop,
-html.${className} .modal,
-html.${className} .popup,
-html.${className} .dialog,
-html.${className} .cdk-overlay-container {
+${h} app-settings,
+${h} app-skins,
+${h} app-shop,
+${h} .modal,
+${h} .popup,
+${h} .dialog,
+${h} .cdk-overlay-container {
   position: relative !important;
   z-index: 900 !important;
 }
 
-html.${className} app-settings *,
-html.${className} app-skins *,
-html.${className} app-profile *,
-html.${className} app-shop * {
+${h} app-settings *,
+${h} app-skins *,
+${h} app-profile *,
+${h} app-shop * {
   isolation: auto;
 }
 
-html.${className} app-settings .custom-select-options,
-html.${className} app-skins .custom-select-options,
-html.${className} app-profile .custom-select-options,
-html.${className} app-shop .custom-select-options {
+${h} app-settings .custom-select-options,
+${h} app-skins .custom-select-options,
+${h} app-profile .custom-select-options,
+${h} app-shop .custom-select-options {
   z-index: 901 !important;
 }
 
-html.${className} #profile-modal {
+/* profile modal */
+${h} #profile-modal {
   z-index: 900 !important;
   box-sizing: border-box !important;
   overflow: visible !important;
-  border: 2px solid rgba(142, 255, 174, 0.64) !important;
-  outline: 1px solid rgba(213, 255, 224, 0.36) !important;
-  outline-offset: 2px !important;
-  border-radius: 12px !important;
-  background: linear-gradient(145deg, rgba(3, 31, 19, 0.94), rgba(1, 10, 7, 0.94)) !important;
-  box-shadow: inset 0 0 24px rgba(79, 255, 130, 0.14), 0 0 25px rgba(79, 255, 130, 0.36), 0 0 7px rgba(194, 255, 210, 0.42) !important;
+  border: 1px solid var(--blobio-border) !important;
+  outline: 0 !important;
+  border-radius: var(--blobio-radius-lg) !important;
+  background: var(--blobio-bg) !important;
+  box-shadow: var(--blobio-shadow) !important;
+  color: var(--blobio-fg) !important;
+  font-family: var(--blobio-font) !important;
 }
 
-html.${className} #profile-modal app-profile {
+${h} #profile-modal app-profile {
   display: flex !important;
   box-sizing: border-box !important;
   width: 100% !important;
@@ -18913,110 +18927,112 @@ html.${className} #profile-modal app-profile {
   box-shadow: none !important;
 }
 
-html.${className} #profile-modal .profile-records {
+${h} #profile-modal .profile-records {
   flex: 1 1 390px !important;
   min-width: 390px !important;
   box-sizing: border-box !important;
 }
 
-html.${className} #profile-modal .profile-records-title,
-html.${className} #profile-modal .profile-records-list,
-html.${className} #profile-modal .profile-records-list table {
+${h} #profile-modal .profile-records-title,
+${h} #profile-modal .profile-records-list,
+${h} #profile-modal .profile-records-list table {
   width: 100% !important;
   box-sizing: border-box !important;
 }
 
-html.${className} #profile-modal .profile-records-title-userid,
-html.${className} #profile-modal .profile-records-title-text,
-html.${className} #profile-modal .profile-records-list th,
-html.${className} #profile-modal .profile-records-list td {
+${h} #profile-modal .profile-records-title-userid,
+${h} #profile-modal .profile-records-title-text,
+${h} #profile-modal .profile-records-list th,
+${h} #profile-modal .profile-records-list td {
   white-space: nowrap !important;
 }
 
-html.${className} #profile-modal .profile-records-list table {
+${h} #profile-modal .profile-records-list table {
   table-layout: auto !important;
   border-collapse: collapse !important;
 }
 
-html.${className} #profile-modal .profile-records-list th:first-child,
-html.${className} #profile-modal .profile-records-list td:first-child {
+${h} #profile-modal .profile-records-list th:first-child,
+${h} #profile-modal .profile-records-list td:first-child {
   width: 48% !important;
   text-align: left !important;
 }
 
-html.${className} #profile-modal .profile-records-list .rtd {
+${h} #profile-modal .profile-records-list .rtd {
   min-width: 92px !important;
   text-align: right !important;
 }
 
 @media (max-width: 740px) {
-  html.${className} #profile-modal app-profile {
+  ${h} #profile-modal app-profile {
     min-width: calc(100vw - 20px) !important;
   }
 
-  html.${className} #profile-modal .profile-records {
+  ${h} #profile-modal .profile-records {
     min-width: 0 !important;
   }
 }
 
-html.${className} #ip-container table {
+${h} #ip-container table {
   padding: 2px 8px !important;
-  border: 1px solid rgba(142, 255, 174, 0.58) !important;
-  border-radius: 9px !important;
-  background: rgba(3, 44, 23, 0.48) !important;
-  box-shadow: 0 0 16px rgba(79, 255, 130, 0.26), inset 0 0 10px rgba(79, 255, 130, 0.12) !important;
+  border: 1px solid var(--blobio-border) !important;
+  border-radius: var(--blobio-radius) !important;
+  background: var(--blobio-card) !important;
+  box-shadow: none !important;
 }
 
-html.${className} #ip-container td {
-  color: #dfffe6 !important;
-  font-weight: 700 !important;
-  text-shadow: 0 0 6px rgba(118, 255, 154, 0.58) !important;
+${h} #ip-container td {
+  color: var(--blobio-fg-muted) !important;
+  font-family: var(--blobio-font) !important;
+  font-weight: 500 !important;
+  text-shadow: none !important;
 }
 
-html.${className} #custom-host-input {
+${h} #custom-host-input {
   height: 24px !important;
-  border: 1px solid rgba(142, 255, 174, 0.48) !important;
-  border-radius: 6px !important;
-  background: rgba(0, 0, 0, 0.62) !important;
-  color: #effff1 !important;
-  font-weight: 700 !important;
+  border: 1px solid var(--blobio-border) !important;
+  border-radius: var(--blobio-radius-sm) !important;
+  background: var(--blobio-bg) !important;
+  color: var(--blobio-fg) !important;
+  font-family: var(--blobio-mono) !important;
+  font-weight: 500 !important;
   text-align: center !important;
-  text-shadow: 0 0 6px rgba(118, 255, 154, 0.72) !important;
-  box-shadow: inset 0 0 8px rgba(79, 255, 130, 0.18) !important;
+  text-shadow: none !important;
+  box-shadow: none !important;
 }
 
-html.${className} .fleft.username {
+/* username: plain text, subtle wave */
+${h} .fleft.username {
   position: relative !important;
   color: transparent !important;
   text-shadow: none !important;
   white-space: nowrap !important;
 }
 
-html.${className} .fleft.username .blobio-username-animated {
+${h} .fleft.username .blobio-username-animated {
   position: absolute;
   top: 0;
   left: 0;
   display: inline-flex;
-  color: #dfffe6;
+  color: var(--blobio-fg);
+  font-family: var(--blobio-font);
+  font-weight: 600;
   line-height: inherit;
   white-space: nowrap;
   pointer-events: none;
-  text-shadow: 0 0 7px rgba(118, 255, 154, 0.72);
 }
 
-html.${className} .fleft.username .blobio-username-animated .blobio-username-letter {
+${h} .fleft.username .blobio-username-animated .blobio-username-letter {
   display: inline-block;
-  color: #dfffe6;
+  color: var(--blobio-fg);
   transform-origin: center bottom;
-  text-shadow: 0 0 7px rgba(118, 255, 154, 0.72);
   animation-name: blobio-username-letter-wave, blobio-username-all-glow;
   animation-duration: var(--blobio-username-duration, 5200ms), var(--blobio-username-duration, 5200ms);
   animation-timing-function: ease-in-out, ease-in-out;
   animation-iteration-count: infinite, infinite;
   animation-delay: var(--blobio-letter-delay, 0ms), var(--blobio-username-glow-delay, 0ms);
-  will-change: transform, text-shadow, color;
+  will-change: transform, color;
 }
-
 `;
   }
   function buildMenuToolbarCss({ className, hiddenClass, toolbarClass }) {
@@ -19042,17 +19058,33 @@ html.${className} .fleft.username .blobio-username-animated .blobio-username-let
   white-space: nowrap;
 }
 
+/* round game icons stay, but sit on a flat dark chip */
 .blobio-menu-button {
-  width: 52px !important;
-  height: 52px !important;
-  margin-right: 13px !important;
-  background-size: 100% auto !important;
+  box-sizing: border-box !important;
+  width: 44px !important;
+  height: 44px !important;
+  margin-right: 8px !important;
+  padding: 0 !important;
+  border: 1px solid var(--blobio-border) !important;
+  border-radius: var(--blobio-radius) !important;
+  background-color: var(--blobio-card) !important;
+  background-size: 62% auto !important;
   background-position: center center !important;
   background-repeat: no-repeat !important;
+  box-shadow: none !important;
+  cursor: pointer;
+  transition: border-color 140ms var(--blobio-ease), background-color 140ms var(--blobio-ease) !important;
 }
 
-.blobio-menu-button[data-panel="socials"] {
-  background-size: 105% auto !important;
+.blobio-menu-button:hover,
+.blobio-menu-button.is-active {
+  border-color: var(--blobio-border-strong) !important;
+  background-color: var(--blobio-accent) !important;
+}
+
+.blobio-menu-button:focus-visible {
+  outline: 2px solid var(--blobio-ring) !important;
+  outline-offset: 2px !important;
 }
 
 .blobio-menu-label {
@@ -19073,26 +19105,27 @@ html.${className} .fleft.username .blobio-username-animated .blobio-username-let
   overflow: hidden;
   opacity: 0;
   pointer-events: none;
-  transform: translateY(-8px) scaleY(0.96);
+  transform: translateY(-6px) scale(0.98);
   transform-origin: top;
-  transition: height 520ms cubic-bezier(.4,0,.2,1), max-height 520ms cubic-bezier(.4,0,.2,1), opacity 350ms ease, transform 520ms cubic-bezier(.4,0,.2,1);
-  border: 1px solid rgba(35, 192, 107, .55);
-  border-radius: 10px;
-  background: radial-gradient(ellipse at 50% 0, rgba(8, 78, 52, .88), transparent 68%), linear-gradient(145deg, rgba(0, 60, 40, .98), rgba(0, 32, 24, .98));
-  box-shadow: 0 14px 34px rgba(0, 0, 0, .48), 0 0 22px rgba(34, 200, 101, .23), inset 0 0 20px rgba(65, 225, 133, .08);
-  color: #eaffee;
-  backdrop-filter: blur(5px);
+  transition: max-height 320ms var(--blobio-ease), opacity 200ms ease, transform 320ms var(--blobio-ease);
+  border: 1px solid var(--blobio-border);
+  border-radius: var(--blobio-radius-lg);
+  background: var(--blobio-bg);
+  box-shadow: var(--blobio-shadow);
+  color: var(--blobio-fg);
+  font-family: var(--blobio-font);
 }
 
 .${toolbarClass} > .blobio-menu-panel {
-  background: radial-gradient(ellipse at 50% 0, rgba(8, 78, 52, .15), transparent 68%), linear-gradient(145deg, rgba(0, 60, 40, .68), rgba(0, 32, 24, .68));
+  background: rgba(9, 9, 11, 0.92);
+  backdrop-filter: blur(12px);
 }
 
 .blobio-menu-panel.is-open {
   max-height: min(var(--blobio-panel-height, 430px), calc(100vh - 110px));
   opacity: 1;
   pointer-events: auto;
-  transform: translateY(0) scaleY(1);
+  transform: translateY(0) scale(1);
 }
 
 .blobio-menu-panel.is-open:not(.is-settled) {
@@ -19106,33 +19139,21 @@ html.${className} .fleft.username .blobio-username-animated .blobio-username-let
 .blobio-menu-panel,
 .blobio-update-list {
   scrollbar-width: thin;
-  scrollbar-color: rgba(100, 232, 133, 0.88) rgba(0, 18, 10, 0.72);
+  scrollbar-color: var(--blobio-border-strong) transparent;
 }
 
 .blobio-menu-panel::-webkit-scrollbar,
 .blobio-update-list::-webkit-scrollbar {
   width: 8px;
-  background: rgba(0, 18, 10, 0.72);
-}
-
-.blobio-menu-panel::-webkit-scrollbar-track,
-.blobio-update-list::-webkit-scrollbar-track {
-  border-radius: 8px;
-  background: rgba(0, 18, 10, 0.72);
-  box-shadow: inset 0 0 5px rgba(0, 0, 0, 0.55);
+  background: transparent;
 }
 
 .blobio-menu-panel::-webkit-scrollbar-thumb,
 .blobio-update-list::-webkit-scrollbar-thumb {
-  border: 1px solid rgba(200, 255, 214, 0.52);
+  border: 2px solid transparent;
   border-radius: 8px;
-  background: linear-gradient(180deg, rgba(111, 244, 145, 0.94), rgba(42, 150, 78, 0.94));
-  box-shadow: 0 0 7px rgba(79, 255, 130, 0.38);
-}
-
-.blobio-menu-panel::-webkit-scrollbar-thumb:hover,
-.blobio-update-list::-webkit-scrollbar-thumb:hover {
-  background: linear-gradient(180deg, rgba(151, 255, 177, 0.98), rgba(57, 182, 94, 0.98));
+  background: var(--blobio-border-strong);
+  background-clip: padding-box;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -19141,6 +19162,186 @@ html.${className} .fleft.username .blobio-username-animated .blobio-username-let
   }
 }
 
+/* panel chrome */
+.blobio-panel-inner {
+  padding: 16px;
+}
+
+.blobio-panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.blobio-panel-title {
+  margin: 0;
+  color: var(--blobio-fg);
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+}
+
+.blobio-panel-close {
+  width: 28px;
+  height: 28px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: 1px solid var(--blobio-border);
+  border-radius: var(--blobio-radius-sm);
+  background: transparent;
+  color: var(--blobio-fg-muted);
+  font-size: 14px;
+  line-height: 1;
+  cursor: pointer;
+  transition: background-color 140ms var(--blobio-ease), color 140ms var(--blobio-ease);
+}
+
+.blobio-panel-close:hover {
+  background: var(--blobio-accent);
+  color: var(--blobio-fg);
+}
+
+.blobio-panel-close:focus-visible {
+  outline: 2px solid var(--blobio-ring);
+  outline-offset: 2px;
+}
+
+.blobio-panel-body {
+  display: grid;
+  gap: 10px;
+}
+
+.blobio-panel-section {
+  padding: 12px;
+  border: 1px solid var(--blobio-border);
+  border-radius: var(--blobio-radius);
+  background: var(--blobio-card);
+}
+
+.blobio-panel-section-title {
+  margin: 0 0 10px;
+  color: var(--blobio-fg-muted);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.2;
+}
+
+.blobio-video-link {
+  display: block;
+  padding: 8px;
+  border: 1px solid var(--blobio-border);
+  border-radius: var(--blobio-radius);
+  background: var(--blobio-card);
+  color: var(--blobio-fg);
+  text-decoration: none;
+  transition: border-color 140ms var(--blobio-ease);
+}
+
+.blobio-video-link:hover {
+  border-color: var(--blobio-border-strong);
+}
+
+.blobio-video-thumb {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: var(--blobio-radius-sm);
+  background: var(--blobio-muted);
+}
+
+.blobio-video-title {
+  margin: 8px 0 0;
+  font-size: 13px;
+  line-height: 1.3;
+}
+
+/* updates */
+.blobio-update-list {
+  max-height: 318px;
+  overflow: hidden;
+  display: grid;
+  gap: 8px;
+}
+
+#blobio-panel-updates.is-settled .blobio-update-list {
+  overflow: auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #blobio-panel-updates.is-open .blobio-update-list {
+    overflow: auto;
+  }
+}
+
+.blobio-update-entry {
+  display: grid;
+  grid-template-columns: 58px 1fr;
+  gap: 10px;
+  padding: 10px;
+  border: 1px solid var(--blobio-border);
+  border-radius: var(--blobio-radius);
+  background: var(--blobio-card);
+}
+
+.blobio-update-date {
+  color: var(--blobio-fg-muted);
+  font-family: var(--blobio-mono);
+  font-size: 11px;
+  font-weight: 500;
+}
+
+.blobio-update-items {
+  margin: 0;
+  padding-left: 15px;
+  color: var(--blobio-fg);
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+/* socials */
+.blobio-social-title {
+  margin: 0;
+  color: var(--blobio-fg);
+  font-size: 15px;
+  font-weight: 600;
+  text-align: left;
+}
+
+.blobio-social-row {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+}
+
+.blobio-social-link {
+  width: 44px;
+  height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--blobio-border);
+  border-radius: var(--blobio-radius);
+  background: var(--blobio-card);
+  transition: border-color 140ms var(--blobio-ease), background-color 140ms var(--blobio-ease);
+}
+
+.blobio-social-link:hover {
+  border-color: var(--blobio-border-strong);
+  background: var(--blobio-accent);
+}
+
+.blobio-social-link img {
+  width: 24px;
+  height: 24px;
+  object-fit: contain;
+}
+
+/* daily tasks */
 #blobio-panel-daily-tasks {
   box-sizing: border-box;
   width: min(420px, calc(100vw - 32px));
@@ -19148,61 +19349,6 @@ html.${className} .fleft.username .blobio-username-animated .blobio-username-let
 
 #blobio-panel-daily-tasks.is-open {
   height: min(var(--blobio-panel-height, 430px), calc(100vh - 110px));
-}
-
-.blobio-task-header-actions {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-}
-
-.blobio-task-mode-button {
-  position: relative;
-  display: flex;
-  align-items: center;
-  width: 112px;
-  height: 30px;
-  padding: 3px 4px;
-  border: 1px solid rgba(147, 255, 177, .58);
-  border-radius: 999px;
-  background: rgba(0, 18, 10, .82);
-  color: #c8f5d4;
-  font: inherit;
-  font-size: 11px;
-  font-weight: 800;
-  cursor: pointer;
-  box-shadow: inset 0 0 9px rgba(79, 255, 130, .12), 0 0 9px rgba(79, 255, 130, .2);
-}
-
-.blobio-task-mode-button::before {
-  position: absolute;
-  top: 3px;
-  left: 4px;
-  width: 50px;
-  height: 22px;
-  border-radius: 999px;
-  background: linear-gradient(145deg, #baffca, #35c968);
-  box-shadow: 0 0 9px rgba(79, 255, 130, .45);
-  transition: transform 180ms ease;
-  content: '';
-}
-
-.blobio-task-mode-button.is-simple::before {
-  transform: translateX(52px);
-}
-
-.blobio-task-mode-button span {
-  z-index: 1;
-  width: 50%;
-  text-align: center;
-}
-
-.blobio-task-mode-button:not(.is-simple) span:first-child,
-.blobio-task-mode-button.is-simple span:last-child {
-  color: #06331d;
-}
-
-#blobio-panel-daily-tasks.is-open {
   overflow-y: hidden;
 }
 
@@ -19216,18 +19362,69 @@ html.${className} .fleft.username .blobio-username-animated .blobio-username-let
   }
 }
 
-.blobio-tasks-reset {
-  margin: 0 0 3px;
-  color: #c9e9d3;
-  font-size: 14px;
-  font-weight: 700;
-  letter-spacing: .04em;
-  text-align: center;
-  text-shadow: 0 0 8px rgba(72, 255, 149, .14);
+.blobio-task-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
 }
 
-#blobio-panel-daily-tasks .blobio-panel-title {
-  text-shadow: 0 0 8px rgba(118, 255, 154, .22);
+/* segmented control */
+.blobio-task-mode-button {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 120px;
+  height: 30px;
+  padding: 3px;
+  border: 1px solid var(--blobio-border);
+  border-radius: var(--blobio-radius);
+  background: var(--blobio-muted);
+  color: var(--blobio-fg-muted);
+  font: inherit;
+  font-size: 11px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.blobio-task-mode-button::before {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: calc(50% - 3px);
+  height: 22px;
+  border-radius: var(--blobio-radius-sm);
+  background: var(--blobio-primary);
+  transition: transform 180ms var(--blobio-ease);
+  content: '';
+}
+
+.blobio-task-mode-button.is-simple::before {
+  transform: translateX(100%);
+}
+
+.blobio-task-mode-button span {
+  z-index: 1;
+  width: 50%;
+  text-align: center;
+  transition: color 180ms var(--blobio-ease);
+}
+
+.blobio-task-mode-button:not(.is-simple) span:first-child,
+.blobio-task-mode-button.is-simple span:last-child {
+  color: var(--blobio-primary-fg);
+}
+
+.blobio-task-mode-button:focus-visible {
+  outline: 2px solid var(--blobio-ring);
+  outline-offset: 2px;
+}
+
+.blobio-tasks-reset {
+  margin: 0 0 6px;
+  color: var(--blobio-fg-muted);
+  font-size: 12px;
+  font-weight: 500;
+  text-align: center;
 }
 
 .blobio-task {
@@ -19235,16 +19432,15 @@ html.${className} .fleft.username .blobio-username-animated .blobio-username-let
   grid-template-columns: minmax(0, 1fr) auto;
   align-items: center;
   gap: 8px;
-  padding: 10px 11px;
-  border: 1px solid rgba(164, 232, 184, .2);
-  border-radius: 8px;
-  background: linear-gradient(120deg, rgba(179, 255, 207, .11), rgba(226, 255, 237, .045) 65%, rgba(3, 24, 16, .22)), rgba(20, 53, 43, .62);
-  box-shadow: 0 6px 16px rgba(0, 0, 0, .18), inset 0 1px rgba(255, 255, 255, .04);
+  padding: 12px;
+  border: 1px solid var(--blobio-border);
+  border-radius: var(--blobio-radius);
+  background: var(--blobio-card);
 }
 
 .blobio-task.is-complete {
-  border-color: rgba(130, 233, 164, .35);
-  background: linear-gradient(120deg, rgba(127, 238, 163, .16), rgba(165, 248, 192, .06) 65%, rgba(3, 35, 23, .22)), rgba(20, 62, 45, .62);
+  border-color: var(--blobio-border-strong);
+  background: var(--blobio-muted);
 }
 
 .blobio-task-top {
@@ -19264,28 +19460,22 @@ html.${className} .fleft.username .blobio-username-animated .blobio-username-let
 
 .blobio-task-copy {
   display: grid;
-  gap: 5px;
+  gap: 6px;
 }
 
 .blobio-task-check {
   flex: none;
-  width: 36px;
-  height: 36px;
+  width: 32px;
+  height: 32px;
   object-fit: contain;
 }
 
 ${TASK_COMPLETED_CSS}
 
-@media (prefers-reduced-motion: reduce) {
-  .blobio-task-mode-button::before {
-    transition: none;
-  }
-}
-
 .blobio-task-objective {
-  color: #dcefe2;
-  font-size: 14px;
-  line-height: 1.3;
+  color: var(--blobio-fg);
+  font-size: 13px;
+  line-height: 1.35;
 }
 
 .blobio-task-reward {
@@ -19293,217 +19483,46 @@ ${TASK_COMPLETED_CSS}
   align-items: center;
   gap: 4px;
   flex: none;
-  color: #ffe38a;
-  font-weight: 700;
+  color: var(--blobio-fg);
+  font-family: var(--blobio-mono);
+  font-size: 12px;
+  font-weight: 500;
 }
 
 .blobio-task-reward img {
-  width: 22px;
-  height: 22px;
+  width: 20px;
+  height: 20px;
   object-fit: contain;
 }
 
 .blobio-task-progress {
-  height: 6px;
+  height: 4px;
   overflow: hidden;
   border-radius: 999px;
-  background: rgba(4, 32, 22, .65);
-  box-shadow: inset 0 0 0 1px rgba(154, 223, 177, .18);
+  background: var(--blobio-accent);
 }
 
 .blobio-task-progress span {
   display: block;
   height: 100%;
   border-radius: inherit;
-  background: linear-gradient(90deg, #55e88b, #9bffd0 55%, #5bffa3);
-  box-shadow: 0 0 8px 2px rgba(91, 255, 163, .75), 0 0 16px rgba(72, 255, 136, .55);
+  background: var(--blobio-primary);
 }
 
 .blobio-task-count {
-  color: #bddbc7;
-  font-size: 12px;
+  color: var(--blobio-fg-muted);
+  font-family: var(--blobio-mono);
+  font-size: 11px;
   text-align: right;
 }
 
 .blobio-tasks-empty {
-  padding: 18px 8px;
-  color: #c4ffdc;
+  padding: 20px 8px;
+  color: var(--blobio-fg-muted);
   text-align: center;
 }
 
-.blobio-panel-inner {
-  padding: 12px;
-  border-radius: 9px;
-}
-
-.blobio-panel-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  margin-bottom: 8px;
-}
-
-.blobio-panel-title {
-  margin: 0;
-  font-size: 18px;
-  line-height: 1.1;
-  color: #dfffe6;
-  text-shadow: 0 0 8px rgba(118, 255, 154, 0.68);
-}
-
-.blobio-panel-close {
-  width: 27px;
-  height: 27px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  padding: 0;
-  border: 1px solid rgba(255, 105, 105, .9);
-  border-radius: 6px;
-  background: rgba(102, 10, 16, 0.92);
-  color: #fff;
-  font-size: 14px;
-  font-weight: 800;
-  line-height: 1;
-  text-shadow: 0 0 6px rgba(60, 0, 0, 0.95), 0 0 10px rgba(255, 42, 42, 0.55);
-  box-shadow: 0 0 12px rgba(255, 49, 49, .56), inset 0 0 8px rgba(255, 89, 89, .25);
-  cursor: pointer;
-}
-
-.blobio-panel-body {
-  display: grid;
-  gap: 10px;
-}
-
-.blobio-panel-section {
-  padding: 10px;
-  border: 1px solid rgba(40, 192, 105, .6);
-  border-radius: 9px;
-  background: linear-gradient(135deg, rgba(4, 75, 49, .88), rgba(0, 53, 37, .9) 58%, rgba(0, 38, 29, .94));
-  box-shadow: 0 0 12px rgba(24, 190, 91, .14), inset 0 0 14px rgba(74, 220, 136, .06);
-}
-
-.blobio-panel-section-title {
-  margin: 0 0 9px;
-  color: #dfffe6;
-  font-size: 13px;
-  font-weight: 800;
-  line-height: 1.1;
-  text-align: center;
-  text-shadow: 0 0 7px rgba(118, 255, 154, 0.66);
-}
-
-.blobio-video-link {
-  display: block;
-  padding: 8px;
-  border: 1px solid rgba(40, 192, 105, .6);
-  border-radius: 8px;
-  background: linear-gradient(135deg, rgba(4, 75, 49, .88), rgba(0, 38, 29, .94));
-  box-shadow: 0 0 12px rgba(24, 190, 91, .14);
-  color: #eaffee;
-  text-decoration: none;
-}
-
-.blobio-video-thumb {
-  width: 100%;
-  aspect-ratio: 16 / 9;
-  object-fit: cover;
-  border: 1px solid rgba(142, 255, 174, 0.38);
-  border-radius: 8px;
-  background: rgba(0, 0, 0, 0.35);
-}
-
-.blobio-video-title {
-  margin: 7px 0 0;
-  font-size: 13px;
-  line-height: 1.25;
-}
-
-.blobio-update-list {
-  max-height: 318px;
-  overflow: hidden;
-  display: grid;
-  gap: 7px;
-}
-
-#blobio-panel-updates.is-settled .blobio-update-list {
-  overflow: auto;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  #blobio-panel-updates.is-open .blobio-update-list {
-    overflow: auto;
-  }
-}
-
-.blobio-update-entry {
-  display: grid;
-  grid-template-columns: 58px 1fr;
-  gap: 8px;
-  padding: 8px;
-  border: 1px solid rgba(40, 192, 105, .5);
-  border-radius: 8px;
-  background: linear-gradient(135deg, rgba(4, 75, 49, .75), rgba(0, 38, 29, .88));
-  box-shadow: 0 0 9px rgba(24, 190, 91, .11);
-}
-
-.blobio-update-date {
-  color: #96ffad;
-  font-size: 12px;
-  font-weight: 700;
-}
-
-.blobio-update-items {
-  margin: 0;
-  padding-left: 15px;
-  font-size: 12px;
-  line-height: 1.3;
-}
-
-.blobio-social-title {
-  margin: 0;
-  text-align: left;
-  font-size: 18px;
-  font-weight: 700;
-  color: #dfffdf;
-  text-shadow: 0 0 8px rgba(95, 255, 132, 0.8), 0 0 20px rgba(95, 255, 132, 0.34);
-  animation: blobio-social-glow 1700ms ease-in-out infinite alternate;
-  animation-play-state: paused;
-}
-
-.blobio-menu-panel.is-open .blobio-social-title {
-  animation-play-state: running;
-}
-
-.blobio-social-row {
-  display: flex;
-  justify-content: center;
-  gap: 10px;
-}
-
-.blobio-social-link {
-  width: 42px;
-  height: 42px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  border: 1px solid rgba(40, 192, 105, .6);
-  border-radius: 8px;
-  background: linear-gradient(135deg, rgba(4, 75, 49, .88), rgba(0, 38, 29, .94));
-  box-shadow: 0 0 9px rgba(24, 190, 91, .13), inset 0 0 8px rgba(91, 225, 132, .12);
-}
-
-.blobio-social-link:hover {
-  box-shadow: 0 0 16px rgba(92, 255, 132, 0.38), inset 0 0 8px rgba(91, 255, 132, 0.18);
-}
-
-.blobio-social-link img {
-  width: 28px;
-  height: 28px;
-  object-fit: contain;
-}
-
+/* footer dock + policy modal */
 .blobio-footer-dock {
   position: fixed;
   left: 50%;
@@ -19521,24 +19540,29 @@ ${TASK_COMPLETED_CSS}
 }
 
 .blobio-dock-button {
-  padding: 5px 11px;
-  border: 1px solid rgba(142, 255, 174, 0.68);
-  border-radius: 8px;
-  background: linear-gradient(135deg, rgba(4, 75, 49, .88), rgba(0, 38, 29, .94));
-  color: #dfffe6;
+  padding: 6px 12px;
+  border: 1px solid var(--blobio-border);
+  border-radius: var(--blobio-radius);
+  background: var(--blobio-bg);
+  color: var(--blobio-fg-muted);
+  font-family: var(--blobio-font);
   font-size: 12px;
-  font-weight: 700;
+  font-weight: 500;
   line-height: 1.1;
-  text-shadow: 0 0 6px rgba(118, 255, 154, 0.7);
-  box-shadow: 0 0 12px rgba(79, 255, 130, 0.22), inset 0 0 8px rgba(79, 255, 130, 0.13);
   cursor: pointer;
-  transition: background 150ms ease, box-shadow 150ms ease;
+  transition: background-color 140ms var(--blobio-ease), color 140ms var(--blobio-ease), border-color 140ms var(--blobio-ease);
 }
 
 .blobio-dock-button:hover,
 .blobio-dock-button.is-active {
-  background: rgba(10, 69, 35, 0.64);
-  box-shadow: 0 0 16px rgba(99, 255, 142, 0.34), inset 0 0 10px rgba(99, 255, 142, 0.18);
+  border-color: var(--blobio-border-strong);
+  background: var(--blobio-accent);
+  color: var(--blobio-fg);
+}
+
+.blobio-dock-button:focus-visible {
+  outline: 2px solid var(--blobio-ring);
+  outline-offset: 2px;
 }
 
 .blobio-footer-modal-host {
@@ -19558,7 +19582,7 @@ ${TASK_COMPLETED_CSS}
   width: min(520px, calc(100vw - 32px));
   max-height: 0;
   overflow: hidden;
-  transform: translate(-50%, -48%) scale(0.96);
+  transform: translate(-50%, -48%) scale(0.97);
   transform-origin: center;
 }
 
@@ -19586,24 +19610,23 @@ ${TASK_COMPLETED_CSS}
 }
 
 .blobio-policy-link {
-  min-height: 28px;
+  min-height: 32px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: 6px 10px;
-  border: 1px solid rgba(40, 192, 105, .58);
-  border-radius: 8px;
-  background: linear-gradient(135deg, rgba(4, 75, 49, .88), rgba(0, 38, 29, .94));
-  color: #eaffee;
-  text-decoration: none;
+  padding: 6px 12px;
+  border: 1px solid var(--blobio-border);
+  border-radius: var(--blobio-radius);
+  background: var(--blobio-card);
+  color: var(--blobio-fg);
   font-size: 12px;
   line-height: 1.2;
-  text-shadow: 0 0 6px rgba(118, 255, 154, 0.52);
-  box-shadow: 0 0 9px rgba(24, 190, 91, .12), inset 0 0 8px rgba(91, 225, 132, .1);
+  text-decoration: none;
+  transition: background-color 140ms var(--blobio-ease);
 }
 
 .blobio-policy-link:hover {
-  color: #a8ffba;
+  background: var(--blobio-accent);
 }
 
 .blobio-game-links {
@@ -19615,309 +19638,42 @@ ${TASK_COMPLETED_CSS}
 .blobio-game-card {
   display: grid;
   justify-items: center;
-  gap: 7px;
+  gap: 8px;
 }
 
 .blobio-game-label {
-  color: #dfffe6;
+  color: var(--blobio-fg);
   font-size: 12px;
-  font-weight: 800;
+  font-weight: 500;
   line-height: 1;
-  text-shadow: 0 0 7px rgba(118, 255, 154, 0.72), 0 0 14px rgba(79, 255, 130, 0.32);
 }
 
 .blobio-game-link {
   width: 44px;
   height: 44px;
-  border: 1px solid rgba(142, 255, 174, 0.5);
-  border-radius: 9px;
-  background-color: rgba(3, 30, 17, 0.72);
+  border: 1px solid var(--blobio-border);
+  border-radius: var(--blobio-radius);
+  background-color: var(--blobio-card);
   background-position: center;
   background-size: cover;
   background-repeat: no-repeat;
-  box-shadow: inset 0 0 8px rgba(91, 255, 132, 0.16);
   cursor: pointer;
+  transition: border-color 140ms var(--blobio-ease);
 }
 
 .blobio-game-link:hover {
-  box-shadow: 0 0 16px rgba(92, 255, 132, 0.38), inset 0 0 8px rgba(91, 255, 132, 0.18);
+  border-color: var(--blobio-border-strong);
 }
-
 `;
   }
-  function buildMenuSettingsCss({ className, hiddenClass, toolbarClass }) {
+  function buildMenuSettingsLayoutCss({ className }) {
     return `
-html.${className} app-settings .blobio-extension-settings-tab {
-  color: #dfffe6;
-  font-weight: 800;
-  text-shadow: 0 0 7px rgba(118, 255, 154, 0.72), 0 0 16px rgba(79, 255, 130, 0.28);
-}
-
-html.${className} app-settings .blobio-extension-settings-tab.active {
-  color: #ffffff;
-  text-shadow: 0 0 10px rgba(190, 255, 204, 0.94), 0 0 22px rgba(99, 255, 142, 0.48);
-}
-
-html.${className} app-settings .blobio-extension-settings-panel {
-  display: none;
-}
-
-html.${className} app-settings .inner-container.zero-top-left-border,
-html.${className} app-settings .right > .inner-container {
-  box-sizing: border-box !important;
-  border: 2px solid rgba(142, 255, 174, 0.54) !important;
-  outline: 1px solid rgba(213, 255, 224, 0.26) !important;
-  outline-offset: 1px !important;
-  border-radius: 10px !important;
-  box-shadow: inset 0 0 22px rgba(79, 255, 130, 0.12), 0 0 20px rgba(79, 255, 130, 0.24), 0 0 4px rgba(194, 255, 210, 0.28) !important;
-}
-
-html.${className} app-settings.blobio-extension-settings-active .body {
-  align-items: stretch !important;
-}
-
-html.${className} app-settings.blobio-extension-settings-active .left {
-  flex: 0 0 31% !important;
-}
-
-html.${className} app-settings.blobio-extension-settings-active .right {
-  display: flex !important;
-  flex: 1 1 auto !important;
-  flex-direction: column !important;
-  align-self: stretch !important;
-  min-width: 0 !important;
-  min-height: 0 !important;
-}
-
-html.${className} app-settings.blobio-extension-settings-active .right > .inner-container,
-html.${className} app-settings.blobio-extension-settings-active .inner-container.zero-top-left-border {
-  display: flex !important;
-  flex: 0 0 auto !important;
-  flex-direction: column !important;
-  align-self: stretch !important;
-  min-height: 0 !important;
-  height: var(--blobio-extension-settings-panel-height, auto) !important;
-  max-height: var(--blobio-extension-settings-panel-height, 100%) !important;
-  margin-bottom: 6px !important;
-  overflow: hidden !important;
-  box-sizing: border-box !important;
-}
-
-html.${className} app-settings.blobio-extension-settings-active .content-container {
-  flex: 1 1 auto !important;
-  min-height: 0 !important;
-  height: auto !important;
-  max-height: 100% !important;
-  overflow-y: auto !important;
-  scrollbar-gutter: stable;
-  overflow-x: hidden !important;
-  box-sizing: border-box !important;
-}
-
-html.${className} app-settings.blobio-extension-settings-active .content-container > :not(.blobio-extension-settings-panel) {
-  display: none !important;
-}
-
-html.${className} app-settings.blobio-extension-settings-active .inner-container {
-  background: rgba(2, 32, 18, 0.9) !important;
-  box-shadow: inset 0 0 24px rgba(79, 255, 130, 0.14), 0 0 22px rgba(79, 255, 130, 0.26), 0 0 5px rgba(194, 255, 210, 0.3) !important;
-}
-
-html.${className} app-settings.blobio-extension-settings-active .content-container {
-  background: transparent !important;
-}
-
-html.${className} app-settings.blobio-extension-settings-active .right,
-html.${className} app-settings.blobio-extension-settings-active .grid-container,
-html.${className} app-settings.blobio-extension-settings-active .grid-item {
-  background: rgba(2, 32, 18, 0.86) !important;
-  color: #dfffe6 !important;
-}
-
-html.${className} app-settings.blobio-extension-settings-active .title,
-html.${className} app-settings.blobio-extension-settings-active label {
-  color: #dfffe6 !important;
-  text-shadow: 0 0 6px rgba(118, 255, 154, 0.62) !important;
-}
-
-html.${className} app-settings.blobio-extension-settings-active input,
-html.${className} app-settings.blobio-extension-settings-active select,
-html.${className} app-settings.blobio-extension-settings-active textarea {
-  border: 1px solid rgba(142, 255, 174, 0.4) !important;
-  background: rgba(0, 0, 0, 0.58) !important;
-  color: #dfffe6 !important;
-  box-shadow: inset 0 0 8px rgba(91, 255, 132, 0.14) !important;
-}
-
-html.${className} app-settings.blobio-extension-settings-active .blobio-extension-settings-panel {
-  display: flex;
-  flex-direction: column;
-  min-height: 100%;
-  box-sizing: border-box;
-}
-
-html.${className} app-settings .blobio-extension-category-tabs {
-  display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
-  gap: 6px;
-  flex: 0 0 auto;
-  padding: 8px 8px 5px;
-  border-bottom: 1px solid rgba(142, 255, 174, 0.28);
-  background: rgba(1, 24, 13, 0.74);
-  box-sizing: border-box;
-}
-
-html.${className} app-settings .blobio-extension-category-button {
-  min-width: 0;
-  padding: 7px 4px;
-  border: 1px solid rgba(142, 255, 174, 0.34);
-  border-radius: 7px;
-  outline: none;
-  background: rgba(3, 39, 21, 0.78);
-  color: #bcefc8;
-  font: inherit;
-  font-size: 12px;
-  font-weight: 800;
-  line-height: 1;
-  text-align: center;
-  text-shadow: 0 0 6px rgba(118, 255, 154, 0.5);
-  box-shadow: inset 0 0 8px rgba(79, 255, 130, 0.08);
-  cursor: pointer;
-  transition: background-color 300ms ease, border-color 300ms ease, color 300ms ease, box-shadow 300ms ease;
-}
-
-html.${className} app-settings .blobio-extension-category-button:hover,
-html.${className} app-settings .blobio-extension-category-button:focus-visible {
-  border-color: rgba(196, 255, 211, 0.72);
-  color: #effff2;
-  box-shadow: 0 0 11px rgba(79, 255, 130, 0.22), inset 0 0 8px rgba(79, 255, 130, 0.12);
-}
-
-html.${className} app-settings .blobio-extension-category-button.is-active {
-  border-color: rgba(210, 255, 220, 0.88);
-  background: rgba(11, 74, 38, 0.9);
-  color: #ffffff;
-  text-shadow: 0 0 9px rgba(196, 255, 210, 0.92);
-  box-shadow: 0 0 13px rgba(79, 255, 130, 0.34), inset 0 0 10px rgba(79, 255, 130, 0.14);
-}
-
-html.${className} app-settings .blobio-extension-category-panel {
-  display: none;
-  align-content: start;
-  flex: 1 1 auto;
-  min-height: 0;
-  padding: 7px 8px 10px;
-  overflow-y: auto;
-  scrollbar-gutter: stable;
-  overflow-x: hidden;
-  box-sizing: border-box;
-}
-
-html.${className} app-settings .blobio-extension-category-panel.is-active {
-  display: grid;
-}
-
-html.${className} app-settings.blobio-extension-settings-active .blobio-extension-category-panel.is-active > * {
-  animation: blobio-extension-category-enter 300ms cubic-bezier(.4, 0, .2, 1);
-}
-
-@keyframes blobio-extension-category-enter {
-  from {
-    opacity: 0.55;
-  }
-
-  to {
-    opacity: 1;
-  }
-}
-
-html.${className} app-settings .blobio-extension-category-panel[hidden] {
-  display: none !important;
-}
-
-html.${className} app-settings .blobio-extension-setting-row {
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr) 34px;
-  align-items: center;
-  gap: 10px;
-  grid-column: 1 / -1;
-  width: 100%;
-  padding: 10px 12px;
-  border: 1px solid rgba(142, 255, 174, 0.34);
-  border-radius: 8px;
-  background: rgba(4, 42, 23, 0.82);
-  color: #dfffe6;
-  font-weight: 700;
-  text-shadow: 0 0 6px rgba(118, 255, 154, 0.62);
-  box-shadow: 0 0 14px rgba(79, 255, 130, 0.18), inset 0 0 10px rgba(79, 255, 130, 0.1);
-  box-sizing: border-box;
-}
-
-html.${className} app-settings .blobio-extension-row-spacer {
-  display: block;
-  width: 32px;
-  height: 32px;
-}
-
-html.${className} app-settings .blobio-extension-setting-group,
-html.${className} app-settings .blobio-jelly-setting-group,
-html.${className} app-settings .blobio-cell-mass-setting-group,
-html.${className} app-settings .blobio-cell-ring-setting-group,
-html.${className} app-settings .blobio-fps-saver-setting-group,
-html.${className} app-settings .blobio-virus-setting-group,
-html.${className} app-settings .blobio-background-setting-group,
-html.${className} app-settings .blobio-virus-pellet-setting-group {
-  grid-column: 1 / -1;
-  width: 100%;
-  min-width: 0;
-  box-sizing: border-box;
-}
-
-html.${className} app-settings .blobio-admin-only-setting-row.is-hidden {
-  display: none !important;
-}
-
-html.${className} app-settings .blobio-watermark-setting-group,
-html.${className} app-settings .blobio-extension-clan-text-group,
 html.${className} app-settings .blobio-config-manager-group {
   display: grid;
   grid-column: 1 / -1;
   gap: 8px;
   min-width: 0;
   padding: 0 !important;
-  border: 0 !important;
-  background: transparent !important;
-  box-shadow: none !important;
-}
-
-html.${className} app-settings .blobio-extension-setting-row,
-html.${className} app-settings .blobio-extension-category-button {
-  position: relative;
-  isolation: isolate;
-}
-
-html.${className} app-settings .blobio-extension-setting-row::after,
-html.${className} app-settings .blobio-extension-category-button::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  border-radius: inherit;
-  pointer-events: none;
-  background: linear-gradient(110deg, rgba(26, 141, 62, .48), rgba(69, 237, 116, .16) 60%, transparent);
-  opacity: 0;
-  transition: opacity 300ms ease;
-}
-
-html.${className} app-settings .blobio-extension-setting-row:hover::after,
-html.${className} app-settings .blobio-extension-category-button:hover::after {
-  opacity: 1;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  html.${className} app-settings.blobio-extension-settings-active .blobio-extension-category-panel.is-active > * { animation: none; }
-  html.${className} app-settings .blobio-extension-setting-row::after,
-  html.${className} app-settings .blobio-extension-category-button::after { transition: none; }
 }
 
 html.${className} app-settings .blobio-watermark-controls {
@@ -19934,81 +19690,15 @@ html.${className} app-settings .blobio-watermark-preview {
   display: grid;
   place-items: center;
   padding: 10px;
-  box-sizing: border-box;
   text-align: center;
   overflow-wrap: anywhere;
   font-size: 10.56px;
-  font-weight: 800;
-}
-
-html.${className} app-settings .blobio-extension-clan-text-group > .blobio-extension-setting-row {
-  grid-column: 1 / -1;
 }
 
 html.${className} app-settings .blobio-clan-text-main-row {
   display: grid;
   grid-template-columns: auto minmax(0, 1fr) 34px;
   width: 100%;
-  box-sizing: border-box;
-}
-
-html.${className} app-settings .blobio-clan-text-dropdown-button {
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  box-sizing: border-box;
-  width: 32px;
-  height: 32px;
-  padding: 0;
-  border: 1px solid rgba(130, 255, 166, 0.72);
-  border-radius: 5px;
-  outline: none;
-  background: rgba(0, 0, 0, 0.74);
-  color: #ecfff1;
-  text-align: center;
-  text-shadow: 0 0 5px rgba(255, 255, 255, 0.76), 0 0 12px rgba(77, 255, 126, 0.74);
-  box-shadow: inset 0 0 9px rgba(79, 255, 130, 0.12), 0 0 12px rgba(79, 255, 130, 0.26);
-  cursor: pointer;
-}
-
-html.${className} app-settings .blobio-clan-text-dropdown-button:hover,
-html.${className} app-settings .blobio-clan-text-dropdown-button:focus-visible {
-  border-color: rgba(151, 255, 181, 0.96);
-  box-shadow: inset 0 0 11px rgba(79, 255, 130, 0.18), 0 0 15px rgba(79, 255, 130, 0.42);
-}
-
-html.${className} app-settings .blobio-clan-text-dropdown-symbol {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 0 0 1px;
-  color: inherit;
-  font-size: 22px;
-  font-weight: 900;
-  line-height: 1;
-  text-align: center;
-  text-shadow: inherit;
-  pointer-events: none;
-}
-
-html.${className} app-settings .blobio-clan-text-button-menu {
-  display: grid;
-  gap: 7px;
-  width: 100%;
-  min-width: 0;
-  padding: 10px 10px 10px 22px;
-  border: 1px solid rgba(142, 255, 174, 0.28);
-  border-radius: 8px;
-  background: linear-gradient(145deg, rgba(3, 31, 19, 0.82), rgba(1, 10, 7, 0.84));
-  box-shadow: inset 0 0 14px rgba(79, 255, 130, 0.08), 0 0 10px rgba(79, 255, 130, 0.12);
-  box-sizing: border-box;
-}
-
-html.${className} app-settings .blobio-clan-text-button-menu[hidden] {
-  display: none !important;
 }
 
 html.${className} app-settings .blobio-clan-text-checkbox-row {
@@ -20017,25 +19707,13 @@ html.${className} app-settings .blobio-clan-text-checkbox-row {
   align-items: center;
   gap: 8px;
   min-width: 0;
-  color: #dfffe6;
   font-size: 12px;
-  font-weight: 800;
-  cursor: pointer;
 }
 
 html.${className} app-settings .blobio-clan-text-checkbox-row input {
   width: 15px !important;
   height: 15px !important;
   margin: 0;
-  accent-color: #5bff84;
-}
-
-html.${className} app-settings .blobio-clan-text-button-menu.is-disabled {
-  opacity: 0.54;
-}
-
-html.${className} app-settings .blobio-clan-text-button-menu.is-disabled .blobio-clan-text-checkbox-row {
-  filter: saturate(0.7);
 }
 
 html.${className} app-settings .blobio-config-manager-main-row {
@@ -20049,30 +19727,14 @@ html.${className} app-settings .blobio-config-manager-menu {
 html.${className} app-settings .blobio-config-manager-action {
   min-width: 0;
   padding: 10px 6px;
-  border: 1px solid rgba(142, 255, 174, 0.5);
-  border-radius: 6px;
-  background: rgba(8, 58, 32, 0.82);
-  color: #e4ffeb;
-  font: inherit;
   font-size: 12px;
-  font-weight: 700;
-  cursor: pointer;
-}
-
-html.${className} app-settings .blobio-config-manager-action:hover,
-html.${className} app-settings .blobio-config-manager-action:focus-visible {
-  border-color: #c5ffd2;
-  background: rgba(23, 96, 48, 0.9);
-  box-shadow: 0 0 12px rgba(79, 255, 130, 0.24);
 }
 
 html.${className} app-settings .blobio-config-manager-status {
   grid-column: 1 / -1;
-  color: #dfffe6;
   font-size: 12px;
 }
 
-html.${className} app-settings .blobio-config-manager-status:empty,
 html.${className} app-settings .blobio-config-manager-menu input[hidden] {
   display: none !important;
 }
@@ -20083,77 +19745,10 @@ html.${className} app-settings .blobio-friend-minimap-controls {
   padding-top: 3px;
 }
 
-html.${className} app-settings .blobio-jelly-setting-group {
-  display: grid;
-  grid-column: 1 / -1;
-  gap: 8px;
-  min-width: 0;
-}
-
 html.${className} app-settings .blobio-jelly-setting-row {
   display: grid;
   grid-template-columns: auto minmax(0, 1fr) 34px;
   width: 100%;
-  box-sizing: border-box;
-}
-
-html.${className} app-settings .blobio-jelly-dropdown-button {
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  box-sizing: border-box;
-  width: 32px;
-  height: 32px;
-  padding: 0;
-  border: 1px solid rgba(130, 255, 166, 0.72);
-  border-radius: 5px;
-  outline: none;
-  background: rgba(0, 0, 0, 0.74);
-  color: #ecfff1;
-  text-align: center;
-  text-shadow: 0 0 5px rgba(255, 255, 255, 0.76), 0 0 12px rgba(77, 255, 126, 0.74);
-  box-shadow: inset 0 0 9px rgba(79, 255, 130, 0.12), 0 0 12px rgba(79, 255, 130, 0.26);
-  cursor: pointer;
-}
-
-html.${className} app-settings .blobio-jelly-dropdown-button:hover,
-html.${className} app-settings .blobio-jelly-dropdown-button:focus-visible {
-  border-color: rgba(151, 255, 181, 0.96);
-  box-shadow: inset 0 0 11px rgba(79, 255, 130, 0.18), 0 0 15px rgba(79, 255, 130, 0.42);
-}
-
-html.${className} app-settings .blobio-jelly-dropdown-symbol {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 0 0 1px;
-  color: inherit;
-  font-size: 22px;
-  font-weight: 900;
-  line-height: 1;
-  text-align: center;
-  text-shadow: inherit;
-  pointer-events: none;
-}
-
-html.${className} app-settings .blobio-jelly-button-menu {
-  display: grid;
-  gap: 9px;
-  width: 100%;
-  min-width: 0;
-  padding: 11px;
-  border: 1px solid rgba(142, 255, 174, 0.38);
-  border-radius: 9px;
-  background: linear-gradient(145deg, rgba(3, 31, 19, 0.94), rgba(1, 10, 7, 0.94));
-  box-shadow: inset 0 0 18px rgba(79, 255, 130, 0.12), 0 0 14px rgba(79, 255, 130, 0.16);
-  box-sizing: border-box;
-}
-
-html.${className} app-settings .blobio-jelly-button-menu[hidden] {
-  display: none !important;
 }
 
 html.${className} app-settings .blobio-jelly-option-row {
@@ -20161,97 +19756,19 @@ html.${className} app-settings .blobio-jelly-option-row {
   grid-template-columns: 18px minmax(0, 1fr);
   align-items: center;
   gap: 8px;
-  color: #dfffe6;
   font-size: 12px;
-  font-weight: 800;
-  text-shadow: 0 0 7px rgba(77, 255, 126, 0.5);
-  cursor: pointer;
 }
 
 html.${className} app-settings .blobio-jelly-option-row input {
   width: 16px !important;
   height: 16px !important;
   margin: 0 !important;
-  accent-color: rgb(74, 229, 111);
-}
-
-html.${className} app-settings .blobio-cell-mass-setting-group {
-  display: grid;
-  grid-column: 1 / -1;
-  gap: 8px;
-  min-width: 0;
 }
 
 html.${className} app-settings .blobio-cell-mass-setting-row {
   display: grid;
   grid-template-columns: auto minmax(0, 1fr) 34px;
   width: 100%;
-  box-sizing: border-box;
-}
-
-html.${className} app-settings .blobio-cell-mass-dropdown-button {
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  box-sizing: border-box;
-  width: 32px;
-  height: 32px;
-  padding: 0;
-  border: 1px solid rgba(130, 255, 166, 0.72);
-  border-radius: 5px;
-  outline: none;
-  background: rgba(0, 0, 0, 0.74);
-  color: #ecfff1;
-  text-align: center;
-  text-shadow: 0 0 5px rgba(255, 255, 255, 0.76), 0 0 12px rgba(77, 255, 126, 0.74);
-  box-shadow: inset 0 0 9px rgba(79, 255, 130, 0.12), 0 0 12px rgba(79, 255, 130, 0.26);
-  cursor: pointer;
-}
-
-html.${className} app-settings .blobio-cell-mass-dropdown-button:hover,
-html.${className} app-settings .blobio-cell-mass-dropdown-button:focus-visible {
-  border-color: rgba(151, 255, 181, 0.96);
-  box-shadow: inset 0 0 11px rgba(79, 255, 130, 0.18), 0 0 15px rgba(79, 255, 130, 0.42);
-}
-
-html.${className} app-settings .blobio-cell-mass-dropdown-symbol {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 0 0 1px;
-  color: inherit;
-  font-size: 22px;
-  font-weight: 900;
-  line-height: 1;
-  text-align: center;
-  text-shadow: inherit;
-  pointer-events: none;
-}
-
-html.${className} app-settings .blobio-cell-mass-button-menu {
-  display: grid;
-  gap: 9px;
-  width: 100%;
-  min-width: 0;
-  max-height: 520px;
-  padding: 11px;
-  overflow-x: hidden;
-  overflow-y: auto;
-  overscroll-behavior: contain;
-  border: 1px solid rgba(142, 255, 174, 0.38);
-  border-radius: 9px;
-  background: linear-gradient(145deg, rgba(3, 31, 19, 0.94), rgba(1, 10, 7, 0.94));
-  box-shadow: inset 0 0 18px rgba(79, 255, 130, 0.12), 0 0 14px rgba(79, 255, 130, 0.16);
-  box-sizing: border-box;
-  scrollbar-width: thin;
-  scrollbar-color: rgba(100, 232, 133, 0.88) rgba(0, 18, 10, 0.72);
-}
-
-html.${className} app-settings .blobio-cell-mass-button-menu[hidden] {
-  display: none !important;
 }
 
 html.${className} app-settings .blobio-cell-mass-section-title {
@@ -20261,24 +19778,9 @@ html.${className} app-settings .blobio-cell-mass-section-title {
   gap: 8px;
   margin-top: 5px;
   padding: 4px 0;
-  color: #c8ffd4;
   font-size: 14px;
-  font-weight: 900;
   line-height: 1.2;
   text-align: center;
-  text-shadow: 0 0 7px rgba(77, 255, 126, 0.5);
-}
-
-html.${className} app-settings .blobio-cell-mass-section-title::before,
-html.${className} app-settings .blobio-cell-mass-section-title::after {
-  content: "";
-  height: 1px;
-  background: linear-gradient(90deg, rgba(112, 255, 153, 0), rgba(112, 255, 153, 0.68));
-  box-shadow: 0 0 7px rgba(79, 255, 130, 0.26);
-}
-
-html.${className} app-settings .blobio-cell-mass-section-title::after {
-  background: linear-gradient(90deg, rgba(112, 255, 153, 0.68), rgba(112, 255, 153, 0));
 }
 
 html.${className} app-settings .blobio-cell-mass-checkbox-row {
@@ -20287,17 +19789,13 @@ html.${className} app-settings .blobio-cell-mass-checkbox-row {
   align-items: center;
   gap: 8px;
   min-width: 0;
-  color: #dfffe6;
   font-size: 12px;
-  font-weight: 800;
-  cursor: pointer;
 }
 
 html.${className} app-settings .blobio-cell-mass-checkbox-row input {
   width: 16px !important;
   height: 16px !important;
   margin: 0 !important;
-  accent-color: rgb(74, 229, 111);
 }
 
 html.${className} app-settings .blobio-cell-mass-slider-row {
@@ -20306,9 +19804,7 @@ html.${className} app-settings .blobio-cell-mass-slider-row {
   align-items: center;
   gap: 8px;
   min-width: 0;
-  color: #dfffe6;
   font-size: 12px;
-  font-weight: 800;
 }
 
 html.${className} app-settings .blobio-cell-mass-slider-input {
@@ -20317,132 +19813,16 @@ html.${className} app-settings .blobio-cell-mass-slider-input {
   height: 18px;
   margin: 0;
   padding: 0;
-  appearance: none;
-  -webkit-appearance: none;
-  background: transparent;
-  cursor: pointer;
-}
-
-html.${className} app-settings .blobio-cell-mass-slider-input::-webkit-slider-runnable-track {
-  height: 6px;
-  border: 1px solid rgba(147, 255, 177, 0.62);
-  border-radius: 999px;
-  background: linear-gradient(90deg, rgba(13, 76, 34, 0.94), rgba(91, 238, 124, 0.94));
-  box-shadow: inset 0 0 5px rgba(0, 0, 0, 0.58), 0 0 8px rgba(79, 255, 130, 0.28);
-}
-
-html.${className} app-settings .blobio-cell-mass-slider-input::-webkit-slider-thumb {
-  width: 16px;
-  height: 16px;
-  margin-top: -6px;
-  border: 1px solid rgba(225, 255, 233, 0.96);
-  border-radius: 50%;
-  appearance: none;
-  -webkit-appearance: none;
-  background: linear-gradient(145deg, #c5ffd2, #37cb69);
-  box-shadow: 0 0 10px rgba(79, 255, 130, 0.72), inset 0 0 5px rgba(255, 255, 255, 0.42);
-}
-
-html.${className} app-settings .blobio-cell-mass-slider-input::-moz-range-track {
-  height: 6px;
-  border: 1px solid rgba(147, 255, 177, 0.62);
-  border-radius: 999px;
-  background: linear-gradient(90deg, rgba(13, 76, 34, 0.94), rgba(91, 238, 124, 0.94));
-  box-shadow: inset 0 0 5px rgba(0, 0, 0, 0.58), 0 0 8px rgba(79, 255, 130, 0.28);
-}
-
-html.${className} app-settings .blobio-cell-mass-slider-input::-moz-range-thumb {
-  width: 16px;
-  height: 16px;
-  border: 1px solid rgba(225, 255, 233, 0.96);
-  border-radius: 50%;
-  background: linear-gradient(145deg, #c5ffd2, #37cb69);
-  box-shadow: 0 0 10px rgba(79, 255, 130, 0.72), inset 0 0 5px rgba(255, 255, 255, 0.42);
 }
 
 html.${className} app-settings .blobio-cell-mass-slider-value {
-  color: #c8ffd4;
-  font-variant-numeric: tabular-nums;
   text-align: right;
-}
-
-html.${className} app-settings .blobio-fps-saver-setting-group {
-  display: grid;
-  grid-column: 1 / -1;
-  gap: 8px;
-  min-width: 0;
 }
 
 html.${className} app-settings .blobio-fps-saver-setting-row {
   display: grid;
   grid-template-columns: auto minmax(0, 1fr) 34px;
   width: 100%;
-  box-sizing: border-box;
-}
-
-html.${className} app-settings .blobio-fps-saver-dropdown-button {
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  box-sizing: border-box;
-  width: 32px;
-  height: 32px;
-  padding: 0;
-  border: 1px solid rgba(130, 255, 166, 0.72);
-  border-radius: 5px;
-  outline: none;
-  background: rgba(0, 0, 0, 0.74);
-  color: #ecfff1;
-  text-align: center;
-  text-shadow: 0 0 5px rgba(255, 255, 255, 0.76), 0 0 12px rgba(77, 255, 126, 0.74);
-  box-shadow: inset 0 0 9px rgba(79, 255, 130, 0.12), 0 0 12px rgba(79, 255, 130, 0.26);
-  cursor: pointer;
-}
-
-html.${className} app-settings .blobio-fps-saver-dropdown-button:hover,
-html.${className} app-settings .blobio-fps-saver-dropdown-button:focus-visible {
-  border-color: rgba(151, 255, 181, 0.96);
-  box-shadow: inset 0 0 11px rgba(79, 255, 130, 0.18), 0 0 15px rgba(79, 255, 130, 0.42);
-}
-
-html.${className} app-settings .blobio-fps-saver-dropdown-symbol {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 0 0 1px;
-  color: inherit;
-  font-size: 22px;
-  font-weight: 900;
-  line-height: 1;
-  text-align: center;
-  text-shadow: inherit;
-  pointer-events: none;
-}
-
-html.${className} app-settings .blobio-fps-saver-button-menu {
-  display: grid;
-  gap: 9px;
-  width: 100%;
-  min-width: 0;
-  max-height: 520px;
-  padding: 11px;
-  overflow-x: hidden;
-  overflow-y: auto;
-  overscroll-behavior: contain;
-  border: 1px solid rgba(142, 255, 174, 0.38);
-  border-radius: 9px;
-  background: linear-gradient(145deg, rgba(3, 31, 19, 0.94), rgba(1, 10, 7, 0.94));
-  box-shadow: inset 0 0 18px rgba(79, 255, 130, 0.12), 0 0 14px rgba(79, 255, 130, 0.16);
-  box-sizing: border-box;
-  scrollbar-width: thin;
-  scrollbar-color: rgba(100, 232, 133, 0.88) rgba(0, 18, 10, 0.72);
-}
-
-html.${className} app-settings .blobio-fps-saver-button-menu[hidden] {
-  display: none !important;
 }
 
 html.${className} app-settings .blobio-fps-saver-section-title {
@@ -20452,24 +19832,9 @@ html.${className} app-settings .blobio-fps-saver-section-title {
   gap: 8px;
   margin-top: 5px;
   padding: 4px 0;
-  color: #c8ffd4;
   font-size: 14px;
-  font-weight: 900;
   line-height: 1.2;
   text-align: center;
-  text-shadow: 0 0 7px rgba(77, 255, 126, 0.5);
-}
-
-html.${className} app-settings .blobio-fps-saver-section-title::before,
-html.${className} app-settings .blobio-fps-saver-section-title::after {
-  content: "";
-  height: 1px;
-  background: linear-gradient(90deg, rgba(112, 255, 153, 0), rgba(112, 255, 153, 0.68));
-  box-shadow: 0 0 7px rgba(79, 255, 130, 0.26);
-}
-
-html.${className} app-settings .blobio-fps-saver-section-title::after {
-  background: linear-gradient(90deg, rgba(112, 255, 153, 0.68), rgba(112, 255, 153, 0));
 }
 
 html.${className} app-settings .blobio-fps-saver-checkbox-row {
@@ -20478,17 +19843,13 @@ html.${className} app-settings .blobio-fps-saver-checkbox-row {
   align-items: center;
   gap: 8px;
   min-width: 0;
-  color: #dfffe6;
   font-size: 12px;
-  font-weight: 800;
-  cursor: pointer;
 }
 
 html.${className} app-settings .blobio-fps-saver-checkbox-row input {
   width: 16px !important;
   height: 16px !important;
   margin: 0 !important;
-  accent-color: rgb(74, 229, 111);
 }
 
 html.${className} app-settings .blobio-fps-saver-slider-row {
@@ -20497,9 +19858,7 @@ html.${className} app-settings .blobio-fps-saver-slider-row {
   align-items: center;
   gap: 8px;
   min-width: 0;
-  color: #dfffe6;
   font-size: 12px;
-  font-weight: 800;
 }
 
 html.${className} app-settings .blobio-fps-saver-slider-input {
@@ -20508,168 +19867,16 @@ html.${className} app-settings .blobio-fps-saver-slider-input {
   height: 18px;
   margin: 0;
   padding: 0;
-  appearance: none;
-  -webkit-appearance: none;
-  background: transparent;
-  cursor: pointer;
-}
-
-html.${className} app-settings .blobio-fps-saver-slider-input::-webkit-slider-runnable-track {
-  height: 6px;
-  border: 1px solid rgba(147, 255, 177, 0.62);
-  border-radius: 999px;
-  background: linear-gradient(90deg, rgba(13, 76, 34, 0.94), rgba(91, 238, 124, 0.94));
-  box-shadow: inset 0 0 5px rgba(0, 0, 0, 0.58), 0 0 8px rgba(79, 255, 130, 0.28);
-}
-
-html.${className} app-settings .blobio-fps-saver-slider-input::-webkit-slider-thumb {
-  width: 16px;
-  height: 16px;
-  margin-top: -6px;
-  border: 1px solid rgba(225, 255, 233, 0.96);
-  border-radius: 50%;
-  appearance: none;
-  -webkit-appearance: none;
-  background: linear-gradient(145deg, #c5ffd2, #37cb69);
-  box-shadow: 0 0 10px rgba(79, 255, 130, 0.72), inset 0 0 5px rgba(255, 255, 255, 0.42);
-}
-
-html.${className} app-settings .blobio-fps-saver-slider-input::-moz-range-track {
-  height: 6px;
-  border: 1px solid rgba(147, 255, 177, 0.62);
-  border-radius: 999px;
-  background: linear-gradient(90deg, rgba(13, 76, 34, 0.94), rgba(91, 238, 124, 0.94));
-  box-shadow: inset 0 0 5px rgba(0, 0, 0, 0.58), 0 0 8px rgba(79, 255, 130, 0.28);
-}
-
-html.${className} app-settings .blobio-fps-saver-slider-input::-moz-range-thumb {
-  width: 16px;
-  height: 16px;
-  border: 1px solid rgba(225, 255, 233, 0.96);
-  border-radius: 50%;
-  background: linear-gradient(145deg, #c5ffd2, #37cb69);
-  box-shadow: 0 0 10px rgba(79, 255, 130, 0.72), inset 0 0 5px rgba(255, 255, 255, 0.42);
 }
 
 html.${className} app-settings .blobio-fps-saver-slider-value {
-  color: #c8ffd4;
-  font-variant-numeric: tabular-nums;
   text-align: right;
-}
-
-html.${className} app-settings .blobio-virus-setting-group {
-  display: grid;
-  grid-column: 1 / -1;
-  gap: 8px;
-  min-width: 0;
 }
 
 html.${className} app-settings .blobio-virus-setting-row {
   display: grid;
   grid-template-columns: auto minmax(0, 1fr) 34px;
   width: 100%;
-  box-sizing: border-box;
-}
-
-html.${className} app-settings .blobio-virus-dropdown-button {
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  box-sizing: border-box;
-  width: 32px;
-  height: 32px;
-  padding: 0;
-  border: 1px solid rgba(130, 255, 166, 0.72);
-  border-radius: 5px;
-  outline: none;
-  background: rgba(0, 0, 0, 0.74);
-  color: #ecfff1;
-  text-align: center;
-  text-shadow: 0 0 5px rgba(255, 255, 255, 0.76), 0 0 12px rgba(77, 255, 126, 0.74);
-  box-shadow: inset 0 0 9px rgba(79, 255, 130, 0.12), 0 0 12px rgba(79, 255, 130, 0.26);
-  cursor: pointer;
-}
-
-html.${className} app-settings .blobio-virus-dropdown-button:hover,
-html.${className} app-settings .blobio-virus-dropdown-button:focus-visible {
-  border-color: rgba(151, 255, 181, 0.96);
-  box-shadow: inset 0 0 11px rgba(79, 255, 130, 0.18), 0 0 15px rgba(79, 255, 130, 0.42);
-}
-
-html.${className} app-settings .blobio-virus-dropdown-symbol {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 0 0 1px;
-  color: inherit;
-  font-size: 22px;
-  font-weight: 900;
-  line-height: 1;
-  text-align: center;
-  text-shadow: inherit;
-  pointer-events: none;
-}
-
-html.${className} app-settings .blobio-virus-mothercell-button-menu {
-  display: grid;
-  gap: 11px;
-  width: 100%;
-  min-width: 0;
-  padding: 11px;
-  border: 1px solid rgba(142, 255, 174, 0.38);
-  border-radius: 9px;
-  background: linear-gradient(145deg, rgba(3, 31, 19, 0.94), rgba(1, 10, 7, 0.94));
-  box-shadow: inset 0 0 18px rgba(79, 255, 130, 0.12), 0 0 14px rgba(79, 255, 130, 0.16);
-  box-sizing: border-box;
-  max-height: 380px;
-  overflow-y: scroll;
-  overflow-x: hidden;
-  overscroll-behavior: contain;
-  scrollbar-width: thin;
-  scrollbar-color: rgba(100, 232, 133, 0.88) rgba(0, 18, 10, 0.72);
-}
-
-html.${className} app-settings .content-container.scroll {
-  scrollbar-width: thin;
-  scrollbar-color: rgba(100, 232, 133, 0.88) rgba(0, 18, 10, 0.72);
-}
-
-html.${className} app-settings .blobio-virus-mothercell-button-menu::-webkit-scrollbar,
-html.${className} app-settings .content-container.scroll::-webkit-scrollbar {
-  width: 8px;
-  background: rgba(0, 18, 10, 0.72) !important;
-}
-
-html.${className} app-settings .blobio-virus-mothercell-button-menu::-webkit-scrollbar-track,
-html.${className} app-settings .content-container.scroll::-webkit-scrollbar-track {
-  border-radius: 8px;
-  background: rgba(0, 18, 10, 0.72) !important;
-  box-shadow: inset 0 0 5px rgba(0, 0, 0, 0.55);
-}
-
-html.${className} app-settings .blobio-virus-mothercell-button-menu::-webkit-scrollbar-thumb,
-html.${className} app-settings .content-container.scroll::-webkit-scrollbar-thumb {
-  border: 1px solid rgba(200, 255, 214, 0.52);
-  border-radius: 8px;
-  background: linear-gradient(180deg, rgba(111, 244, 145, 0.94), rgba(42, 150, 78, 0.94)) !important;
-  box-shadow: 0 0 7px rgba(79, 255, 130, 0.38);
-}
-
-html.${className} app-settings .blobio-virus-mothercell-button-menu::-webkit-scrollbar-thumb:hover,
-html.${className} app-settings .content-container.scroll::-webkit-scrollbar-thumb:hover {
-  background: linear-gradient(180deg, rgba(151, 255, 177, 0.98), rgba(57, 182, 94, 0.98)) !important;
-}
-
-html.${className} app-settings .blobio-virus-mothercell-button-menu::-webkit-scrollbar-corner,
-html.${className} app-settings .content-container.scroll::-webkit-scrollbar-corner {
-  background: rgba(0, 18, 10, 0.9) !important;
-}
-
-html.${className} app-settings .blobio-virus-mothercell-button-menu[hidden] {
-  display: none !important;
 }
 
 html.${className} app-settings .blobio-virus-preview {
@@ -20677,12 +19884,6 @@ html.${className} app-settings .blobio-virus-preview {
   width: 100%;
   min-height: 188px;
   overflow: hidden;
-  border: 1px solid rgba(190, 255, 206, 0.38);
-  border-radius: 8px;
-  background-position: center;
-  background-repeat: no-repeat;
-  background-size: cover;
-  box-shadow: inset 0 0 16px rgba(0, 0, 0, 0.48), 0 0 10px rgba(79, 255, 130, 0.14);
 }
 
 html.${className} app-settings .blobio-virus-preview-canvas {
@@ -20691,8 +19892,6 @@ html.${className} app-settings .blobio-virus-preview-canvas {
   top: 50%;
   width: 156px;
   height: 156px;
-  transform: translate(-50%, -50%);
-  pointer-events: none;
 }
 
 html.${className} app-settings .blobio-virus-preview-canvas[hidden] {
@@ -20704,9 +19903,6 @@ html.${className} app-settings .blobio-virus-section {
   gap: 10px;
   min-width: 0;
   padding: 9px;
-  border: 1px solid rgba(142, 255, 174, 0.28);
-  border-radius: 8px;
-  background: rgba(0, 18, 10, 0.36);
 }
 
 html.${className} app-settings .blobio-virus-section[hidden] {
@@ -20714,11 +19910,7 @@ html.${className} app-settings .blobio-virus-section[hidden] {
 }
 
 html.${className} app-settings .blobio-virus-section-title {
-  color: #c8ffd4;
   font-size: 12px;
-  font-weight: 900;
-  text-transform: uppercase;
-  letter-spacing: 0;
 }
 
 html.${className} app-settings .blobio-virus-controls {
@@ -20732,9 +19924,7 @@ html.${className} app-settings .blobio-virus-control {
   align-items: center;
   gap: 7px;
   min-width: 0;
-  color: #dfffe6;
   font-size: 12px;
-  font-weight: 800;
 }
 
 html.${className} app-settings .blobio-virus-color-control {
@@ -20748,20 +19938,11 @@ html.${className} app-settings .blobio-virus-color-wheel {
   width: 38px;
   height: 38px;
   overflow: hidden;
-  border: 1px solid rgba(232, 255, 238, 0.7);
-  border-radius: 50%;
-  background: conic-gradient(#ff0000, #ffff00, #00ff00, #00ffff, #0000ff, #ff00ff, #ff0000);
-  box-shadow: 0 0 10px rgba(79, 255, 130, 0.24);
-  transform: translateX(-10px);
 }
 
 html.${className} app-settings .blobio-virus-color-swatch {
   width: 17px;
   height: 17px;
-  border: 2px solid rgba(0, 0, 0, 0.78);
-  border-radius: 50%;
-  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.62);
-  pointer-events: none;
 }
 
 html.${className} app-settings .blobio-virus-color-input {
@@ -20770,9 +19951,6 @@ html.${className} app-settings .blobio-virus-color-input {
   width: 100% !important;
   height: 100% !important;
   padding: 0 !important;
-  border: 0 !important;
-  opacity: 0;
-  cursor: pointer;
 }
 
 html.${className} app-settings .blobio-virus-alpha-control {
@@ -20785,52 +19963,9 @@ html.${className} app-settings .blobio-virus-alpha-input {
   height: 18px;
   margin: 0;
   padding: 0;
-  appearance: none;
-  -webkit-appearance: none;
-  background: transparent;
-  cursor: pointer;
-}
-
-html.${className} app-settings .blobio-virus-alpha-input::-webkit-slider-runnable-track {
-  height: 6px;
-  border: 1px solid rgba(147, 255, 177, 0.62);
-  border-radius: 999px;
-  background: linear-gradient(90deg, rgba(13, 76, 34, 0.94), rgba(91, 238, 124, 0.94));
-  box-shadow: inset 0 0 5px rgba(0, 0, 0, 0.58), 0 0 8px rgba(79, 255, 130, 0.28);
-}
-
-html.${className} app-settings .blobio-virus-alpha-input::-webkit-slider-thumb {
-  width: 16px;
-  height: 16px;
-  margin-top: -6px;
-  border: 1px solid rgba(225, 255, 233, 0.96);
-  border-radius: 50%;
-  appearance: none;
-  -webkit-appearance: none;
-  background: linear-gradient(145deg, #c5ffd2, #37cb69);
-  box-shadow: 0 0 10px rgba(79, 255, 130, 0.72), inset 0 0 5px rgba(255, 255, 255, 0.42);
-}
-
-html.${className} app-settings .blobio-virus-alpha-input::-moz-range-track {
-  height: 6px;
-  border: 1px solid rgba(147, 255, 177, 0.62);
-  border-radius: 999px;
-  background: linear-gradient(90deg, rgba(13, 76, 34, 0.94), rgba(91, 238, 124, 0.94));
-  box-shadow: inset 0 0 5px rgba(0, 0, 0, 0.58), 0 0 8px rgba(79, 255, 130, 0.28);
-}
-
-html.${className} app-settings .blobio-virus-alpha-input::-moz-range-thumb {
-  width: 16px;
-  height: 16px;
-  border: 1px solid rgba(225, 255, 233, 0.96);
-  border-radius: 50%;
-  background: linear-gradient(145deg, #c5ffd2, #37cb69);
-  box-shadow: 0 0 10px rgba(79, 255, 130, 0.72), inset 0 0 5px rgba(255, 255, 255, 0.42);
 }
 
 html.${className} app-settings .blobio-virus-alpha-value {
-  color: #c8ffd4;
-  font-variant-numeric: tabular-nums;
   text-align: right;
 }
 
@@ -20846,23 +19981,6 @@ html.${className} app-settings .blobio-virus-mask-button {
   min-width: 0;
   height: 66px;
   padding: 5px;
-  border: 1px solid rgba(142, 255, 174, 0.32);
-  border-radius: 8px;
-  outline: none;
-  background: rgba(0, 18, 10, 0.72);
-  box-shadow: inset 0 0 10px rgba(79, 255, 130, 0.08);
-  cursor: pointer;
-}
-
-html.${className} app-settings .blobio-virus-mask-button:hover,
-html.${className} app-settings .blobio-virus-mask-button:focus-visible {
-  border-color: rgba(196, 255, 211, 0.72);
-}
-
-html.${className} app-settings .blobio-virus-mask-button.is-selected {
-  border-color: rgba(215, 255, 224, 0.94);
-  background: rgba(11, 74, 38, 0.88);
-  box-shadow: 0 0 13px rgba(79, 255, 130, 0.36), inset 0 0 11px rgba(79, 255, 130, 0.16);
 }
 
 html.${className} app-settings .blobio-virus-mask-button img {
@@ -20871,7 +19989,6 @@ html.${className} app-settings .blobio-virus-mask-button img {
   height: 54px;
   max-width: 100%;
   object-fit: contain;
-  pointer-events: none;
 }
 
 html.${className} app-settings .blobio-virus-rotate-row {
@@ -20879,10 +19996,7 @@ html.${className} app-settings .blobio-virus-rotate-row {
   align-items: center;
   justify-self: start;
   gap: 8px;
-  color: #dfffe6;
   font-size: 12px;
-  font-weight: 800;
-  cursor: pointer;
 }
 
 html.${className} app-settings .blobio-virus-rotate-row[hidden] {
@@ -20892,80 +20006,12 @@ html.${className} app-settings .blobio-virus-rotate-row[hidden] {
 html.${className} app-settings .blobio-virus-rotate-input {
   width: 16px !important;
   height: 16px !important;
-  accent-color: #62e77d;
-}
-
-html.${className} app-settings .blobio-cell-ring-setting-group {
-  display: grid;
-  gap: 8px;
-  min-width: 0;
 }
 
 html.${className} app-settings .blobio-cell-ring-setting-row {
   display: grid;
   grid-template-columns: auto minmax(0, 1fr) 34px;
   width: 100%;
-  box-sizing: border-box;
-}
-
-html.${className} app-settings .blobio-cell-ring-dropdown-button {
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  box-sizing: border-box;
-  width: 32px;
-  height: 32px;
-  padding: 0;
-  border: 1px solid rgba(130, 255, 166, 0.72);
-  border-radius: 5px;
-  outline: none;
-  background: rgba(0, 0, 0, 0.74);
-  color: #ecfff1;
-  text-align: center;
-  text-shadow: 0 0 5px rgba(255, 255, 255, 0.76), 0 0 12px rgba(77, 255, 126, 0.74);
-  box-shadow: inset 0 0 9px rgba(79, 255, 130, 0.12), 0 0 12px rgba(79, 255, 130, 0.26);
-  cursor: pointer;
-}
-
-html.${className} app-settings .blobio-cell-ring-dropdown-button:hover,
-html.${className} app-settings .blobio-cell-ring-dropdown-button:focus-visible {
-  border-color: rgba(151, 255, 181, 0.96);
-  box-shadow: inset 0 0 11px rgba(79, 255, 130, 0.18), 0 0 15px rgba(79, 255, 130, 0.42);
-}
-
-html.${className} app-settings .blobio-cell-ring-dropdown-symbol {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 0 0 1px;
-  color: inherit;
-  font-size: 22px;
-  font-weight: 900;
-  line-height: 1;
-  pointer-events: none;
-}
-
-html.${className} app-settings .blobio-cell-ring-button-menu {
-  display: grid;
-  gap: 11px;
-  width: 100%;
-  min-width: 0;
-  max-height: 430px;
-  padding: 11px;
-  overflow-x: hidden;
-  overflow-y: auto;
-  border: 1px solid rgba(134, 255, 169, 0.36);
-  border-radius: 7px;
-  background: linear-gradient(180deg, rgba(0, 22, 12, 0.9), rgba(0, 10, 6, 0.86));
-  box-shadow: inset 0 0 18px rgba(79, 255, 130, 0.08);
-  box-sizing: border-box;
-}
-
-html.${className} app-settings .blobio-cell-ring-button-menu[hidden] {
-  display: none !important;
 }
 
 html.${className} app-settings .blobio-cell-ring-section {
@@ -20980,26 +20026,9 @@ html.${className} app-settings .blobio-cell-ring-section-title {
   align-items: center;
   gap: 8px;
   padding: 4px 0;
-  color: #dfffe6;
   font-size: 12px;
-  font-weight: 900;
   line-height: 1.2;
   text-align: center;
-  text-transform: uppercase;
-  letter-spacing: 0;
-  text-shadow: 0 0 8px rgba(130, 255, 166, 0.48);
-}
-
-html.${className} app-settings .blobio-cell-ring-section-title::before,
-html.${className} app-settings .blobio-cell-ring-section-title::after {
-  content: "";
-  height: 1px;
-  background: linear-gradient(90deg, rgba(112, 255, 153, 0), rgba(112, 255, 153, 0.68));
-  box-shadow: 0 0 7px rgba(79, 255, 130, 0.26);
-}
-
-html.${className} app-settings .blobio-cell-ring-section-title::after {
-  background: linear-gradient(90deg, rgba(112, 255, 153, 0.68), rgba(112, 255, 153, 0));
 }
 
 html.${className} app-settings .blobio-cell-ring-checkbox-row {
@@ -21007,15 +20036,12 @@ html.${className} app-settings .blobio-cell-ring-checkbox-row {
   align-items: center;
   gap: 8px;
   min-width: 0;
-  color: #effff3;
   font-size: 12px;
-  font-weight: 800;
 }
 
 html.${className} app-settings .blobio-cell-ring-checkbox-row input {
   width: 16px !important;
   height: 16px !important;
-  accent-color: #62e77d;
 }
 
 html.${className} app-settings .blobio-cell-ring-preview-layout {
@@ -21035,48 +20061,15 @@ html.${className} app-settings .blobio-cell-ring-preview-circle {
   width: 132px;
   aspect-ratio: 1;
   overflow: visible;
-  border: 3px solid rgba(230, 255, 72, 0.9);
-  border-radius: 50%;
-  background-color: rgba(199, 217, 0, 1);
-  box-shadow: 0 0 16px rgba(230, 255, 72, 0.75), 0 0 38px rgba(230, 255, 72, 0.48);
-  box-sizing: border-box;
   justify-self: center;
-  transition: background-color 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
-}
-
-html.${className} app-settings .blobio-cell-ring-preview-circle.is-transparent {
-  background-image:
-    linear-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255, 255, 255, 0.08) 1px, transparent 1px);
-  background-size: 18px 18px;
 }
 
 html.${className} app-settings .blobio-cell-ring-preview-name {
   max-width: 112px;
-  color: #ffffff;
   font-size: 18px;
-  font-weight: 900;
   text-align: center;
   line-height: 1;
   overflow-wrap: anywhere;
-  transform: translateY(0);
-  transition: color 180ms ease, transform 180ms ease, text-shadow 180ms ease;
-  text-shadow:
-    -1px -1px 0 rgba(0, 0, 0, 0.82),
-    1px -1px 0 rgba(0, 0, 0, 0.82),
-    -1px 1px 0 rgba(0, 0, 0, 0.82),
-    1px 1px 0 rgba(0, 0, 0, 0.82),
-    0 0 6px rgba(0, 0, 0, 0.82);
-}
-
-html.${className} app-settings .blobio-cell-ring-preview-name.is-vip {
-  transform: translateY(20px);
-  color: #ffe062;
-}
-
-html.${className} app-settings .blobio-cell-ring-preview-name.is-yt {
-  transform: translateY(20px);
-  color: #ff5a5f;
 }
 
 html.${className} app-settings .blobio-cell-ring-name-style-label {
@@ -21086,42 +20079,23 @@ html.${className} app-settings .blobio-cell-ring-name-style-label {
   max-width: 220px;
   min-width: 0;
   justify-self: start;
-  color: #effff3;
   font-size: 12px;
-  font-weight: 800;
 }
 
 html.${className} app-settings .blobio-cell-ring-name-style-select {
   width: min(220px, 100%);
   min-width: 0;
   min-height: 29px;
-  border: 1px solid rgba(130, 255, 166, 0.42);
-  border-radius: 5px;
-  background: linear-gradient(180deg, rgba(4, 35, 20, 0.94), rgba(0, 11, 7, 0.94));
-  color: #ecfff1;
   font-size: 12px;
-  font-weight: 800;
-  outline: none;
-  text-shadow: 0 0 7px rgba(77, 255, 126, 0.44);
-  box-shadow: inset 0 0 9px rgba(79, 255, 130, 0.12), 0 0 8px rgba(79, 255, 130, 0.14);
-  cursor: pointer;
 }
 
-html.${className} app-settings .blobio-cell-ring-name-style-select option {
-  background: #032414;
-  color: #ecfff1;
-}
-
-html.${className} app-settings .blobio-cell-ring-mode-row,
 html.${className} app-settings .blobio-cell-ring-control {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
   align-items: center;
   gap: 8px;
   min-width: 0;
-  color: #effff3;
   font-size: 12px;
-  font-weight: 800;
 }
 
 html.${className} app-settings .blobio-cell-ring-outline-color-control[hidden] {
@@ -21132,10 +20106,6 @@ html.${className} app-settings .blobio-cell-ring-solid-panel {
   display: grid;
   gap: 8px;
   padding: 8px;
-  border: 1px solid rgba(134, 255, 169, 0.24);
-  border-radius: 6px;
-  background: rgba(0, 0, 0, 0.24);
-  transition: max-height 160ms ease, opacity 140ms ease, padding 160ms ease, border-color 160ms ease;
   overflow: hidden;
 }
 
@@ -21152,53 +20122,19 @@ html.${className} app-settings .blobio-cell-ring-mode-button {
   grid-template-columns: repeat(2, minmax(0, 1fr));
   padding: 0;
   overflow: hidden;
-  border: 1px solid rgba(147, 255, 177, 0.58);
-  border-radius: 999px;
-  background: rgba(0, 18, 10, 0.82);
-  color: #ecfff1;
-  font: inherit;
-  cursor: pointer;
-  box-shadow: inset 0 0 9px rgba(79, 255, 130, 0.12), 0 0 9px rgba(79, 255, 130, 0.2);
-}
-
-html.${className} app-settings .blobio-cell-ring-mode-button::before {
-  position: absolute;
-  top: 3px;
-  bottom: 3px;
-  left: 3px;
-  width: calc((100% - 6px) / 2);
-  content: "";
-  border-radius: 999px;
-  background: linear-gradient(145deg, rgba(184, 255, 202, 0.96), rgba(47, 198, 94, 0.92));
-  box-shadow: 0 0 9px rgba(79, 255, 130, 0.5), inset 0 0 7px rgba(255, 255, 255, 0.28);
-  transition: transform 180ms ease;
-}
-
-html.${className} app-settings .blobio-cell-ring-mode-button.is-solid::before {
-  transform: translateX(100%);
 }
 
 html.${className} app-settings .blobio-cell-ring-mode-text {
   position: relative;
-  z-index: 1;
   display: flex;
   align-items: center;
   justify-content: center;
   min-width: 0;
   height: 100%;
   padding: 0 6px;
-  color: rgba(236, 255, 241, 0.74);
   font-size: 11px;
   line-height: 1;
   text-align: center;
-  transition: color 180ms ease, text-shadow 180ms ease;
-  pointer-events: none;
-}
-
-html.${className} app-settings .blobio-cell-ring-mode-button.is-sync .blobio-cell-ring-mode-text.is-sync,
-html.${className} app-settings .blobio-cell-ring-mode-button.is-solid .blobio-cell-ring-mode-text.is-solid {
-  color: #06210f;
-  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.38);
 }
 
 html.${className} app-settings .blobio-cell-ring-color-wheel {
@@ -21208,19 +20144,11 @@ html.${className} app-settings .blobio-cell-ring-color-wheel {
   width: 38px;
   height: 38px;
   overflow: hidden;
-  border: 1px solid rgba(232, 255, 238, 0.7);
-  border-radius: 50%;
-  background: conic-gradient(#ff0000, #ffff00, #00ff00, #00ffff, #0000ff, #ff00ff, #ff0000);
-  box-shadow: 0 0 10px rgba(79, 255, 130, 0.24);
 }
 
 html.${className} app-settings .blobio-cell-ring-color-swatch {
   width: 17px;
   height: 17px;
-  border: 2px solid rgba(0, 0, 0, 0.78);
-  border-radius: 50%;
-  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.62);
-  pointer-events: none;
 }
 
 html.${className} app-settings .blobio-cell-ring-color-input {
@@ -21229,116 +20157,30 @@ html.${className} app-settings .blobio-cell-ring-color-input {
   width: 100% !important;
   height: 100% !important;
   padding: 0 !important;
-  border: 0 !important;
-  opacity: 0;
-  cursor: pointer;
 }
 
 html.${className} app-settings .blobio-cell-ring-range-row {
   grid-template-columns: auto minmax(0, 1fr) 42px;
 }
 
-html.${className} app-settings .blobio-cell-ring-alpha-input,
-html.${className} app-settings .blobio-cell-ring-outline-alpha-input,
-html.${className} app-settings .blobio-cell-ring-size-input,
-html.${className} app-settings .blobio-cell-ring-border-width-input,
 html.${className} app-settings .blobio-cell-ring-cell-alpha-input {
   width: 100%;
   min-width: 0;
-  accent-color: #62e77d;
 }
 
 html.${className} app-settings .blobio-cell-ring-alpha-value {
   text-align: right;
-  color: #dfffe6;
   font-size: 11px;
-}
-
-html.${className} app-settings .blobio-background-setting-group {
-  display: grid;
-  grid-column: 1 / -1;
-  gap: 8px;
-  min-width: 0;
 }
 
 html.${className} app-settings .blobio-background-setting-row {
   display: grid;
   grid-template-columns: auto minmax(0, 1fr) 34px;
   width: 100%;
-  box-sizing: border-box;
-}
-
-html.${className} app-settings .blobio-background-dropdown-button {
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  box-sizing: border-box;
-  width: 32px;
-  height: 32px;
-  padding: 0;
-  border: 1px solid rgba(130, 255, 166, 0.72);
-  border-radius: 5px;
-  outline: none;
-  background: rgba(0, 0, 0, 0.74);
-  color: #ecfff1;
-  text-align: center;
-  text-shadow: 0 0 5px rgba(255, 255, 255, 0.76), 0 0 12px rgba(77, 255, 126, 0.74);
-  box-shadow: inset 0 0 9px rgba(79, 255, 130, 0.12), 0 0 12px rgba(79, 255, 130, 0.26);
-  cursor: pointer;
-}
-
-html.${className} app-settings .blobio-background-dropdown-button:hover,
-html.${className} app-settings .blobio-background-dropdown-button:focus-visible {
-  border-color: rgba(151, 255, 181, 0.96);
-  box-shadow: inset 0 0 11px rgba(79, 255, 130, 0.18), 0 0 15px rgba(79, 255, 130, 0.42);
-}
-
-html.${className} app-settings .blobio-background-dropdown-symbol {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 0 0 1px;
-  color: inherit;
-  font-size: 22px;
-  font-weight: 900;
-  line-height: 1;
-  text-align: center;
-  text-shadow: inherit;
-  pointer-events: none;
-}
-
-html.${className} app-settings .blobio-background-button-menu {
-  display: grid;
-  gap: 11px;
-  width: 100%;
-  min-width: 0;
-  max-height: 390px;
-  padding: 11px;
-  overflow-x: hidden;
-  overflow-y: auto;
-  overscroll-behavior: contain;
-  border: 1px solid rgba(142, 255, 174, 0.38);
-  border-radius: 9px;
-  background: linear-gradient(145deg, rgba(3, 31, 19, 0.94), rgba(1, 10, 7, 0.94));
-  box-shadow: inset 0 0 18px rgba(79, 255, 130, 0.12), 0 0 14px rgba(79, 255, 130, 0.16);
-  box-sizing: border-box;
-  scrollbar-width: thin;
-  scrollbar-color: rgba(100, 232, 133, 0.88) rgba(0, 18, 10, 0.72);
-}
-
-html.${className} app-settings .blobio-background-button-menu[hidden] {
-  display: none !important;
 }
 
 html.${className} app-settings .blobio-background-preview {
   min-height: 54px;
-  border: 1px solid rgba(190, 255, 206, 0.38);
-  border-radius: 8px;
-  background: rgba(34, 34, 34, 1);
-  box-shadow: inset 0 0 16px rgba(0, 0, 0, 0.48), 0 0 10px rgba(79, 255, 130, 0.14);
 }
 
 html.${className} app-settings .blobio-background-mode-row {
@@ -21346,39 +20188,13 @@ html.${className} app-settings .blobio-background-mode-row {
   grid-template-columns: auto 112px;
   align-items: center;
   gap: 10px;
-  color: #dfffe6;
   font-size: 12px;
-  font-weight: 800;
 }
 
 html.${className} app-settings .blobio-background-mode-button {
   position: relative;
   height: 30px;
   overflow: hidden;
-  border: 1px solid rgba(147, 255, 177, 0.58);
-  border-radius: 999px;
-  background: rgba(0, 18, 10, 0.82);
-  color: #ecfff1;
-  font: inherit;
-  cursor: pointer;
-  box-shadow: inset 0 0 9px rgba(79, 255, 130, 0.12), 0 0 9px rgba(79, 255, 130, 0.2);
-}
-
-html.${className} app-settings .blobio-background-mode-button::before {
-  content: "";
-  position: absolute;
-  top: 3px;
-  left: 4px;
-  width: 50px;
-  height: 22px;
-  border-radius: 999px;
-  background: linear-gradient(145deg, #baffca, #35c968);
-  box-shadow: 0 0 9px rgba(79, 255, 130, 0.56);
-  transition: transform 180ms ease;
-}
-
-html.${className} app-settings .blobio-background-mode-button.is-gradient::before {
-  transform: translateX(52px);
 }
 
 html.${className} app-settings .blobio-background-mode-text {
@@ -21387,44 +20203,11 @@ html.${className} app-settings .blobio-background-mode-text {
   display: flex;
   align-items: center;
   justify-content: center;
-  transition: transform 180ms ease, opacity 180ms ease;
-  pointer-events: none;
-}
-
-html.${className} app-settings .blobio-background-mode-text.is-solid {
-  transform: translateX(0);
-  opacity: 1;
-}
-
-html.${className} app-settings .blobio-background-mode-text.is-gradient {
-  transform: translateX(-100%);
-  opacity: 0;
-}
-
-html.${className} app-settings .blobio-background-mode-button.is-gradient .blobio-background-mode-text.is-solid {
-  transform: translateX(100%);
-  opacity: 0;
-}
-
-html.${className} app-settings .blobio-background-mode-button.is-gradient .blobio-background-mode-text.is-gradient {
-  transform: translateX(0);
-  opacity: 1;
-}
-
-html.${className} app-settings .blobio-virus-mode-button::before {
-  width: 72px !important;
-  transform: translateX(0) !important;
-}
-
-html.${className} app-settings .blobio-virus-mode-button.is-shader::before {
-  transform: translateX(76px) !important;
 }
 
 html.${className} app-settings .blobio-virus-mode-button .blobio-virus-mode-text {
   inset: 0 auto 0 auto !important;
   width: 50% !important;
-  transform: none !important;
-  opacity: 0.66 !important;
 }
 
 html.${className} app-settings .blobio-virus-mode-text.is-png {
@@ -21437,14 +20220,6 @@ html.${className} app-settings .blobio-virus-mode-text.is-shader {
   right: auto !important;
 }
 
-html.${className} app-settings .blobio-virus-mode-button.is-png .blobio-virus-mode-text.is-png,
-html.${className} app-settings .blobio-virus-mode-button.is-shader .blobio-virus-mode-text.is-shader {
-  opacity: 1 !important;
-  color: #001b0d;
-  text-shadow: 0 0 6px rgba(255, 255, 255, 0.5);
-}
-
-html.${className} app-settings .blobio-background-solid-section,
 html.${className} app-settings .blobio-background-gradient-section {
   display: grid;
   gap: 10px;
@@ -21455,11 +20230,7 @@ html.${className} app-settings .blobio-background-gradient-section[hidden] {
 }
 
 html.${className} app-settings .blobio-background-section-title {
-  color: #c8ffd4;
   font-size: 12px;
-  font-weight: 900;
-  text-transform: uppercase;
-  letter-spacing: 0;
 }
 
 html.${className} app-settings .blobio-background-color-row {
@@ -21474,9 +20245,7 @@ html.${className} app-settings .blobio-background-control {
   align-items: center;
   gap: 7px;
   min-width: 0;
-  color: #dfffe6;
   font-size: 12px;
-  font-weight: 800;
 }
 
 html.${className} app-settings .blobio-background-color-control {
@@ -21490,19 +20259,11 @@ html.${className} app-settings .blobio-background-color-wheel {
   width: 38px;
   height: 38px;
   overflow: hidden;
-  border: 1px solid rgba(232, 255, 238, 0.7);
-  border-radius: 50%;
-  background: conic-gradient(#ff0000, #ffff00, #00ff00, #00ffff, #0000ff, #ff00ff, #ff0000);
-  box-shadow: 0 0 10px rgba(79, 255, 130, 0.24);
 }
 
 html.${className} app-settings .blobio-background-color-swatch {
   width: 17px;
   height: 17px;
-  border: 2px solid rgba(0, 0, 0, 0.78);
-  border-radius: 50%;
-  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.62);
-  pointer-events: none;
 }
 
 html.${className} app-settings .blobio-background-color-input {
@@ -21511,12 +20272,8 @@ html.${className} app-settings .blobio-background-color-input {
   width: 100% !important;
   height: 100% !important;
   padding: 0 !important;
-  border: 0 !important;
-  opacity: 0;
-  cursor: pointer;
 }
 
-html.${className} app-settings .blobio-background-alpha-control,
 html.${className} app-settings .blobio-background-angle-row {
   grid-template-columns: auto minmax(70px, 1fr) 42px;
 }
@@ -21526,154 +20283,25 @@ html.${className} app-settings .blobio-background-angle-row {
   align-items: center;
   gap: 8px;
   min-width: 0;
-  color: #dfffe6;
   font-size: 12px;
-  font-weight: 800;
 }
 
-html.${className} app-settings .blobio-background-alpha-input,
 html.${className} app-settings .blobio-background-angle-input {
   width: 100%;
   min-width: 0;
   height: 18px;
   margin: 0;
   padding: 0;
-  appearance: none;
-  -webkit-appearance: none;
-  background: transparent;
-  cursor: pointer;
 }
 
-html.${className} app-settings .blobio-background-alpha-input::-webkit-slider-runnable-track,
-html.${className} app-settings .blobio-background-angle-input::-webkit-slider-runnable-track {
-  height: 6px;
-  border: 1px solid rgba(147, 255, 177, 0.62);
-  border-radius: 999px;
-  background: linear-gradient(90deg, rgba(13, 76, 34, 0.94), rgba(91, 238, 124, 0.94));
-  box-shadow: inset 0 0 5px rgba(0, 0, 0, 0.58), 0 0 8px rgba(79, 255, 130, 0.28);
-}
-
-html.${className} app-settings .blobio-background-alpha-input::-webkit-slider-thumb,
-html.${className} app-settings .blobio-background-angle-input::-webkit-slider-thumb {
-  width: 16px;
-  height: 16px;
-  margin-top: -6px;
-  border: 1px solid rgba(225, 255, 233, 0.96);
-  border-radius: 50%;
-  appearance: none;
-  -webkit-appearance: none;
-  background: linear-gradient(145deg, #c5ffd2, #37cb69);
-  box-shadow: 0 0 10px rgba(79, 255, 130, 0.72), inset 0 0 5px rgba(255, 255, 255, 0.42);
-}
-
-html.${className} app-settings .blobio-background-alpha-input::-moz-range-track,
-html.${className} app-settings .blobio-background-angle-input::-moz-range-track {
-  height: 6px;
-  border: 1px solid rgba(147, 255, 177, 0.62);
-  border-radius: 999px;
-  background: linear-gradient(90deg, rgba(13, 76, 34, 0.94), rgba(91, 238, 124, 0.94));
-  box-shadow: inset 0 0 5px rgba(0, 0, 0, 0.58), 0 0 8px rgba(79, 255, 130, 0.28);
-}
-
-html.${className} app-settings .blobio-background-alpha-input::-moz-range-thumb,
-html.${className} app-settings .blobio-background-angle-input::-moz-range-thumb {
-  width: 16px;
-  height: 16px;
-  border: 1px solid rgba(225, 255, 233, 0.96);
-  border-radius: 50%;
-  background: linear-gradient(145deg, #c5ffd2, #37cb69);
-  box-shadow: 0 0 10px rgba(79, 255, 130, 0.72), inset 0 0 5px rgba(255, 255, 255, 0.42);
-}
-
-html.${className} app-settings .blobio-background-alpha-value,
 html.${className} app-settings .blobio-background-angle-value {
-  color: #c8ffd4;
-  font-variant-numeric: tabular-nums;
   text-align: right;
-}
-
-html.${className} app-settings .blobio-virus-pellet-setting-group {
-  display: grid;
-  grid-column: 1 / -1;
-  gap: 8px;
-  min-width: 0;
 }
 
 html.${className} app-settings .blobio-virus-pellet-setting-row {
   display: grid;
   grid-template-columns: auto minmax(0, 1fr) 34px;
   width: 100%;
-  box-sizing: border-box;
-}
-
-html.${className} app-settings .blobio-virus-pellet-setting-row label[for="config-switch-virus-pellet-colors"] {
-  color: #dfffe6;
-  text-shadow: 0 0 6px rgba(118, 255, 154, 0.62);
-}
-
-html.${className} app-settings .blobio-virus-pellet-dropdown-button {
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  box-sizing: border-box;
-  width: 32px;
-  height: 32px;
-  padding: 0;
-  border: 1px solid rgba(130, 255, 166, 0.72);
-  border-radius: 5px;
-  outline: none;
-  background: rgba(0, 0, 0, 0.74);
-  color: #ecfff1;
-  text-align: center;
-  text-shadow: 0 0 5px rgba(255, 255, 255, 0.76), 0 0 12px rgba(77, 255, 126, 0.74);
-  box-shadow: inset 0 0 9px rgba(79, 255, 130, 0.12), 0 0 12px rgba(79, 255, 130, 0.26);
-  cursor: pointer;
-}
-
-html.${className} app-settings .blobio-virus-pellet-dropdown-button:hover,
-html.${className} app-settings .blobio-virus-pellet-dropdown-button:focus-visible {
-  border-color: rgba(151, 255, 181, 0.96);
-  box-shadow: inset 0 0 11px rgba(79, 255, 130, 0.18), 0 0 15px rgba(79, 255, 130, 0.42);
-}
-
-html.${className} app-settings .blobio-virus-pellet-dropdown-symbol {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 0 0 1px;
-  color: inherit;
-  font-size: 22px;
-  font-weight: 900;
-  line-height: 1;
-  text-align: center;
-  text-shadow: inherit;
-  pointer-events: none;
-}
-
-html.${className} app-settings .blobio-virus-pellet-button-menu {
-  display: grid;
-  gap: 11px;
-  width: 100%;
-  min-width: 0;
-  max-height: 520px;
-  padding: 11px;
-  overflow-x: hidden;
-  overflow-y: auto;
-  overscroll-behavior: contain;
-  border: 1px solid rgba(142, 255, 174, 0.38);
-  border-radius: 9px;
-  background: linear-gradient(145deg, rgba(3, 31, 19, 0.94), rgba(1, 10, 7, 0.94));
-  box-shadow: inset 0 0 18px rgba(79, 255, 130, 0.12), 0 0 14px rgba(79, 255, 130, 0.16);
-  box-sizing: border-box;
-  scrollbar-width: thin;
-  scrollbar-color: rgba(100, 232, 133, 0.88) rgba(0, 18, 10, 0.72);
-}
-
-html.${className} app-settings .blobio-virus-pellet-button-menu[hidden] {
-  display: none !important;
 }
 
 html.${className} app-settings .blobio-virus-pellet-preview {
@@ -21681,10 +20309,6 @@ html.${className} app-settings .blobio-virus-pellet-preview {
   place-items: center;
   width: 100%;
   overflow: hidden;
-  border: 1px solid rgba(190, 255, 206, 0.38);
-  border-radius: 8px;
-  background: #101010;
-  box-shadow: inset 0 0 16px rgba(0, 0, 0, 0.48), 0 0 10px rgba(79, 255, 130, 0.14);
 }
 
 html.${className} app-settings .blobio-virus-pellet-preview-canvas {
@@ -21707,10 +20331,6 @@ html.${className} app-settings .blobio-virus-pellet-target {
   gap: 10px;
   min-width: 0;
   padding: 9px;
-  border: 1px solid rgba(142, 255, 174, 0.28);
-  border-radius: 8px;
-  background: rgba(0, 18, 10, 0.56);
-  box-sizing: border-box;
 }
 
 html.${className} app-settings .blobio-virus-pellet-target-header {
@@ -21723,9 +20343,7 @@ html.${className} app-settings .blobio-virus-pellet-target-header {
 
 html.${className} app-settings .blobio-virus-pellet-target-title {
   min-width: 0;
-  color: #c8ffd4;
   font-size: 12px;
-  font-weight: 900;
   line-height: 1.2;
 }
 
@@ -21734,52 +20352,18 @@ html.${className} app-settings .blobio-virus-pellet-target-toggle {
   align-items: center;
   gap: 8px;
   min-width: 0;
-  color: #effff3;
   font-size: 12px;
-  font-weight: 800;
-  text-shadow: 0 0 6px rgba(118, 255, 154, 0.32);
 }
 
 html.${className} app-settings .blobio-virus-pellet-target-toggle input {
   width: 16px !important;
   height: 16px !important;
-  accent-color: #62e77d;
-}
-
-html.${className} app-settings .blobio-virus-pellet-target.is-target-disabled .blobio-virus-pellet-solid-section,
-html.${className} app-settings .blobio-virus-pellet-target.is-target-disabled .blobio-virus-pellet-gradient-section,
-html.${className} app-settings .blobio-virus-pellet-target.is-target-disabled .blobio-virus-pellet-alpha-row {
-  opacity: 0.48;
 }
 
 html.${className} app-settings .blobio-virus-pellet-mode-button {
   position: relative;
   height: 30px;
   overflow: hidden;
-  border: 1px solid rgba(147, 255, 177, 0.58);
-  border-radius: 999px;
-  background: rgba(0, 18, 10, 0.82);
-  color: #ecfff1;
-  font: inherit;
-  cursor: pointer;
-  box-shadow: inset 0 0 9px rgba(79, 255, 130, 0.12), 0 0 9px rgba(79, 255, 130, 0.2);
-}
-
-html.${className} app-settings .blobio-virus-pellet-mode-button::before {
-  content: "";
-  position: absolute;
-  top: 3px;
-  left: 4px;
-  width: 50px;
-  height: 22px;
-  border-radius: 999px;
-  background: linear-gradient(145deg, #baffca, #35c968);
-  box-shadow: 0 0 9px rgba(79, 255, 130, 0.56);
-  transition: transform 180ms ease;
-}
-
-html.${className} app-settings .blobio-virus-pellet-mode-button.is-gradient::before {
-  transform: translateX(52px);
 }
 
 html.${className} app-settings .blobio-virus-pellet-mode-text {
@@ -21788,31 +20372,8 @@ html.${className} app-settings .blobio-virus-pellet-mode-text {
   display: flex;
   align-items: center;
   justify-content: center;
-  transition: transform 180ms ease, opacity 180ms ease;
-  pointer-events: none;
 }
 
-html.${className} app-settings .blobio-virus-pellet-mode-text.is-solid {
-  transform: translateX(0);
-  opacity: 1;
-}
-
-html.${className} app-settings .blobio-virus-pellet-mode-text.is-gradient {
-  transform: translateX(-100%);
-  opacity: 0;
-}
-
-html.${className} app-settings .blobio-virus-pellet-mode-button.is-gradient .blobio-virus-pellet-mode-text.is-solid {
-  transform: translateX(100%);
-  opacity: 0;
-}
-
-html.${className} app-settings .blobio-virus-pellet-mode-button.is-gradient .blobio-virus-pellet-mode-text.is-gradient {
-  transform: translateX(0);
-  opacity: 1;
-}
-
-html.${className} app-settings .blobio-virus-pellet-solid-section,
 html.${className} app-settings .blobio-virus-pellet-gradient-section {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -21828,23 +20389,18 @@ html.${className} app-settings .blobio-virus-pellet-gradient-section[hidden] {
   display: none !important;
 }
 
-html.${className} app-settings .blobio-virus-pellet-color-row,
-html.${className} app-settings .blobio-virus-pellet-alpha-row,
 html.${className} app-settings .blobio-virus-pellet-angle-row {
   display: grid;
   align-items: center;
   gap: 7px;
   min-width: 0;
-  color: #dfffe6;
   font-size: 12px;
-  font-weight: 800;
 }
 
 html.${className} app-settings .blobio-virus-pellet-color-row {
   grid-template-columns: minmax(0, 1fr) 42px;
 }
 
-html.${className} app-settings .blobio-virus-pellet-alpha-row,
 html.${className} app-settings .blobio-virus-pellet-angle-row {
   grid-column: 1 / -1;
   grid-template-columns: auto minmax(70px, 1fr) 42px;
@@ -21857,19 +20413,11 @@ html.${className} app-settings .blobio-virus-pellet-color-wheel {
   width: 38px;
   height: 38px;
   overflow: hidden;
-  border: 1px solid rgba(232, 255, 238, 0.7);
-  border-radius: 50%;
-  background: conic-gradient(#ff0000, #ffff00, #00ff00, #00ffff, #0000ff, #ff00ff, #ff0000);
-  box-shadow: 0 0 10px rgba(79, 255, 130, 0.24);
 }
 
 html.${className} app-settings .blobio-virus-pellet-color-swatch {
   width: 17px;
   height: 17px;
-  border: 2px solid rgba(0, 0, 0, 0.78);
-  border-radius: 50%;
-  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.62);
-  pointer-events: none;
 }
 
 html.${className} app-settings .blobio-virus-pellet-color-input {
@@ -21878,316 +20426,885 @@ html.${className} app-settings .blobio-virus-pellet-color-input {
   width: 100% !important;
   height: 100% !important;
   padding: 0 !important;
-  border: 0 !important;
-  opacity: 0;
-  cursor: pointer;
 }
 
-html.${className} app-settings .blobio-virus-pellet-alpha-input,
 html.${className} app-settings .blobio-virus-pellet-angle-input {
   width: 100%;
   min-width: 0;
   height: 18px;
   margin: 0;
   padding: 0;
-  appearance: none;
-  -webkit-appearance: none;
-  background: transparent;
-  cursor: pointer;
 }
 
-html.${className} app-settings .blobio-virus-pellet-alpha-input::-webkit-slider-runnable-track,
-html.${className} app-settings .blobio-virus-pellet-angle-input::-webkit-slider-runnable-track {
-  height: 6px;
-  border: 1px solid rgba(147, 255, 177, 0.62);
-  border-radius: 999px;
-  background: linear-gradient(90deg, rgba(13, 76, 34, 0.94), rgba(91, 238, 124, 0.94));
-  box-shadow: inset 0 0 5px rgba(0, 0, 0, 0.58), 0 0 8px rgba(79, 255, 130, 0.28);
-}
-
-html.${className} app-settings .blobio-virus-pellet-alpha-input::-webkit-slider-thumb,
-html.${className} app-settings .blobio-virus-pellet-angle-input::-webkit-slider-thumb {
-  width: 16px;
-  height: 16px;
-  margin-top: -6px;
-  border: 1px solid rgba(225, 255, 233, 0.96);
-  border-radius: 50%;
-  appearance: none;
-  -webkit-appearance: none;
-  background: linear-gradient(145deg, #c5ffd2, #37cb69);
-  box-shadow: 0 0 10px rgba(79, 255, 130, 0.72), inset 0 0 5px rgba(255, 255, 255, 0.42);
-}
-
-html.${className} app-settings .blobio-virus-pellet-alpha-input::-moz-range-track,
-html.${className} app-settings .blobio-virus-pellet-angle-input::-moz-range-track {
-  height: 6px;
-  border: 1px solid rgba(147, 255, 177, 0.62);
-  border-radius: 999px;
-  background: linear-gradient(90deg, rgba(13, 76, 34, 0.94), rgba(91, 238, 124, 0.94));
-  box-shadow: inset 0 0 5px rgba(0, 0, 0, 0.58), 0 0 8px rgba(79, 255, 130, 0.28);
-}
-
-html.${className} app-settings .blobio-virus-pellet-alpha-input::-moz-range-thumb,
-html.${className} app-settings .blobio-virus-pellet-angle-input::-moz-range-thumb {
-  width: 16px;
-  height: 16px;
-  border: 1px solid rgba(225, 255, 233, 0.96);
-  border-radius: 50%;
-  background: linear-gradient(145deg, #c5ffd2, #37cb69);
-  box-shadow: 0 0 10px rgba(79, 255, 130, 0.72), inset 0 0 5px rgba(255, 255, 255, 0.42);
-}
-
-html.${className} app-settings .blobio-virus-pellet-alpha-value,
 html.${className} app-settings .blobio-virus-pellet-angle-value {
-  color: #c8ffd4;
-  font-variant-numeric: tabular-nums;
   text-align: right;
 }
 
+html.${className} app-settings .blobio-virus-pellet-controls {
+  grid-template-columns: minmax(0, 1fr);
+}
+`;
+  }
+  function buildMenuSettingsCss({ className, hiddenClass, toolbarClass }) {
+    const h = "html." + className;
+    const s = h + " app-settings";
+    const active = s + ".blobio-extension-settings-active";
+    return `
+/* ---------- settings modal shell (game DOM, restyled) ---------- */
+${s} {
+  display: block;
+  overflow: hidden;
+  border: 1px solid var(--blobio-border) !important;
+  border-radius: var(--blobio-radius-lg) !important;
+  background: var(--blobio-bg) !important;
+  box-shadow: var(--blobio-shadow) !important;
+  color: var(--blobio-fg) !important;
+  font-family: var(--blobio-font) !important;
+}
+
+${s} .header {
+  border: 0 !important;
+  border-bottom: 1px solid var(--blobio-border) !important;
+  background: var(--blobio-bg) !important;
+  box-shadow: none !important;
+}
+
+${s} .header h3 {
+  margin: 0;
+  color: var(--blobio-fg) !important;
+  font-family: var(--blobio-font) !important;
+  font-size: 15px !important;
+  font-weight: 600 !important;
+  letter-spacing: -0.01em;
+  text-shadow: none !important;
+  -webkit-text-stroke: 0 !important;
+}
+
+${s} .body {
+  background: var(--blobio-bg) !important;
+  box-shadow: none !important;
+}
+
+${s} .left {
+  background: transparent !important;
+}
+
+${s} .left ul {
+  display: grid;
+  gap: 2px;
+  margin: 0;
+  padding: 12px 8px;
+  list-style: none;
+}
+
+${s} .left li {
+  height: auto !important;
+  min-height: 0 !important;
+  padding: 8px 12px !important;
+  border: 0 !important;
+  border-radius: var(--blobio-radius-sm) !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  color: var(--blobio-fg-muted) !important;
+  font-family: var(--blobio-font) !important;
+  font-size: 13px !important;
+  font-weight: 500 !important;
+  text-align: left !important;
+  text-shadow: none !important;
+  cursor: pointer;
+  transition: background-color 140ms var(--blobio-ease), color 140ms var(--blobio-ease);
+}
+
+${s} .left li:hover {
+  background: var(--blobio-muted) !important;
+  color: var(--blobio-fg) !important;
+}
+
+${s} .left li.active,
+${s} .blobio-extension-settings-tab.active {
+  background: var(--blobio-accent) !important;
+  color: var(--blobio-fg) !important;
+}
+
+${s} .inner-container.zero-top-left-border,
+${s} .right > .inner-container {
+  box-sizing: border-box !important;
+  border: 1px solid var(--blobio-border) !important;
+  outline: 0 !important;
+  border-radius: var(--blobio-radius) !important;
+  background: var(--blobio-card) !important;
+  box-shadow: none !important;
+}
+
+${s} .right,
+${s} .grid-container,
+${s} .grid-item {
+  color: var(--blobio-fg) !important;
+}
+
+${s} .title,
+${s} label {
+  color: var(--blobio-fg) !important;
+  font-family: var(--blobio-font) !important;
+  font-size: 13px;
+  font-weight: 500 !important;
+  text-shadow: none !important;
+}
+
+${s} input[type="text"],
+${s} input[type="number"],
+${s} select,
+${s} textarea {
+  box-sizing: border-box;
+  border: 1px solid var(--blobio-border) !important;
+  border-radius: var(--blobio-radius-sm) !important;
+  background: var(--blobio-bg) !important;
+  color: var(--blobio-fg) !important;
+  font-family: var(--blobio-font) !important;
+  box-shadow: none !important;
+}
+
+${s} input:focus-visible,
+${s} select:focus-visible,
+${s} textarea:focus-visible {
+  outline: 2px solid var(--blobio-ring) !important;
+  outline-offset: 1px !important;
+}
+
+/* switch: shadcn style, same DOM (label.switch > input + span.slider) */
+${s} .switch {
+  position: relative;
+  display: inline-block;
+  flex: none;
+  width: 38px !important;
+  height: 22px !important;
+}
+
+${s} .switch .slider::before {
+  top: 2px !important;
+  left: 2px !important;
+  width: 16px !important;
+  height: 16px !important;
+  border-radius: 50% !important;
+}
+
+${s} .switch input:checked + .slider::before {
+  transform: translateX(16px) !important;
+}
+
+${s} .switch .slider {
+  border: 1px solid var(--blobio-border-strong) !important;
+  border-radius: 999px !important;
+  background-color: var(--blobio-muted) !important;
+  box-shadow: none !important;
+  transition: background-color 160ms var(--blobio-ease), border-color 160ms var(--blobio-ease) !important;
+}
+
+${s} .switch .slider::before {
+  background-color: var(--blobio-fg-muted) !important;
+  box-shadow: none !important;
+  transition: transform 160ms var(--blobio-ease), background-color 160ms var(--blobio-ease) !important;
+}
+
+${s} .switch input:checked + .slider {
+  border-color: var(--blobio-primary) !important;
+  background-color: var(--blobio-primary) !important;
+}
+
+${s} .switch input:checked + .slider::before {
+  background-color: var(--blobio-primary-fg) !important;
+}
+
+${s} .switch input:focus-visible + .slider {
+  outline: 2px solid var(--blobio-ring);
+  outline-offset: 2px;
+}
+
+/* ---------- extension tab layout ---------- */
+${s} .blobio-extension-settings-panel {
+  display: none;
+}
+
+${active} .body {
+  align-items: stretch !important;
+}
+
+${active} .left {
+  flex: 0 0 31% !important;
+}
+
+${active} .right {
+  display: flex !important;
+  flex: 1 1 auto !important;
+  flex-direction: column !important;
+  align-self: stretch !important;
+  min-width: 0 !important;
+  min-height: 0 !important;
+}
+
+${active} .right > .inner-container,
+${active} .inner-container.zero-top-left-border {
+  display: flex !important;
+  flex: 0 0 auto !important;
+  flex-direction: column !important;
+  align-self: stretch !important;
+  min-height: 0 !important;
+  height: var(--blobio-extension-settings-panel-height, auto) !important;
+  max-height: var(--blobio-extension-settings-panel-height, 100%) !important;
+  margin-bottom: 6px !important;
+  overflow: hidden !important;
+  box-sizing: border-box !important;
+}
+
+${active} .content-container {
+  flex: 1 1 auto !important;
+  min-height: 0 !important;
+  height: auto !important;
+  max-height: 100% !important;
+  overflow-x: hidden !important;
+  overflow-y: auto !important;
+  scrollbar-gutter: stable;
+  box-sizing: border-box !important;
+  background: transparent !important;
+  scrollbar-width: thin;
+  scrollbar-color: var(--blobio-border-strong) transparent;
+}
+
+${active} .content-container > :not(.blobio-extension-settings-panel) {
+  display: none !important;
+}
+
+${active} .inner-container,
+${active} .right {
+  background: var(--blobio-card) !important;
+}
+
+${s} .grid-container,
+${s} .grid-item,
+${s} .grid-container * {
+  background-color: transparent !important;
+}
+
+${s} .switch .slider {
+  background-color: var(--blobio-muted) !important;
+}
+
+${s} .switch input:checked + .slider {
+  background-color: var(--blobio-primary) !important;
+}
+
+${active} .blobio-extension-settings-panel {
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+  box-sizing: border-box;
+}
+
+/* category tabs: segmented, shadcn Tabs */
+${s} .blobio-extension-category-tabs {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 4px;
+  flex: 0 0 auto;
+  margin: 8px;
+  padding: 4px;
+  border-radius: var(--blobio-radius);
+  background: var(--blobio-muted);
+  box-sizing: border-box;
+}
+
+${s} .blobio-extension-category-button {
+  min-width: 0;
+  padding: 7px 4px;
+  border: 0;
+  border-radius: var(--blobio-radius-sm);
+  outline: none;
+  background: transparent;
+  color: var(--blobio-fg-muted);
+  font: inherit;
+  font-family: var(--blobio-font);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1;
+  text-align: center;
+  cursor: pointer;
+  transition: background-color 140ms var(--blobio-ease), color 140ms var(--blobio-ease);
+}
+
+${s} .blobio-extension-category-button:hover {
+  color: var(--blobio-fg);
+}
+
+${s} .blobio-extension-category-button:focus-visible {
+  outline: 2px solid var(--blobio-ring);
+  outline-offset: 1px;
+}
+
+${s} .blobio-extension-category-button.is-active {
+  background: var(--blobio-bg);
+  color: var(--blobio-fg);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
+}
+
+${s} .blobio-extension-category-panel {
+  display: none;
+  align-content: start;
+  flex: 1 1 auto;
+  min-height: 0;
+  padding: 4px 8px 12px;
+  overflow-y: auto;
+  scrollbar-gutter: stable;
+  overflow-x: hidden;
+  box-sizing: border-box;
+}
+
+${s} .blobio-extension-category-panel.is-active {
+  display: grid;
+  gap: 6px;
+}
+
+${active} .blobio-extension-category-panel.is-active > * {
+  animation: blobio-extension-category-enter 200ms var(--blobio-ease);
+}
+
+@keyframes blobio-extension-category-enter {
+  from { opacity: 0.4; }
+  to { opacity: 1; }
+}
+
+${s} .blobio-extension-category-panel[hidden] {
+  display: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ${active} .blobio-extension-category-panel.is-active > * { animation: none; }
+}
+
+/* rows and groups */
+${s} .blobio-extension-setting-row {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) 34px;
+  align-items: center;
+  gap: 10px;
+  grid-column: 1 / -1;
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--blobio-border);
+  border-radius: var(--blobio-radius);
+  background: var(--blobio-bg);
+  color: var(--blobio-fg);
+  font-size: 13px;
+  font-weight: 500;
+  box-sizing: border-box;
+  transition: border-color 140ms var(--blobio-ease), background-color 140ms var(--blobio-ease);
+}
+
+${s} .blobio-extension-setting-row:hover {
+  border-color: var(--blobio-border-strong);
+  background: var(--blobio-muted);
+}
+
+${s} .blobio-extension-row-spacer {
+  display: block;
+  width: 32px;
+  height: 32px;
+}
+
+${s} .blobio-extension-setting-group,
+${s} .blobio-jelly-setting-group,
+${s} .blobio-cell-mass-setting-group,
+${s} .blobio-cell-ring-setting-group,
+${s} .blobio-fps-saver-setting-group,
+${s} .blobio-virus-setting-group,
+${s} .blobio-background-setting-group,
+${s} .blobio-virus-pellet-setting-group {
+  grid-column: 1 / -1;
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+${s} .blobio-admin-only-setting-row.is-hidden {
+  display: none !important;
+}
+
+${s} .blobio-watermark-setting-group,
+${s} .blobio-extension-clan-text-group,
+${s} .blobio-config-manager-group {
+  display: grid;
+  grid-column: 1 / -1;
+  gap: 6px;
+  min-width: 0;
+  padding: 0 !important;
+  border: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+${s} .blobio-extension-clan-text-group > .blobio-extension-setting-row {
+  grid-column: 1 / -1;
+}
+
+${s} .blobio-watermark-controls {
+  display: grid;
+  gap: 10px;
+  min-width: 0;
+}
+
+${s} .blobio-watermark-controls[hidden] {
+  display: none !important;
+}
+
+${s} .blobio-watermark-preview {
+  display: grid;
+  place-items: center;
+  padding: 10px;
+  box-sizing: border-box;
+  text-align: center;
+  overflow-wrap: anywhere;
+  font-size: 11px;
+  font-weight: 500;
+}
+
+${s} .blobio-clan-text-main-row,
+${s} .blobio-config-manager-main-row {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) 34px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* disclosure button (the "+" next to a group): ghost icon button */
+${s} [class*="-dropdown-button"] {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 1px solid var(--blobio-border);
+  border-radius: var(--blobio-radius-sm);
+  outline: none;
+  background: var(--blobio-card);
+  color: var(--blobio-fg-muted);
+  text-align: center;
+  text-shadow: none;
+  box-shadow: none;
+  cursor: pointer;
+  transition: background-color 140ms var(--blobio-ease), color 140ms var(--blobio-ease);
+}
+
+${s} [class*="-dropdown-button"]:hover {
+  background: var(--blobio-accent);
+  color: var(--blobio-fg);
+}
+
+${s} [class*="-dropdown-button"]:focus-visible {
+  outline: 2px solid var(--blobio-ring);
+  outline-offset: 2px;
+}
+
+${s} [class$="-dropdown-symbol"] {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 0 1px;
+  color: inherit;
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 1;
+  text-align: center;
+  text-shadow: none;
+  pointer-events: none;
+}
+
+/* expanded group body */
+${s} [class*="-button-menu"],
+${s} .blobio-config-manager-menu {
+  display: grid;
+  gap: 8px;
+  width: 100%;
+  min-width: 0;
+  padding: 12px;
+  border: 1px solid var(--blobio-border);
+  border-radius: var(--blobio-radius);
+  background: var(--blobio-bg);
+  box-shadow: none;
+  box-sizing: border-box;
+}
+
+${s} [class*="-button-menu"][hidden] {
+  display: none !important;
+}
+
+${s} .blobio-clan-text-button-menu.is-disabled {
+  opacity: 0.5;
+}
+
+${s} [class$="-section-title"],
+${s} [class$="-target-title"] {
+  margin: 0;
+  color: var(--blobio-fg-muted);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-align: left;
+  text-transform: uppercase;
+}
+
+${s} [class$="-checkbox-row"],
+${s} .blobio-jelly-option-row {
+  display: grid;
+  grid-template-columns: 18px minmax(0, 1fr);
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  color: var(--blobio-fg);
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+${s} [class$="-checkbox-row"] input,
+${s} .blobio-jelly-option-row input {
+  width: 15px !important;
+  height: 15px !important;
+  margin: 0;
+  accent-color: #fafafa;
+  cursor: pointer;
+}
+
+/* sliders: thin track, white thumb */
+${s} input[type="range"] {
+  height: 16px;
+  margin: 0;
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  appearance: none;
+  -webkit-appearance: none;
+  cursor: pointer;
+}
+
+${s} input[type="range"]::-webkit-slider-runnable-track {
+  height: 4px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--blobio-accent);
+}
+
+${s} input[type="range"]::-webkit-slider-thumb {
+  width: 14px;
+  height: 14px;
+  margin-top: -5px;
+  border: 1px solid var(--blobio-border-strong);
+  border-radius: 50%;
+  background: var(--blobio-primary);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
+  -webkit-appearance: none;
+}
+
+${s} input[type="range"]::-moz-range-track {
+  height: 4px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--blobio-accent);
+}
+
+${s} input[type="range"]::-moz-range-thumb {
+  width: 12px;
+  height: 12px;
+  border: 1px solid var(--blobio-border-strong);
+  border-radius: 50%;
+  background: var(--blobio-primary);
+}
+
+${s} input[type="range"]:focus-visible {
+  outline: 2px solid var(--blobio-ring) !important;
+  outline-offset: 3px !important;
+}
+
+${s} [class$="-value"] {
+  color: var(--blobio-fg-muted);
+  font-family: var(--blobio-mono);
+  font-size: 11px;
+  font-weight: 500;
+  text-align: right;
+}
+
+/* solid / gradient mode toggle: segmented pill */
+${s} [class*="-mode-button"] {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: center;
+  width: 156px;
+  height: 30px;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid var(--blobio-border);
+  border-radius: var(--blobio-radius);
+  background: var(--blobio-muted);
+  color: var(--blobio-fg-muted);
+  font: inherit;
+  font-size: 11px;
+  font-weight: 500;
+  cursor: pointer;
+  box-shadow: none;
+}
+
+${s} [class*="-mode-button"]::before {
+  position: absolute;
+  top: 3px;
+  bottom: 3px;
+  left: 3px;
+  width: calc((100% - 6px) / 2);
+  content: "";
+  background: var(--blobio-primary) !important;
+  border-radius: var(--blobio-radius-sm) !important;
+  box-shadow: none !important;
+  transition: transform 180ms var(--blobio-ease);
+}
+
+${s} [class*="-mode-button"].is-solid::before,
+${s} [class*="-mode-button"].is-gradient::before,
+${s} [class*="-mode-button"].is-shader::before {
+  transform: translateX(100%);
+}
+
+${s} [class*="-mode-text"] {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  height: 100%;
+  padding: 0 6px;
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1;
+  pointer-events: none;
+  color: var(--blobio-fg-muted);
+  text-shadow: none;
+}
+
+${s} [class*="-mode-button"].is-png [class*="-mode-text"].is-png,
+${s} [class*="-mode-button"].is-sync [class*="-mode-text"].is-sync,
+${s} [class*="-mode-button"].is-solid [class*="-mode-text"].is-solid,
+${s} [class*="-mode-button"].is-gradient [class*="-mode-text"].is-gradient,
+${s} [class*="-mode-button"].is-shader [class*="-mode-text"].is-shader,
+${s} [class*="-mode-button"]:not(.is-gradient):not(.is-sync):not(.is-solid):not(.is-shader) [class*="-mode-text"].is-solid,
+${s} [class*="-mode-button"]:not(.is-gradient):not(.is-sync):not(.is-solid):not(.is-shader) [class*="-mode-text"].is-png {
+  color: var(--blobio-primary-fg);
+}
+
+/* colour pickers and previews */
+${s} [class$="-color-wheel"],
+${s} [class$="-color-swatch"] {
+  border: 1px solid var(--blobio-border-strong) !important;
+  border-radius: var(--blobio-radius-sm) !important;
+  box-shadow: none !important;
+}
+
+${s} [class$="-color-input"] {
+  box-sizing: border-box;
+  border: 1px solid var(--blobio-border) !important;
+  border-radius: var(--blobio-radius-sm) !important;
+  background: var(--blobio-bg) !important;
+  color: var(--blobio-fg) !important;
+  font-family: var(--blobio-mono) !important;
+  box-shadow: none !important;
+}
+
+${s} [class$="-preview"],
+${s} [class$="-preview-canvas"],
+${s} .blobio-cell-ring-preview-layout {
+  border: 1px solid var(--blobio-border) !important;
+  border-radius: var(--blobio-radius) !important;
+  background-color: var(--blobio-bg) !important;
+  box-shadow: none !important;
+}
+
+${s} .blobio-cell-ring-preview-circle {
+  border: 2px solid var(--blobio-fg);
+  border-radius: 50%;
+  background-color: var(--blobio-muted);
+  box-shadow: none;
+}
+
+${s} .blobio-cell-ring-preview-name {
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: 700;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.9);
+}
+
+${s} .blobio-cell-ring-mode-row,
+${s} .blobio-cell-ring-control,
+${s} [class$="-mode-row"],
+${s} .blobio-cell-ring-name-style-label {
+  color: var(--blobio-fg);
+  font-size: 12px;
+  font-weight: 500;
+}
+
+${s} [class$="-name-style-select"],
+${s} .blobio-config-manager-action {
+  border: 1px solid var(--blobio-border) !important;
+  border-radius: var(--blobio-radius-sm) !important;
+  background: var(--blobio-card) !important;
+  color: var(--blobio-fg) !important;
+  font-family: var(--blobio-font) !important;
+  font-size: 12px;
+  font-weight: 500;
+  text-shadow: none !important;
+  box-shadow: none !important;
+  cursor: pointer;
+  transition: background-color 140ms var(--blobio-ease);
+}
+
+${s} .blobio-config-manager-action:hover,
+${s} .blobio-config-manager-action:focus-visible {
+  background: var(--blobio-accent) !important;
+}
+
+${s} .blobio-config-manager-status {
+  color: var(--blobio-fg-muted);
+  font-size: 12px;
+}
+
+${s} .blobio-config-manager-status:empty,
+${s} .blobio-config-manager-menu input[hidden] {
+  display: none !important;
+}
+
 @media (max-width: 700px) {
-  html.${className} app-settings .blobio-virus-pellet-controls {
+  ${s} .blobio-virus-pellet-controls {
     grid-template-columns: minmax(0, 1fr);
   }
 }
 
-html.${className} app-settings .blobio-extension-setting-row .slider {
-  border: 1px solid rgba(214, 255, 224, 0.72);
-  background-color: rgba(23, 96, 48, 0.86);
-  box-shadow: 0 0 12px rgba(118, 255, 154, 0.32), inset 0 0 7px rgba(255, 255, 255, 0.08);
+/* cogwheel variant of the disclosure button */
+${s} .blobio-has-cogwheel .blobio-extension-setting-row > button[aria-expanded] > span[class$="-dropdown-symbol"] {
+  display: none;
 }
 
-html.${className} app-settings .blobio-extension-setting-row input:checked + .slider {
-  background-color: rgba(92, 204, 112, 0.92);
-  box-shadow: 0 0 16px rgba(118, 255, 154, 0.48), inset 0 0 8px rgba(255, 255, 255, 0.12);
+${s} .blobio-has-cogwheel .blobio-extension-setting-row > button[aria-expanded] > .blobio-cogwheel-icon {
+  position: absolute;
+  inset: 6px;
+  background: var(--blobio-cogwheel-icon) center / contain no-repeat;
+  filter: brightness(0) invert(0.65);
+  transition: filter 200ms var(--blobio-ease), transform 400ms var(--blobio-ease);
+  pointer-events: none;
 }
 
-html.${className} app-settings .blobio-extension-setting-row label[for="config-switch-watermark"] {
-  color: #dfffe6;
-  text-shadow: 0 0 6px rgba(118, 255, 154, 0.62);
+${s} .blobio-has-cogwheel .blobio-extension-setting-row > button[aria-expanded="true"] > .blobio-cogwheel-icon {
+  filter: brightness(0) invert(1);
+  transform: rotate(60deg);
 }
 
+/* ---------- tooltip ---------- */
 .blobio-extension-tooltip {
   position: fixed;
   z-index: 2147483600;
-  max-width: 364px;
-  padding: 11px 13px;
-  border: 1px solid rgba(142, 255, 174, 0.5);
-  border-radius: 10px;
-  background: rgba(2, 28, 16, 0.96);
-  color: #eaffee;
-  font-size: 16px;
-  font-weight: 700;
-  line-height: 1.35;
-  text-shadow: 0 0 6px rgba(118, 255, 154, 0.46);
-  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.38), 0 0 16px rgba(79, 255, 130, 0.24);
+  max-width: 340px;
+  padding: 10px 12px;
+  border: 1px solid var(--blobio-border-strong);
+  border-radius: var(--blobio-radius);
+  background: var(--blobio-popover);
+  color: var(--blobio-fg);
+  font-family: var(--blobio-font);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.4;
+  box-shadow: var(--blobio-shadow);
   pointer-events: none;
 }
 
 .blobio-extension-tooltip-line + .blobio-extension-tooltip-line {
-  margin-top: 5px;
+  margin-top: 4px;
 }
 
-.blobio-extension-tooltip-metric {
-  font-weight: 900;
-}
-
-.blobio-extension-tooltip-metric.is-gain .blobio-extension-tooltip-metric-label {
-  color: #7dff9c;
-  text-shadow: 0 0 6px rgba(109, 255, 143, 0.78), 0 0 12px rgba(34, 205, 87, 0.5);
-}
-
-.blobio-extension-tooltip-metric.is-impact .blobio-extension-tooltip-metric-label {
-  color: #ff6969;
-  text-shadow: 0 0 6px rgba(255, 85, 85, 0.78), 0 0 12px rgba(214, 38, 38, 0.46);
-}
-
+.blobio-extension-tooltip-metric,
 .blobio-extension-tooltip-metric-level {
-  font-weight: 900;
+  font-weight: 600;
 }
 
+.blobio-extension-tooltip-metric.is-gain .blobio-extension-tooltip-metric-label,
 .blobio-extension-tooltip-metric-level.is-low {
-  color: #8effa9;
-  text-shadow: 0 0 6px rgba(109, 255, 143, 0.7), 0 0 12px rgba(34, 205, 87, 0.42);
+  color: #4ade80;
+}
+
+.blobio-extension-tooltip-metric.is-impact .blobio-extension-tooltip-metric-label,
+.blobio-extension-tooltip-metric-level.is-high,
+.blobio-extension-tooltip-warning {
+  color: var(--blobio-danger);
 }
 
 .blobio-extension-tooltip-metric-level.is-medium {
-  color: #ffe16b;
-  text-shadow: 0 0 6px rgba(255, 225, 107, 0.72), 0 0 12px rgba(216, 166, 34, 0.42);
-}
-
-.blobio-extension-tooltip-metric-level.is-high {
-  color: #ff6969;
-  text-shadow: 0 0 6px rgba(255, 85, 85, 0.76), 0 0 12px rgba(214, 38, 38, 0.46);
+  color: #fbbf24;
 }
 
 .blobio-extension-tooltip-metric-range {
   margin-left: 2px;
-  color: #e9ffee;
+  color: var(--blobio-fg-muted);
 }
 
 .blobio-extension-tooltip-warning {
-  color: #ff6b6b;
-  font-weight: 900;
-  text-shadow: 0 0 8px rgba(255, 56, 56, 0.58);
+  font-weight: 600;
 }
 
-html.${className} .blobio-watermark {
+/* ---------- watermark ---------- */
+${h} .blobio-watermark {
   position: absolute;
   left: var(--blobio-watermark-left, 0px);
   top: var(--blobio-watermark-top, -6px);
   width: var(--blobio-watermark-width, 100%);
   margin: 0;
-  text-align: center;
-  font-size: 18px;
-  font-weight: 800;
+  color: var(--blobio-fg-muted);
+  font-family: var(--blobio-font);
+  font-size: 13px;
+  font-weight: 500;
   line-height: 1.15;
-  letter-spacing: 0;
+  text-align: center;
   pointer-events: none;
   white-space: nowrap;
   z-index: 3;
   transform: translateY(-100%);
 }
 
-html.${className} .blobio-watermark-prefix {
-  color: #dfffe6;
-  text-shadow: 0 0 7px rgba(118, 255, 154, 0.72), 0 0 18px rgba(79, 255, 130, 0.28);
+${h} .blobio-watermark-prefix,
+${h} .blobio-watermark-version {
+  color: var(--blobio-fg-muted);
 }
 
-html.${className} .blobio-watermark-version {
-  color: #dfffe6;
-  text-shadow: 0 0 7px rgba(118, 255, 154, 0.72), 0 0 18px rgba(79, 255, 130, 0.28);
+${h} .blobio-watermark-extension {
+  color: var(--blobio-fg);
+  font-weight: 600;
 }
 
-html.${className} .blobio-watermark-extension {
-  position: relative;
-  display: inline-block;
-  color: transparent;
-  background: linear-gradient(100deg, #baffc8 0%, #ffffff 38%, #dfffe6 58%, #64ff8b 100%);
-  background-size: 160% 100%;
-  -webkit-background-clip: text;
-  background-clip: text;
-  text-shadow: 0 0 8px rgba(118, 255, 154, 0.34);
-}
-
-html.${className} .blobio-watermark-extension::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: -3px;
-  height: 2px;
-  border-radius: 999px;
-  background: linear-gradient(90deg, rgba(196, 255, 209, 0), rgba(255, 255, 255, 0.95), rgba(99, 255, 139, 0.86), rgba(196, 255, 209, 0));
-  transform-origin: left center;
-  animation: blobio-watermark-underline 5000ms ease-in-out infinite;
-}
-
-@keyframes blobio-social-glow {
-  from {
-    transform: scale(1);
-    text-shadow: 0 0 8px rgba(95, 255, 132, 0.74), 0 0 18px rgba(95, 255, 132, 0.28);
-  }
-
-  to {
-    transform: scale(1.03);
-    text-shadow: 0 0 12px rgba(172, 255, 187, 0.94), 0 0 26px rgba(95, 255, 132, 0.48);
-  }
-}
-
-@keyframes blobio-watermark-underline {
-  0% {
-    opacity: 0;
-    transform: scaleX(0);
-    filter: drop-shadow(0 0 2px rgba(255, 255, 255, 0.9));
-  }
-
-  12% {
-    opacity: 1;
-    transform: scaleX(1);
-    filter: drop-shadow(0 0 7px rgba(180, 255, 199, 0.95));
-  }
-
-  28% {
-    opacity: 0;
-    transform: scaleX(1);
-    filter: drop-shadow(0 0 1px rgba(99, 255, 139, 0.2));
-  }
-
-  100% {
-    opacity: 0;
-    transform: scaleX(1);
-    filter: drop-shadow(0 0 1px rgba(99, 255, 139, 0.2));
-  }
-}
-
+/* ---------- username wave ---------- */
 @keyframes blobio-username-letter-wave {
-  0%,
-  4%,
-  22%,
-  100% {
-    transform: translateY(0) scale(1);
-    color: #dfffe6;
-    text-shadow: 0 0 7px rgba(118, 255, 154, 0.72);
-  }
-
-  10% {
-    transform: translateY(-2px) scale(1.22);
-    color: #ffffff;
-    text-shadow: 0 0 10px rgba(190, 255, 204, 0.94), 0 0 18px rgba(99, 255, 142, 0.54);
-  }
+  0%, 4%, 22%, 100% { transform: translateY(0); color: var(--blobio-fg); }
+  10% { transform: translateY(-2px); color: #ffffff; }
 }
 
 @keyframes blobio-username-all-glow {
-  0%,
-  5%,
-  18%,
-  100% {
-    text-shadow: 0 0 7px rgba(118, 255, 154, 0.72);
-  }
-
-  10% {
-    text-shadow: 0 0 12px rgba(220, 255, 228, 1), 0 0 28px rgba(99, 255, 142, 0.82);
-  }
-}
-
-html.${className} app-settings .blobio-has-cogwheel .blobio-extension-setting-row > button[aria-expanded],
-html.${className} app-settings .blobio-has-cogwheel .blobio-extension-setting-row > button[aria-expanded]:hover {
-  border: 0;
-  background: transparent;
-  box-shadow: none;
-  color: transparent;
-  font-size: 0;
-  text-shadow: none;
-}
-
-html.${className} app-settings .blobio-has-cogwheel .blobio-extension-setting-row > button[aria-expanded]:focus-visible {
-  outline: 2px solid rgba(151, 255, 181, 0.96);
-  outline-offset: 2px;
-}
-
-html.${className} app-settings .blobio-has-cogwheel .blobio-extension-setting-row > button[aria-expanded] > span[class$="-dropdown-symbol"] {
-  display: none;
-}
-
-html.${className} app-settings .blobio-has-cogwheel .blobio-extension-setting-row > button[aria-expanded] > .blobio-cogwheel-icon {
-  position: absolute;
-  inset: 1px;
-  background: var(--blobio-cogwheel-icon) center / contain no-repeat;
-  filter: brightness(0) invert(1);
-  transform: rotate(0deg);
-  transition: filter 800ms ease;
-  pointer-events: none;
-}
-
-html.${className} app-settings .blobio-has-cogwheel .blobio-extension-setting-row > button[aria-expanded="true"] > .blobio-cogwheel-icon {
-  filter: brightness(0) invert(1) drop-shadow(0 0 3px rgba(82, 255, 134, .9)) drop-shadow(0 0 8px rgba(82, 255, 134, .6));
+  0%, 100% { opacity: 1; }
 }
 `;
   }
   function buildMenuCss({ className, hiddenClass, toolbarClass }) {
     return [
+      THEME_TOKENS_CSS,
       buildMenuPageLayoutCss({ className, hiddenClass, toolbarClass }),
       buildMenuToolbarCss({ className, hiddenClass, toolbarClass }),
+      buildMenuSettingsLayoutCss({ className }),
       buildMenuSettingsCss({ className, hiddenClass, toolbarClass })
     ].join("\n\n").trim();
   }

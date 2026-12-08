@@ -6,11 +6,9 @@ export function buildMenuSettingsCss({ className, hiddenClass, toolbarClass }) {
 /* ---------- settings modal shell (game DOM, restyled) ---------- */
 ${s} {
   display: block;
-  overflow: hidden;
-  border: 1px solid var(--blobio-border) !important;
-  border-radius: var(--blobio-radius-lg) !important;
-  background: var(--blobio-bg) !important;
-  box-shadow: var(--blobio-shadow) !important;
+  border: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
   color: var(--blobio-fg) !important;
   font-family: var(--blobio-font) !important;
 }

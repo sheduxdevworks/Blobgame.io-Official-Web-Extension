@@ -747,6 +747,19 @@ ${s} .blobio-config-manager-menu input[hidden] {
   }
 }
 
+.blobio-fps-preset-row {
+  display: grid;
+  grid-template-columns: auto repeat(3, minmax(0, 1fr));
+  align-items: center;
+  gap: 6px;
+  color: var(--blobio-fg-muted);
+  font-size: 12px;
+}
+
+.blobio-fps-preset-row button {
+  height: 30px;
+}
+
 /* cogwheel variant of the disclosure button */
 ${s} .blobio-has-cogwheel .blobio-extension-setting-row > button[aria-expanded] > span[class$="-dropdown-symbol"] {
   display: none;

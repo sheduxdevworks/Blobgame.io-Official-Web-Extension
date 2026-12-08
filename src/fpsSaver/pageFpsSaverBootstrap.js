@@ -1,4 +1,4 @@
-const FPS_SAVER_VERSION = '0.1.2';
+const FPS_SAVER_VERSION = '0.2.0';
 const FPS_SAVER_PAGE_HOOK = '__BlobPerfSaver';
 const FPS_SAVER_RUNTIME_HOOK = '__BlobioFpsSaver';
 const FPS_SAVER_STYLE_ID = 'blobio-fps-saver-style';
@@ -13,7 +13,11 @@ const FPS_SAVER_DEFAULT_SETTINGS = {
   liteMode: true,
   noTransitions: false,
   hiddenTab: true,
-  hiddenFps: 2,
+  hiddenFps: 10,
+  keepAlive: true,
+  frameCapEnabled: false,
+  frameCap: 60,
+  blockBrowserAlert: true,
   gameOverlay: true,
   toastModalAnim: true,
   chatGuard: true,
@@ -48,6 +52,8 @@ export function pageFpsSaverBootstrap(initialSettings = {}, pageWindow = globalT
   exposeHooks(root, state);
   installStyle(doc);
   installRequestAnimationFrameHook(root, doc, state);
+  installAlertGuard(root);
+  installKeepAlive(root, doc, state);
   installGameScriptPatch(root, state);
   applySettings(root, doc, state);
   onReady(doc, root, () => applySettings(root, doc, state));
@@ -56,6 +62,7 @@ export function pageFpsSaverBootstrap(initialSettings = {}, pageWindow = globalT
     state.settings = normalizeSettings(nextSettings);
     exposeHooks(root, state);
     applySettings(root, doc, state);
+    syncKeepAlive(root, state);
     return { ...state.settings };
   };
 
@@ -149,7 +156,11 @@ function normalizeSettings(source = {}) {
     liteMode: boolSetting(data.liteMode, FPS_SAVER_DEFAULT_SETTINGS.liteMode),
     noTransitions: boolSetting(data.noTransitions, FPS_SAVER_DEFAULT_SETTINGS.noTransitions),
     hiddenTab: boolSetting(data.hiddenTab, FPS_SAVER_DEFAULT_SETTINGS.hiddenTab),
-    hiddenFps: clampInteger(data.hiddenFps, 1, 10, FPS_SAVER_DEFAULT_SETTINGS.hiddenFps),
+    hiddenFps: clampInteger(data.hiddenFps, 5, 30, FPS_SAVER_DEFAULT_SETTINGS.hiddenFps),
+    keepAlive: boolSetting(data.keepAlive, FPS_SAVER_DEFAULT_SETTINGS.keepAlive),
+    frameCapEnabled: boolSetting(data.frameCapEnabled, FPS_SAVER_DEFAULT_SETTINGS.frameCapEnabled),
+    frameCap: clampInteger(data.frameCap, 20, 360, FPS_SAVER_DEFAULT_SETTINGS.frameCap),
+    blockBrowserAlert: boolSetting(data.blockBrowserAlert, FPS_SAVER_DEFAULT_SETTINGS.blockBrowserAlert),
     gameOverlay: boolSetting(data.gameOverlay, FPS_SAVER_DEFAULT_SETTINGS.gameOverlay),
     toastModalAnim: boolSetting(data.toastModalAnim, FPS_SAVER_DEFAULT_SETTINGS.toastModalAnim),
     chatGuard: boolSetting(data.chatGuard, FPS_SAVER_DEFAULT_SETTINGS.chatGuard),
@@ -206,7 +217,8 @@ function installRequestAnimationFrameHook(root, doc, state) {
     : null;
   const handles = new Map();
   let nextId = -1;
-  let lastHiddenTs = 0;
+  let lastFrameTs = 0;
+  const clock = () => (typeof root.performance?.now === 'function' ? root.performance.now() : Date.now());
 
   const wrappedRaf = function blobioFpsSaverRequestAnimationFrame(callback) {
     if (typeof callback !== 'function') {
@@ -214,21 +226,28 @@ function installRequestAnimationFrameHook(root, doc, state) {
     }
 
     const id = nextId--;
-    const handle = { active: true, nativeId: 0 };
+    const handle = { active: true, nativeId: 0, timerId: 0, arm: null, disarm: null };
 
-    const tick = (timestamp) => {
+    const run = (timestamp) => {
       if (!handle.active) {
         return;
       }
+      handle.nativeId = 0;
+      handle.timerId = 0;
 
-      if (state.settings.hiddenTab && doc.hidden) {
-        const hiddenDelay = 1000 / Math.max(1, state.settings.hiddenFps);
-        if (lastHiddenTs && timestamp - lastHiddenTs < hiddenDelay) {
-          handle.nativeId = nativeRaf(tick);
-          return;
-        }
-        lastHiddenTs = timestamp;
+      const hidden = state.settings.hiddenTab && doc.hidden;
+      if (hidden) {
         state.counters.hiddenFrames += 1;
+      } else {
+        const cap = state.settings.frameCapEnabled ? state.settings.frameCap : 0;
+        if (cap > 0) {
+          const minGap = 1000 / cap - 1.5;
+          if (lastFrameTs && timestamp - lastFrameTs < minGap) {
+            handle.arm();
+            return;
+          }
+          lastFrameTs = timestamp;
+        }
       }
 
       handles.delete(id);
@@ -237,7 +256,32 @@ function installRequestAnimationFrameHook(root, doc, state) {
       callback.call(root, timestamp);
     };
 
-    handle.nativeId = nativeRaf(tick);
+    // Background tabs get no animation frames at all, so the game loop (and the
+    // socket traffic it drives) would stop. A timer keeps it ticking while hidden.
+    handle.arm = () => {
+      if (!handle.active) {
+        return;
+      }
+      if (state.settings.hiddenTab && doc.hidden) {
+        const delay = 1000 / Math.max(5, state.settings.hiddenFps);
+        handle.timerId = root.setTimeout(() => run(clock()), delay);
+      } else {
+        handle.nativeId = nativeRaf(run);
+      }
+    };
+
+    handle.disarm = () => {
+      if (handle.nativeId) {
+        nativeCancel?.(handle.nativeId);
+        handle.nativeId = 0;
+      }
+      if (handle.timerId) {
+        root.clearTimeout(handle.timerId);
+        handle.timerId = 0;
+      }
+    };
+
+    handle.arm();
     handles.set(id, handle);
     return id;
   };
@@ -246,12 +290,19 @@ function installRequestAnimationFrameHook(root, doc, state) {
     const handle = handles.get(id);
     if (handle) {
       handle.active = false;
+      handle.disarm();
       handles.delete(id);
-      nativeCancel?.(handle.nativeId);
       return;
     }
     nativeCancel?.(id);
   };
+
+  doc.addEventListener('visibilitychange', () => {
+    for (const handle of handles.values()) {
+      handle.disarm();
+      handle.arm();
+    }
+  });
 
   wrappedRaf.__blobioFpsSaverRafHookedVersion = FPS_SAVER_VERSION;
   wrappedRaf.__blobioFpsSaverOriginal = previousRaf;
@@ -263,6 +314,63 @@ function installRequestAnimationFrameHook(root, doc, state) {
   root.__blobioFpsSaverRafHooked = true;
   root.__blobioFpsSaverRafHookedVersion = FPS_SAVER_VERSION;
   state.rafHooked = true;
+}
+
+function installAlertGuard(root) {
+  if (root.__blobioAlertGuard || typeof root.alert !== 'function') {
+    return;
+  }
+  const original = root.alert;
+  const guard = function blobioAlertGuard(...args) {
+    const enabled = root.__blobioFpsSaverState?.settings?.blockBrowserAlert !== false;
+    if (enabled && /works better in chrome/i.test(String(args[0] ?? ''))) {
+      return undefined;
+    }
+    return original.apply(this, args);
+  };
+  root.alert = guard;
+  root.__blobioAlertGuard = true;
+}
+
+function installKeepAlive(root, doc, state) {
+  const start = () => {
+    doc.removeEventListener('pointerdown', start, true);
+    doc.removeEventListener('keydown', start, true);
+    const Context = root.AudioContext || root.webkitAudioContext;
+    if (!Context || state.keepAlive) {
+      return;
+    }
+    try {
+      const context = new Context();
+      const gain = context.createGain();
+      gain.gain.value = 0.00001;
+      const oscillator = context.createOscillator();
+      oscillator.frequency.value = 20;
+      oscillator.connect(gain);
+      gain.connect(context.destination);
+      oscillator.start();
+      state.keepAlive = { context };
+      syncKeepAlive(root, state);
+    } catch (error) {
+      state.errors.push(String(error?.message || error));
+    }
+  };
+  doc.addEventListener('pointerdown', start, true);
+  doc.addEventListener('keydown', start, true);
+  doc.addEventListener('visibilitychange', () => syncKeepAlive(root, state));
+}
+
+function syncKeepAlive(root, state) {
+  const context = state.keepAlive?.context;
+  if (!context) {
+    return;
+  }
+  const wanted = state.settings.keepAlive && state.settings.hiddenTab;
+  if (wanted && context.state === 'suspended') {
+    context.resume?.().catch?.(() => {});
+  } else if (!wanted && context.state === 'running') {
+    context.suspend?.().catch?.(() => {});
+  }
 }
 
 function beginRenderFrame(root, state, timestamp, force = false) {

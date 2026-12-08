@@ -14,10 +14,18 @@ const SLIDERS = [
   {
     key: 'hiddenFps',
     label: 'Hidden-FPS',
-    min: 1,
-    max: 10,
+    min: 5,
+    max: 30,
     step: 1,
-    tooltip: 'FPS-Gain: High[100-400]\nSets how many frames per second the game uses while the tab is hidden.',
+    tooltip: 'Connection: Safer when higher\nHow many game ticks per second run while the tab is hidden. Too low can make the server drop you.',
+  },
+  {
+    key: 'frameCap',
+    label: 'Frame cap',
+    min: 20,
+    max: 360,
+    step: 5,
+    tooltip: 'FPS-Gain: Medium[10-80]\nLimits the frame rate while the tab is visible. Lower caps save power and heat.',
   },
   {
     key: 'foodLimit',
@@ -44,6 +52,21 @@ const SLIDERS = [
     tooltip: 'FPS-Gain: Medium[10-60]\nSets how many chat messages stay loaded before older rows are removed. Helps when chat gets filled.',
   },
 ];
+
+const FPS_PRESETS = {
+  performance: {
+    liteMode: true, noTransitions: true, objectRenderer: true, foodCulling: true, foodLimit: 40,
+    massCulling: true, massLimit: 300, maxChatRows: 25, gameOverlay: true, toastModalAnim: true, chatGuard: true,
+  },
+  balanced: {
+    liteMode: true, noTransitions: false, objectRenderer: true, foodCulling: true, foodLimit: 90,
+    massCulling: true, massLimit: 900, maxChatRows: 40, gameOverlay: true, toastModalAnim: true, chatGuard: true,
+  },
+  quality: {
+    liteMode: false, noTransitions: false, objectRenderer: false, foodCulling: false, foodLimit: 900,
+    massCulling: false, massLimit: 900, maxChatRows: 80, gameOverlay: false, toastModalAnim: false, chatGuard: true,
+  },
+};
 
 export class FpsSaverSettingsUi {
   constructor({
@@ -82,8 +105,16 @@ export class FpsSaverSettingsUi {
     this.destroy();
     this.settings = readFpsSaverSettings(this.storage, this.document);
     const groups = [
+      this.createPresetGroup(),
       this.createHiddenTabGroup(),
       this.createObjectRendererGroup(),
+      this.createFrameCapGroup(),
+      this.createSimpleRow({
+        key: 'blockBrowserAlert',
+        id: 'config-switch-fps-saver-block-alert',
+        label: 'Block-Browser-Alert',
+        description: 'Hides the "This game works better in Chrome!" popup.',
+      }),
     ];
     this.elements.groups = groups;
     this.sync();
@@ -119,7 +150,10 @@ export class FpsSaverSettingsUi {
     });
 
     const menu = this.createMenu();
-    menu.append(this.createSliderRow(SLIDERS.find((slider) => slider.key === 'hiddenFps')));
+    menu.append(
+      this.createSliderRow(SLIDERS.find((slider) => slider.key === 'hiddenFps')),
+      this.createCheckboxRow({ key: 'keepAlive', label: 'Keep connection alive', tooltip: 'Connection: Recommended\nPlays a silent sound so the browser does not freeze the game when you switch tabs.' }),
+    );
     group.append(row, menu);
     this.registerMenu(row, menu);
     return group;
@@ -148,6 +182,56 @@ export class FpsSaverSettingsUi {
     );
     group.append(row, menu);
     this.registerMenu(row, menu);
+    return group;
+  }
+
+  createFrameCapGroup() {
+    const group = this.createGroup();
+    const row = this.createHeaderRow({
+      key: 'frameCapEnabled',
+      id: 'config-switch-fps-saver-frame-cap',
+      label: 'Frame-Cap',
+      description: 'FPS-Gain: Medium[10-80]\nLimits the frame rate while the tab is visible.',
+      menuLabel: 'Open Frame-Cap settings',
+    });
+    const menu = this.createMenu();
+    menu.append(this.createSliderRow(SLIDERS.find((slider) => slider.key === 'frameCap')));
+    group.append(row, menu);
+    this.registerMenu(row, menu);
+    return group;
+  }
+
+  createSimpleRow({ key, id, label, description }) {
+    const group = this.createGroup();
+    const row = this.createHeaderRow({ key, id, label, description, menuLabel: '' });
+    row.querySelector('.blobio-fps-saver-dropdown-button')?.remove();
+    const spacer = this.document.createElement('span');
+    spacer.classList.add('blobio-extension-row-spacer');
+    row.append(spacer);
+    group.append(row);
+    return group;
+  }
+
+  createPresetGroup() {
+    const group = this.createGroup();
+    const wrap = this.document.createElement('div');
+    wrap.classList.add('blobio-fps-preset-row');
+    const title = this.document.createElement('span');
+    title.textContent = 'Preset';
+    wrap.append(title);
+    for (const [name, label] of [['performance', 'Performance'], ['balanced', 'Balanced'], ['quality', 'Quality']]) {
+      const button = this.document.createElement('button');
+      button.type = 'button';
+      button.classList.add('blobio-config-manager-action');
+      button.textContent = label;
+      this.listen(button, 'click', () => {
+        this.settings = this.save(FPS_PRESETS[name]);
+        this.sync();
+        getTampermonkeyPageWindow(this.document.defaultView)?.__blobioFpsSaverRefresh?.(this.settings);
+      });
+      wrap.append(button);
+    }
+    group.append(wrap);
     return group;
   }
 

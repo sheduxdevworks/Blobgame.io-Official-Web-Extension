@@ -38,6 +38,7 @@ import { EmoteSkinFeature } from './emotes/EmoteSkinFeature.js';
 import { pageEmoteSkinBootstrap } from './emotes/pageEmoteSkinBootstrap.js';
 import { readFpsSaverSettings } from './fpsSaver/FpsSaverSettings.js';
 import { pageFpsSaverBootstrap } from './fpsSaver/pageFpsSaverBootstrap.js';
+import { pageReplayStudioBootstrap } from './studio/ReplayStudio.js';
 import { BackgroundFeature } from './features/BackgroundFeature.js';
 import { CellPauseFeature } from './features/CellPauseFeature.js';
 import { ChatRoleFeature } from './features/ChatRoleFeature.js';
@@ -127,6 +128,11 @@ class BlobioExtension {
     this.installFpsSaverFallback(document, logger);
 
     if (hostMode === 'runtime') {
+      try {
+        pageReplayStudioBootstrap(getTampermonkeyPageWindow(this.window));
+      } catch (error) {
+        logger.warn?.('[Blobio] Replay studio failed to start.', error);
+      }
       this.installEmoteSkinFallback(document, logger);
       this.installLiquidJellyFallback(document, logger);
       this.installJellyShaderFallback(document, logger);

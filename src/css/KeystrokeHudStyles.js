@@ -13,7 +13,7 @@ export const KEYSTROKE_HUD_CSS = `
   overflow: hidden;
   border-radius: calc(13px * var(--blobio-keystroke-scale, 1));
   color: var(--blobio-keystroke-font);
-  font-family: Arial, sans-serif;
+  font-family: var(--blobio-font, ui-sans-serif, system-ui, sans-serif);
   pointer-events: none;
   user-select: none;
   -webkit-user-select: none;

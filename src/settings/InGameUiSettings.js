@@ -161,16 +161,16 @@ export const UI_FONT_SIZE_LIMITS = {
 };
 
 const DEFAULT_COLORS = {
-  glow: { enabled: false, color: '#53ff82', alpha: 1 },
+  glow: { enabled: false, color: '#fafafa', alpha: 1 },
   minimapGrid: { enabled: true, color: '#ffffff', alpha: 0.12 },
   minimapFont: { enabled: true, color: '#ffffff', alpha: 0.38 },
   minimapBackground: { enabled: false, color: '#000000', alpha: 0.72 },
-  minimapOutline: { enabled: false, color: '#53ff82', alpha: 0.72 },
+  minimapOutline: { enabled: false, color: '#fafafa', alpha: 0.72 },
   chatBackground: { enabled: false, color: '#000000', alpha: 0.72 },
-  chatSlider: { enabled: false, color: '#64e885', alpha: 0.9 },
-  chatOutline: { enabled: false, color: '#53ff82', alpha: 0.72 },
+  chatSlider: { enabled: false, color: '#fafafa', alpha: 0.9 },
+  chatOutline: { enabled: false, color: '#fafafa', alpha: 0.72 },
   leaderboardBackground: { enabled: false, color: '#000000', alpha: 0.72 },
-  leaderboardOutline: { enabled: false, color: '#53ff82', alpha: 0.72 },
+  leaderboardOutline: { enabled: false, color: '#fafafa', alpha: 0.72 },
 };
 
 function normalizeColor(value, fallback) {

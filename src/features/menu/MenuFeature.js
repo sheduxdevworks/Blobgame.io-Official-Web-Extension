@@ -75,7 +75,7 @@ const MAIN_MENU_ALIGNMENT_CLASS = 'blobio-main-menu-align-target';
 const MAIN_MENU_LAYERED_SELECT_CLASS = 'blobio-menu-layered-select';
 
 export function formatWatermarkVersionText(version, buildChannel = 'public') {
-  const suffix = buildChannel === 'beta' ? '-BETA' : '-Release';
+  const suffix = buildChannel === 'beta' ? '-BETA' : '-Release-sheduxdev';
   return ` v${version}${suffix}`;
 }
 

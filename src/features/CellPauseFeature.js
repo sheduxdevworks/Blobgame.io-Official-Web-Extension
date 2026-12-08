@@ -24,13 +24,13 @@ const CELL_PAUSE_CSS = `
   z-index: 2147483646 !important;
   transform: translate(-50%, -50%) !important;
   padding: 8px 14px !important;
-  border: 1px solid rgba(142, 255, 174, 0.88) !important;
+  border: 1px solid var(--blobio-border-strong, #3f3f46) !important;
   border-radius: 5px !important;
-  background: rgba(0, 16, 8, 0.86) !important;
-  color: #eaffee !important;
+  background: rgba(12, 12, 15, 0.86) !important;
+  color: var(--blobio-fg, #fafafa) !important;
   font: italic 800 18px/1.2 Arial, sans-serif !important;
-  text-shadow: 0 1px 0 #000, 0 0 8px rgba(132, 255, 166, 0.82), 0 0 16px rgba(79, 255, 130, 0.46) !important;
-  box-shadow: 0 0 11px rgba(79, 255, 130, 0.28), inset 0 0 12px rgba(79, 255, 130, 0.16) !important;
+  
+  box-shadow: none !important;
   animation: blobio-cell-pause-glow 12s ease-in-out infinite !important;
   pointer-events: none !important;
 }
@@ -38,27 +38,27 @@ const CELL_PAUSE_CSS = `
 @keyframes blobio-cell-pause-glow {
   0%,
   100% {
-    border-color: rgba(142, 255, 174, 0.58);
-    box-shadow: 0 0 8px rgba(79, 255, 130, 0.18), inset 0 0 10px rgba(79, 255, 130, 0.1);
-    text-shadow: 0 1px 0 #000, 0 0 7px rgba(132, 255, 166, 0.62), 0 0 14px rgba(79, 255, 130, 0.32);
+    border-color: var(--blobio-border-strong, #3f3f46);
+    box-shadow: none;
+    
   }
 
   25% {
-    border-color: rgba(221, 255, 230, 0.98);
-    box-shadow: 0 0 18px rgba(79, 255, 130, 0.62), 0 0 32px rgba(79, 255, 130, 0.34), inset 0 0 16px rgba(79, 255, 130, 0.22);
-    text-shadow: 0 1px 0 #000, 0 0 12px rgba(225, 255, 233, 0.9), 0 0 24px rgba(79, 255, 130, 0.68);
+    border-color: var(--blobio-border-strong, #3f3f46);
+    box-shadow: none;
+    
   }
 
   41.666% {
-    border-color: rgba(221, 255, 230, 0.98);
-    box-shadow: 0 0 18px rgba(79, 255, 130, 0.62), 0 0 32px rgba(79, 255, 130, 0.34), inset 0 0 16px rgba(79, 255, 130, 0.22);
-    text-shadow: 0 1px 0 #000, 0 0 12px rgba(225, 255, 233, 0.9), 0 0 24px rgba(79, 255, 130, 0.68);
+    border-color: var(--blobio-border-strong, #3f3f46);
+    box-shadow: none;
+    
   }
 
   66.666% {
-    border-color: rgba(142, 255, 174, 0.58);
-    box-shadow: 0 0 8px rgba(79, 255, 130, 0.18), inset 0 0 10px rgba(79, 255, 130, 0.1);
-    text-shadow: 0 1px 0 #000, 0 0 7px rgba(132, 255, 166, 0.62), 0 0 14px rgba(79, 255, 130, 0.32);
+    border-color: var(--blobio-border-strong, #3f3f46);
+    box-shadow: none;
+    
   }
 }
 `;

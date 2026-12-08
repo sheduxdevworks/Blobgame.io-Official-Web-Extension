@@ -231,7 +231,7 @@ function buildUserscriptHeader(channel, version) {
   const lines = [
     '// ==UserScript==',
     `// @name         ${isBeta ? 'Blobio Web Script Loader BETA' : 'Blobio Web Script Loader'}`,
-    '// @namespace    https://github.com/SkyViewBlobio/Blobgame.io-Official-Web-Extension-',
+    '// @namespace    https://github.com/sheduxdevworks/Blobgame.io-Official-Web-Extension-',
     `// @version      ${version}`,
     '// @author       SkyView',
     `// @description  ${isBeta ? 'Loads the private Blobio beta extension bundle from GitHub.' : 'Loads the Blobio extension bundle from GitHub.'}`,
@@ -264,8 +264,8 @@ function buildUserscriptHeader(channel, version) {
     lines.push(
       '// @connect      cdn.jsdelivr.net',
       '// @connect      raw.githubusercontent.com',
-      '// @downloadURL  https://raw.githubusercontent.com/SkyViewBlobio/Blobgame.io-Official-Web-Extension/main/loader/blobio-loader.user.js',
-      '// @updateURL    https://raw.githubusercontent.com/SkyViewBlobio/Blobgame.io-Official-Web-Extension/main/loader/blobio-loader.user.js',
+      '// @downloadURL  https://raw.githubusercontent.com/sheduxdevworks/Blobgame.io-Official-Web-Extension/main/loader/blobio-loader.user.js',
+      '// @updateURL    https://raw.githubusercontent.com/sheduxdevworks/Blobgame.io-Official-Web-Extension/main/loader/blobio-loader.user.js',
     );
   }
 

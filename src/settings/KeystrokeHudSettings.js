@@ -3,10 +3,10 @@ import { normalizeBlurSetting } from './InGameUiSettings.js';
 export const KEYSTROKE_HUD_KEY = 'blobio.settings.keystrokeHud';
 export const KEYSTROKE_SIZE_LIMITS = { min: 50, max: 180, defaultValue: 100 };
 export const KEYSTROKE_COLORS = {
-  font: { color: '#f4fff7', alpha: 1 },
-  outline: { color: '#8bafa0', alpha: 0.6 },
-  fill: { color: '#101b19', alpha: 0.72 },
-  highlight: { color: '#64e885', alpha: 0.85 },
+  font: { color: '#fafafa', alpha: 1 },
+  outline: { color: '#3f3f46', alpha: 0.6 },
+  fill: { color: '#09090b', alpha: 0.72 },
+  highlight: { color: '#fafafa', alpha: 0.85 },
 };
 export const KEYSTROKE_ACTIONS = [
   { label: 'Throw', key: 'config-keys-throw', defaultKey: 87 },

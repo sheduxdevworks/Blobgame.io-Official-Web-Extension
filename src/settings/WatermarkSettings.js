@@ -4,7 +4,7 @@ export const WATERMARK_KEYS = {
   color: 'blobio.settings.watermark.ingame.color',
   profileName: 'blobio.settings.watermark.profileName',
 };
-export const WATERMARK_THEME_COLOR = '#5bff84';
+export const WATERMARK_THEME_COLOR = '#fafafa';
 export function readWatermarkSettings(storage) {
   const color = storage.getItem(WATERMARK_KEYS.color);
   return {

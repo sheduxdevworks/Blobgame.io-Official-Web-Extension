@@ -29,14 +29,14 @@ export const VIP_BADGE_CSS = `
   transform: rotate(-7deg) scale(1) !important;
   transform-origin: center;
   transition: transform 880ms cubic-bezier(0.22, 1, 0.36, 1), filter 940ms ease !important;
-  filter: drop-shadow(0 0 7px rgba(255, 235, 158, 0.38)) drop-shadow(0 0 16px rgba(255, 184, 42, 0.58));
+  filter: none;
   cursor: pointer;
   pointer-events: auto !important;
 }
 
 .blobio-vip-plus-icon:hover {
   transform: rotate(-7deg) scale(1.06) !important;
-  filter: drop-shadow(0 0 9px rgba(255, 244, 194, 0.58)) drop-shadow(0 0 24px rgba(255, 187, 42, 0.82));
+  filter: none;
 }
 
 .blobio-vip-plus-time {
@@ -48,20 +48,20 @@ export const VIP_BADGE_CSS = `
   justify-content: center;
   max-width: 96%;
   transform: translate(-50%, -50%) rotate(-7deg);
-  color: #f4fff6;
+  color: var(--blobio-fg, #fafafa);
   font-size: clamp(17.91px, calc(var(--blobio-vip-plus-height, 106px) * 0.1791), 35.82px);
-  font-weight: 900;
+  font-weight: 600;
   line-height: 1;
   letter-spacing: 0.02em;
   text-align: center;
   white-space: nowrap;
-  text-shadow: -1px -1px 0 #000, 1px -1px 0 #000, -1px 1px 0 #000, 1px 1px 0 #000, 0 2px 1px rgba(0, 0, 0, 0.95), 0 0 5px rgba(255, 255, 255, 0.9), 0 0 11px rgba(87, 255, 134, 0.88), 0 0 20px rgba(52, 255, 112, 0.55);
+  
   pointer-events: none;
 }
 
 .blobio-vip-plus-time.is-unlimited {
   color: #fff7cf;
-  text-shadow: -1px -1px 0 #000, 1px -1px 0 #000, -1px 1px 0 #000, 1px 1px 0 #000, 0 2px 1px rgba(0, 0, 0, 0.95), 0 0 5px rgba(255, 255, 255, 0.95), 0 0 11px rgba(255, 211, 73, 0.92), 0 0 23px rgba(255, 174, 30, 0.7);
+  
   animation: blobio-vip-unlimited-pulse 2800ms ease-in-out infinite;
 }
 
@@ -103,22 +103,22 @@ export const CHAT_ROLE_CSS = `
 }
 
 #chat .blobio-extension-chat-tag {
-  font-weight: 800 !important;
+  font-weight: 600 !important;
 }
 
 #chat .blobio-chat-vip-plus-tag {
   color: #ffd34f !important;
   text-decoration: none !important;
-  text-shadow: 0 0 6px rgba(255, 248, 204, 0.74), 0 0 11px rgba(255, 190, 47, 0.72);
+  
 }
 
 #chat .blobio-chat-vip-plus-tag.is-admin-combined {
   text-decoration: none !important;
-  text-shadow: 0 0 6px rgba(255, 248, 204, 0.74), 0 0 11px rgba(255, 190, 47, 0.72) !important;
+  
 }
 
 #chat .blobio-chat-admin-tag {
-  color: rgb(0, 255, 0) !important;
+  color: var(--blobio-fg-muted, #a1a1aa) !important;
   font-style: italic !important;
   text-decoration: none !important;
   text-shadow:
@@ -137,7 +137,7 @@ export const CHAT_ROLE_CSS = `
 }
 
 #chat .blobio-chat-friend-text:not(.blobio-extension-chat-tag):not(.blobio-chat-admin-username) {
-  color: rgb(0, 255, 0) !important;
+  color: var(--blobio-fg-muted, #a1a1aa) !important;
   text-shadow:
     -1px -1px 0 #000,
      0 -1px 0 #000,
@@ -154,7 +154,7 @@ export const CHAT_ROLE_CSS = `
 }
 
 #chat .blobio-chat-admin-username {
-  font-weight: 800 !important;
+  font-weight: 600 !important;
   font-style: italic !important;
   text-decoration: none !important;
   text-shadow:
@@ -173,8 +173,8 @@ export const CHAT_ROLE_CSS = `
 }
 
 #chat .blobio-chat-admin-message {
-  color: rgb(0, 161, 0) !important;
-  font-weight: 800 !important;
+  color: var(--blobio-fg-muted, #a1a1aa) !important;
+  font-weight: 600 !important;
   font-style: italic !important;
   text-decoration: underline !important;
   text-underline-offset: 2px;
@@ -182,18 +182,9 @@ export const CHAT_ROLE_CSS = `
 
 #chat .blobio-chat-clan-tag {
   color: #a9a9a9 !important;
-  font-weight: 800 !important;
+  font-weight: 600 !important;
   text-decoration: none !important;
-  text-shadow:
-    -1px -1px 0 #000,
-     0 -1px 0 #000,
-     1px -1px 0 #000,
-    -1px 0 0 #000,
-     1px 0 0 #000,
-    -1px 1px 0 #000,
-     0 1px 0 #000,
-     1px 1px 0 #000,
-     0 0 6px rgba(210, 210, 210, 0.52) !important;
+  
 }
 
 #chat .blobio-chat-built-in-vip-hidden,

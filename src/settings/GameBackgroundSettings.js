@@ -16,7 +16,7 @@ export const DEFAULT_GAME_BACKGROUND_SETTINGS = Object.freeze({
   solid: { color: '#222222', alpha: 100 },
   gradient: {
     from: { color: '#141824', alpha: 100 },
-    to: { color: '#007e69', alpha: 100 },
+    to: { color: '#18181b', alpha: 100 },
     angle: 135,
   },
 });

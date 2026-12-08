@@ -25,6 +25,12 @@ This repository contains the official extension maintained by the official Blobi
 
 Use this repository as the official safe baseline if you want to customize your game safely without risking your account or data.
 
+## sheduxdev UI fork
+
+This fork rebuilds the in-game UI on a neutral dark theme (shadcn zinc tokens in `src/css/theme/ThemeTokens.js`). Behaviour, storage keys and setting ids are unchanged. The watermark reads **-Release-sheduxdev** so it is not mistaken for the official build. Role lists still come from the upstream repository.
+
+Install the fork loader: https://raw.githubusercontent.com/sheduxdevworks/Blobgame.io-Official-Web-Extension/main/loader/blobio-loader.user.js
+
 ## Install this release
 
 1. Install Tampermonkey in your browser.

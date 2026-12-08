@@ -8,15 +8,15 @@ export const EMOTE_SKIN_CSS = `
   width: 26px;
   height: 26px;
   padding: 0;
-  border: 1px solid rgba(175, 255, 198, 0.58);
+  border: 1px solid var(--blobio-border-strong, #3f3f46);
   border-radius: 7px;
-  background: rgba(1, 18, 10, 0.78);
-  color: #f3fff5;
+  background: rgba(12, 12, 15, 0.78);
+  color: var(--blobio-fg, #fafafa);
   font-size: 17px;
   line-height: 24px;
   text-align: center;
   cursor: pointer;
-  box-shadow: 0 0 12px rgba(73, 255, 130, 0.28), inset 0 0 9px rgba(73, 255, 130, 0.12);
+  box-shadow: none;
 }
 
 .blobio-emote-skin-button.is-visible {
@@ -25,8 +25,8 @@ export const EMOTE_SKIN_CSS = `
 
 .blobio-emote-skin-button:hover,
 .blobio-emote-skin-button.is-open {
-  border-color: rgba(204, 255, 216, 0.9);
-  box-shadow: 0 0 16px rgba(73, 255, 130, 0.42), inset 0 0 12px rgba(73, 255, 130, 0.18);
+  border-color: var(--blobio-border-strong, #3f3f46);
+  box-shadow: none;
 }
 
 .blobio-emote-skin-panel {
@@ -37,15 +37,15 @@ export const EMOTE_SKIN_CSS = `
   width: min(330px, calc(100vw - 24px));
   max-height: min(380px, calc(100vh - 32px));
   padding: 10px;
-  border: 1px solid rgba(142, 255, 174, 0.62);
+  border: 1px solid var(--blobio-border-strong, #3f3f46);
   border-radius: 8px;
-  background: rgba(2, 20, 12, 0.94);
-  color: #e9ffed;
+  background: rgba(12, 12, 15, 0.94);
+  color: var(--blobio-fg, #fafafa);
   overflow-x: hidden;
   overflow-y: auto;
   scrollbar-width: none;
   -ms-overflow-style: none;
-  box-shadow: 0 0 20px rgba(73, 255, 130, 0.26), inset 0 0 20px rgba(73, 255, 130, 0.1);
+  box-shadow: none;
 }
 
 .blobio-emote-skin-panel::-webkit-scrollbar {
@@ -66,17 +66,16 @@ export const EMOTE_SKIN_CSS = `
   min-height: 42px;
   margin-bottom: 8px;
   padding: 7px 42px 7px 12px;
-  border: 1px solid rgba(182, 255, 201, 0.7);
+  border: 1px solid var(--blobio-border-strong, #3f3f46);
   border-radius: 8px;
   background:
-    linear-gradient(180deg, rgba(121, 255, 157, 0.24), rgba(17, 70, 32, 0.72)),
-    radial-gradient(circle at 50% 0%, rgba(255, 255, 255, 0.24), transparent 58%);
-  color: #f4fff6;
+    rgba(12, 12, 15, 0.72);
+  color: var(--blobio-fg, #fafafa);
   font: 800 18px/1.15 Ubuntu, Arial, sans-serif;
   text-align: center;
   cursor: pointer;
-  text-shadow: 0 0 8px rgba(118, 255, 153, 0.62);
-  box-shadow: 0 0 18px rgba(73, 255, 130, 0.32), inset 0 0 16px rgba(73, 255, 130, 0.18);
+  
+  box-shadow: none;
 }
 
 .blobio-emote-skin-toggle input {
@@ -87,7 +86,7 @@ export const EMOTE_SKIN_CSS = `
   height: 18px;
   margin: 0;
   transform: translateY(-50%);
-  accent-color: #6bff93;
+  accent-color: var(--blobio-fg, #fafafa);
 }
 
 .blobio-emote-skin-assets,
@@ -113,7 +112,7 @@ export const EMOTE_SKIN_CSS = `
   max-height: 96px;
   margin-bottom: 9px;
   padding-bottom: 9px;
-  border-bottom-color: rgba(142, 255, 174, 0.28);
+  border-bottom-color: var(--blobio-border-strong, #3f3f46);
   opacity: 1;
   pointer-events: auto;
   transform: translateY(0);
@@ -134,9 +133,9 @@ export const EMOTE_SKIN_CSS = `
   width: 30px;
   height: 30px;
   padding: 0;
-  border: 1px solid rgba(142, 255, 174, 0.28);
+  border: 1px solid var(--blobio-border-strong, #3f3f46);
   border-radius: 7px;
-  background: rgba(7, 35, 19, 0.7);
+  background: rgba(12, 12, 15, 0.7);
   color: #ffffff;
   cursor: pointer;
   line-height: 1;
@@ -146,9 +145,9 @@ export const EMOTE_SKIN_CSS = `
 
 .blobio-emote-skin-asset:hover {
   z-index: 3;
-  border-color: rgba(224, 255, 232, 0.94);
-  background: rgba(18, 70, 35, 0.92);
-  box-shadow: 0 0 16px rgba(91, 255, 139, 0.48), inset 0 0 10px rgba(91, 255, 139, 0.2);
+  border-color: var(--blobio-border-strong, #3f3f46);
+  background: rgba(12, 12, 15, 0.92);
+  box-shadow: none;
   transform: scale(1.85);
 }
 
@@ -165,9 +164,9 @@ export const EMOTE_SKIN_CSS = `
 
 .blobio-emote-skin-emoji:hover {
   z-index: 3;
-  border-color: rgba(224, 255, 232, 0.94);
-  background: rgba(18, 70, 35, 0.92);
-  box-shadow: 0 0 16px rgba(91, 255, 139, 0.48), inset 0 0 10px rgba(91, 255, 139, 0.2);
+  border-color: var(--blobio-border-strong, #3f3f46);
+  background: rgba(12, 12, 15, 0.92);
+  box-shadow: none;
   transform: scale(1.85);
 }
 

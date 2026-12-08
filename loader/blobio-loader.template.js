@@ -1,6 +1,6 @@
 // ==UserScript==
 // @name         Blobio Web Script Loader
-// @namespace    https://github.com/SkyViewBlobio/Blobgame.io-Official-Web-Extension-
+// @namespace    https://github.com/sheduxdevworks/Blobgame.io-Official-Web-Extension-
 // @version      0.7.5
 // @author       SkyView
 // @description  Loads the Blobio extension bundle from GitHub.
@@ -24,8 +24,8 @@
 // @grant        GM_removeValueChangeListener
 // @connect      cdn.jsdelivr.net
 // @connect      raw.githubusercontent.com
-// @downloadURL  https://raw.githubusercontent.com/SkyViewBlobio/Blobgame.io-Official-Web-Extension/main/loader/blobio-loader.user.js
-// @updateURL    https://raw.githubusercontent.com/SkyViewBlobio/Blobgame.io-Official-Web-Extension/main/loader/blobio-loader.user.js
+// @downloadURL  https://raw.githubusercontent.com/sheduxdevworks/Blobgame.io-Official-Web-Extension/main/loader/blobio-loader.user.js
+// @updateURL    https://raw.githubusercontent.com/sheduxdevworks/Blobgame.io-Official-Web-Extension/main/loader/blobio-loader.user.js
 // ==/UserScript==
 
 (() => {

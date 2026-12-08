@@ -6,6 +6,13 @@ const PUBLIC_REPO = {
   ref: 'main',
 };
 
+// The bundle ships from the sheduxdevworks fork. Role lists stay on the upstream repo.
+const BUNDLE_REPO = {
+  owner: 'sheduxdevworks',
+  name: 'Blobgame.io-Official-Web-Extension',
+  ref: 'main',
+};
+
 const BETA_REPO = {
   owner: 'SkyViewBlobio',
   name: 'Blobgame.io-Official-Web-Extension',
@@ -48,8 +55,8 @@ export function createRemoteFileConfig(channel = 'public', version = '') {
     repo: { ...PUBLIC_REPO },
     githubTokenKey: '',
     bundleUrls: [
-      rawGitHubUrl(PUBLIC_REPO, 'dist/blobio-extension.bundle.js', version),
-      jsDelivrUrl(PUBLIC_REPO, 'dist/blobio-extension.bundle.js', version),
+      rawGitHubUrl(BUNDLE_REPO, 'dist/blobio-extension.bundle.js', version),
+      jsDelivrUrl(BUNDLE_REPO, 'dist/blobio-extension.bundle.js', version),
     ],
     roles: {
       vip: rawGitHubUrl(PUBLIC_REPO, 'data/roles/vip.json'),

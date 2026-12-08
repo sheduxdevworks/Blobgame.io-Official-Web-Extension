@@ -226,7 +226,7 @@
     color: "blobio.settings.watermark.ingame.color",
     profileName: "blobio.settings.watermark.profileName"
   };
-  var WATERMARK_THEME_COLOR = "#5bff84";
+  var WATERMARK_THEME_COLOR = "#fafafa";
   function readWatermarkSettings(storage) {
     const color = storage.getItem(WATERMARK_KEYS.color);
     return {
@@ -6313,6 +6313,11 @@
     name: "Blobgame.io-Official-Web-Extension",
     ref: "main"
   };
+  var BUNDLE_REPO = {
+    owner: "sheduxdevworks",
+    name: "Blobgame.io-Official-Web-Extension",
+    ref: "main"
+  };
   var BETA_REPO = {
     owner: "SkyViewBlobio",
     name: "Blobgame.io-Official-Web-Extension",
@@ -6350,8 +6355,8 @@
       repo: { ...PUBLIC_REPO },
       githubTokenKey: "",
       bundleUrls: [
-        rawGitHubUrl(PUBLIC_REPO, "dist/blobio-extension.bundle.js", version),
-        jsDelivrUrl(PUBLIC_REPO, "dist/blobio-extension.bundle.js", version)
+        rawGitHubUrl(BUNDLE_REPO, "dist/blobio-extension.bundle.js", version),
+        jsDelivrUrl(BUNDLE_REPO, "dist/blobio-extension.bundle.js", version)
       ],
       roles: {
         vip: rawGitHubUrl(PUBLIC_REPO, "data/roles/vip.json"),
@@ -7133,15 +7138,15 @@
   width: 26px;
   height: 26px;
   padding: 0;
-  border: 1px solid rgba(175, 255, 198, 0.58);
+  border: 1px solid var(--blobio-border-strong, #3f3f46);
   border-radius: 7px;
-  background: rgba(1, 18, 10, 0.78);
-  color: #f3fff5;
+  background: rgba(12, 12, 15, 0.78);
+  color: var(--blobio-fg, #fafafa);
   font-size: 17px;
   line-height: 24px;
   text-align: center;
   cursor: pointer;
-  box-shadow: 0 0 12px rgba(73, 255, 130, 0.28), inset 0 0 9px rgba(73, 255, 130, 0.12);
+  box-shadow: none;
 }
 
 .blobio-emote-skin-button.is-visible {
@@ -7150,8 +7155,8 @@
 
 .blobio-emote-skin-button:hover,
 .blobio-emote-skin-button.is-open {
-  border-color: rgba(204, 255, 216, 0.9);
-  box-shadow: 0 0 16px rgba(73, 255, 130, 0.42), inset 0 0 12px rgba(73, 255, 130, 0.18);
+  border-color: var(--blobio-border-strong, #3f3f46);
+  box-shadow: none;
 }
 
 .blobio-emote-skin-panel {
@@ -7162,15 +7167,15 @@
   width: min(330px, calc(100vw - 24px));
   max-height: min(380px, calc(100vh - 32px));
   padding: 10px;
-  border: 1px solid rgba(142, 255, 174, 0.62);
+  border: 1px solid var(--blobio-border-strong, #3f3f46);
   border-radius: 8px;
-  background: rgba(2, 20, 12, 0.94);
-  color: #e9ffed;
+  background: rgba(12, 12, 15, 0.94);
+  color: var(--blobio-fg, #fafafa);
   overflow-x: hidden;
   overflow-y: auto;
   scrollbar-width: none;
   -ms-overflow-style: none;
-  box-shadow: 0 0 20px rgba(73, 255, 130, 0.26), inset 0 0 20px rgba(73, 255, 130, 0.1);
+  box-shadow: none;
 }
 
 .blobio-emote-skin-panel::-webkit-scrollbar {
@@ -7191,17 +7196,16 @@
   min-height: 42px;
   margin-bottom: 8px;
   padding: 7px 42px 7px 12px;
-  border: 1px solid rgba(182, 255, 201, 0.7);
+  border: 1px solid var(--blobio-border-strong, #3f3f46);
   border-radius: 8px;
   background:
-    linear-gradient(180deg, rgba(121, 255, 157, 0.24), rgba(17, 70, 32, 0.72)),
-    radial-gradient(circle at 50% 0%, rgba(255, 255, 255, 0.24), transparent 58%);
-  color: #f4fff6;
+    rgba(12, 12, 15, 0.72);
+  color: var(--blobio-fg, #fafafa);
   font: 800 18px/1.15 Ubuntu, Arial, sans-serif;
   text-align: center;
   cursor: pointer;
-  text-shadow: 0 0 8px rgba(118, 255, 153, 0.62);
-  box-shadow: 0 0 18px rgba(73, 255, 130, 0.32), inset 0 0 16px rgba(73, 255, 130, 0.18);
+  
+  box-shadow: none;
 }
 
 .blobio-emote-skin-toggle input {
@@ -7212,7 +7216,7 @@
   height: 18px;
   margin: 0;
   transform: translateY(-50%);
-  accent-color: #6bff93;
+  accent-color: var(--blobio-fg, #fafafa);
 }
 
 .blobio-emote-skin-assets,
@@ -7238,7 +7242,7 @@
   max-height: 96px;
   margin-bottom: 9px;
   padding-bottom: 9px;
-  border-bottom-color: rgba(142, 255, 174, 0.28);
+  border-bottom-color: var(--blobio-border-strong, #3f3f46);
   opacity: 1;
   pointer-events: auto;
   transform: translateY(0);
@@ -7259,9 +7263,9 @@
   width: 30px;
   height: 30px;
   padding: 0;
-  border: 1px solid rgba(142, 255, 174, 0.28);
+  border: 1px solid var(--blobio-border-strong, #3f3f46);
   border-radius: 7px;
-  background: rgba(7, 35, 19, 0.7);
+  background: rgba(12, 12, 15, 0.7);
   color: #ffffff;
   cursor: pointer;
   line-height: 1;
@@ -7271,9 +7275,9 @@
 
 .blobio-emote-skin-asset:hover {
   z-index: 3;
-  border-color: rgba(224, 255, 232, 0.94);
-  background: rgba(18, 70, 35, 0.92);
-  box-shadow: 0 0 16px rgba(91, 255, 139, 0.48), inset 0 0 10px rgba(91, 255, 139, 0.2);
+  border-color: var(--blobio-border-strong, #3f3f46);
+  background: rgba(12, 12, 15, 0.92);
+  box-shadow: none;
   transform: scale(1.85);
 }
 
@@ -7290,9 +7294,9 @@
 
 .blobio-emote-skin-emoji:hover {
   z-index: 3;
-  border-color: rgba(224, 255, 232, 0.94);
-  background: rgba(18, 70, 35, 0.92);
-  box-shadow: 0 0 16px rgba(91, 255, 139, 0.48), inset 0 0 10px rgba(91, 255, 139, 0.2);
+  border-color: var(--blobio-border-strong, #3f3f46);
+  background: rgba(12, 12, 15, 0.92);
+  box-shadow: none;
   transform: scale(1.85);
 }
 
@@ -9526,13 +9530,13 @@ html.${this.className} body::after {
   z-index: 2147483646 !important;
   transform: translate(-50%, -50%) !important;
   padding: 8px 14px !important;
-  border: 1px solid rgba(142, 255, 174, 0.88) !important;
+  border: 1px solid var(--blobio-border-strong, #3f3f46) !important;
   border-radius: 5px !important;
-  background: rgba(0, 16, 8, 0.86) !important;
-  color: #eaffee !important;
+  background: rgba(12, 12, 15, 0.86) !important;
+  color: var(--blobio-fg, #fafafa) !important;
   font: italic 800 18px/1.2 Arial, sans-serif !important;
-  text-shadow: 0 1px 0 #000, 0 0 8px rgba(132, 255, 166, 0.82), 0 0 16px rgba(79, 255, 130, 0.46) !important;
-  box-shadow: 0 0 11px rgba(79, 255, 130, 0.28), inset 0 0 12px rgba(79, 255, 130, 0.16) !important;
+  
+  box-shadow: none !important;
   animation: blobio-cell-pause-glow 12s ease-in-out infinite !important;
   pointer-events: none !important;
 }
@@ -9540,27 +9544,27 @@ html.${this.className} body::after {
 @keyframes blobio-cell-pause-glow {
   0%,
   100% {
-    border-color: rgba(142, 255, 174, 0.58);
-    box-shadow: 0 0 8px rgba(79, 255, 130, 0.18), inset 0 0 10px rgba(79, 255, 130, 0.1);
-    text-shadow: 0 1px 0 #000, 0 0 7px rgba(132, 255, 166, 0.62), 0 0 14px rgba(79, 255, 130, 0.32);
+    border-color: var(--blobio-border-strong, #3f3f46);
+    box-shadow: none;
+    
   }
 
   25% {
-    border-color: rgba(221, 255, 230, 0.98);
-    box-shadow: 0 0 18px rgba(79, 255, 130, 0.62), 0 0 32px rgba(79, 255, 130, 0.34), inset 0 0 16px rgba(79, 255, 130, 0.22);
-    text-shadow: 0 1px 0 #000, 0 0 12px rgba(225, 255, 233, 0.9), 0 0 24px rgba(79, 255, 130, 0.68);
+    border-color: var(--blobio-border-strong, #3f3f46);
+    box-shadow: none;
+    
   }
 
   41.666% {
-    border-color: rgba(221, 255, 230, 0.98);
-    box-shadow: 0 0 18px rgba(79, 255, 130, 0.62), 0 0 32px rgba(79, 255, 130, 0.34), inset 0 0 16px rgba(79, 255, 130, 0.22);
-    text-shadow: 0 1px 0 #000, 0 0 12px rgba(225, 255, 233, 0.9), 0 0 24px rgba(79, 255, 130, 0.68);
+    border-color: var(--blobio-border-strong, #3f3f46);
+    box-shadow: none;
+    
   }
 
   66.666% {
-    border-color: rgba(142, 255, 174, 0.58);
-    box-shadow: 0 0 8px rgba(79, 255, 130, 0.18), inset 0 0 10px rgba(79, 255, 130, 0.1);
-    text-shadow: 0 1px 0 #000, 0 0 7px rgba(132, 255, 166, 0.62), 0 0 14px rgba(79, 255, 130, 0.32);
+    border-color: var(--blobio-border-strong, #3f3f46);
+    box-shadow: none;
+    
   }
 }
 `;
@@ -10124,14 +10128,14 @@ html.${this.className} body::after {
   transform: rotate(-7deg) scale(1) !important;
   transform-origin: center;
   transition: transform 880ms cubic-bezier(0.22, 1, 0.36, 1), filter 940ms ease !important;
-  filter: drop-shadow(0 0 7px rgba(255, 235, 158, 0.38)) drop-shadow(0 0 16px rgba(255, 184, 42, 0.58));
+  filter: none;
   cursor: pointer;
   pointer-events: auto !important;
 }
 
 .blobio-vip-plus-icon:hover {
   transform: rotate(-7deg) scale(1.06) !important;
-  filter: drop-shadow(0 0 9px rgba(255, 244, 194, 0.58)) drop-shadow(0 0 24px rgba(255, 187, 42, 0.82));
+  filter: none;
 }
 
 .blobio-vip-plus-time {
@@ -10143,20 +10147,20 @@ html.${this.className} body::after {
   justify-content: center;
   max-width: 96%;
   transform: translate(-50%, -50%) rotate(-7deg);
-  color: #f4fff6;
+  color: var(--blobio-fg, #fafafa);
   font-size: clamp(17.91px, calc(var(--blobio-vip-plus-height, 106px) * 0.1791), 35.82px);
-  font-weight: 900;
+  font-weight: 600;
   line-height: 1;
   letter-spacing: 0.02em;
   text-align: center;
   white-space: nowrap;
-  text-shadow: -1px -1px 0 #000, 1px -1px 0 #000, -1px 1px 0 #000, 1px 1px 0 #000, 0 2px 1px rgba(0, 0, 0, 0.95), 0 0 5px rgba(255, 255, 255, 0.9), 0 0 11px rgba(87, 255, 134, 0.88), 0 0 20px rgba(52, 255, 112, 0.55);
+  
   pointer-events: none;
 }
 
 .blobio-vip-plus-time.is-unlimited {
   color: #fff7cf;
-  text-shadow: -1px -1px 0 #000, 1px -1px 0 #000, -1px 1px 0 #000, 1px 1px 0 #000, 0 2px 1px rgba(0, 0, 0, 0.95), 0 0 5px rgba(255, 255, 255, 0.95), 0 0 11px rgba(255, 211, 73, 0.92), 0 0 23px rgba(255, 174, 30, 0.7);
+  
   animation: blobio-vip-unlimited-pulse 2800ms ease-in-out infinite;
 }
 
@@ -10197,22 +10201,22 @@ html.${this.className} body::after {
 }
 
 #chat .blobio-extension-chat-tag {
-  font-weight: 800 !important;
+  font-weight: 600 !important;
 }
 
 #chat .blobio-chat-vip-plus-tag {
   color: #ffd34f !important;
   text-decoration: none !important;
-  text-shadow: 0 0 6px rgba(255, 248, 204, 0.74), 0 0 11px rgba(255, 190, 47, 0.72);
+  
 }
 
 #chat .blobio-chat-vip-plus-tag.is-admin-combined {
   text-decoration: none !important;
-  text-shadow: 0 0 6px rgba(255, 248, 204, 0.74), 0 0 11px rgba(255, 190, 47, 0.72) !important;
+  
 }
 
 #chat .blobio-chat-admin-tag {
-  color: rgb(0, 255, 0) !important;
+  color: var(--blobio-fg-muted, #a1a1aa) !important;
   font-style: italic !important;
   text-decoration: none !important;
   text-shadow:
@@ -10231,7 +10235,7 @@ html.${this.className} body::after {
 }
 
 #chat .blobio-chat-friend-text:not(.blobio-extension-chat-tag):not(.blobio-chat-admin-username) {
-  color: rgb(0, 255, 0) !important;
+  color: var(--blobio-fg-muted, #a1a1aa) !important;
   text-shadow:
     -1px -1px 0 #000,
      0 -1px 0 #000,
@@ -10248,7 +10252,7 @@ html.${this.className} body::after {
 }
 
 #chat .blobio-chat-admin-username {
-  font-weight: 800 !important;
+  font-weight: 600 !important;
   font-style: italic !important;
   text-decoration: none !important;
   text-shadow:
@@ -10267,8 +10271,8 @@ html.${this.className} body::after {
 }
 
 #chat .blobio-chat-admin-message {
-  color: rgb(0, 161, 0) !important;
-  font-weight: 800 !important;
+  color: var(--blobio-fg-muted, #a1a1aa) !important;
+  font-weight: 600 !important;
   font-style: italic !important;
   text-decoration: underline !important;
   text-underline-offset: 2px;
@@ -10276,18 +10280,9 @@ html.${this.className} body::after {
 
 #chat .blobio-chat-clan-tag {
   color: #a9a9a9 !important;
-  font-weight: 800 !important;
+  font-weight: 600 !important;
   text-decoration: none !important;
-  text-shadow:
-    -1px -1px 0 #000,
-     0 -1px 0 #000,
-     1px -1px 0 #000,
-    -1px 0 0 #000,
-     1px 0 0 #000,
-    -1px 1px 0 #000,
-     0 1px 0 #000,
-     1px 1px 0 #000,
-     0 0 6px rgba(210, 210, 210, 0.52) !important;
+  
 }
 
 #chat .blobio-chat-built-in-vip-hidden,
@@ -10997,16 +10992,16 @@ html.${this.className} body::after {
     defaultValue: 16
   };
   var DEFAULT_COLORS = {
-    glow: { enabled: false, color: "#53ff82", alpha: 1 },
+    glow: { enabled: false, color: "#fafafa", alpha: 1 },
     minimapGrid: { enabled: true, color: "#ffffff", alpha: 0.12 },
     minimapFont: { enabled: true, color: "#ffffff", alpha: 0.38 },
     minimapBackground: { enabled: false, color: "#000000", alpha: 0.72 },
-    minimapOutline: { enabled: false, color: "#53ff82", alpha: 0.72 },
+    minimapOutline: { enabled: false, color: "#fafafa", alpha: 0.72 },
     chatBackground: { enabled: false, color: "#000000", alpha: 0.72 },
-    chatSlider: { enabled: false, color: "#64e885", alpha: 0.9 },
-    chatOutline: { enabled: false, color: "#53ff82", alpha: 0.72 },
+    chatSlider: { enabled: false, color: "#fafafa", alpha: 0.9 },
+    chatOutline: { enabled: false, color: "#fafafa", alpha: 0.72 },
     leaderboardBackground: { enabled: false, color: "#000000", alpha: 0.72 },
-    leaderboardOutline: { enabled: false, color: "#53ff82", alpha: 0.72 }
+    leaderboardOutline: { enabled: false, color: "#fafafa", alpha: 0.72 }
   };
   function normalizeColor3(value, fallback) {
     const color = String(value || "").trim().toLowerCase();
@@ -11211,10 +11206,10 @@ html.${this.className} body::after {
   var KEYSTROKE_HUD_KEY = "blobio.settings.keystrokeHud";
   var KEYSTROKE_SIZE_LIMITS = { min: 50, max: 180, defaultValue: 100 };
   var KEYSTROKE_COLORS = {
-    font: { color: "#f4fff7", alpha: 1 },
-    outline: { color: "#8bafa0", alpha: 0.6 },
-    fill: { color: "#101b19", alpha: 0.72 },
-    highlight: { color: "#64e885", alpha: 0.85 }
+    font: { color: "#fafafa", alpha: 1 },
+    outline: { color: "#3f3f46", alpha: 0.6 },
+    fill: { color: "#09090b", alpha: 0.72 },
+    highlight: { color: "#fafafa", alpha: 0.85 }
   };
   var KEYSTROKE_ACTIONS = [
     { label: "Throw", key: "config-keys-throw", defaultKey: 87 },
@@ -11385,7 +11380,7 @@ html.${this.className} body::after {
   display: flex;
   align-items: flex-start;
   gap: 10px;
-  font-family: Arial, sans-serif;
+  font-family: var(--blobio-font, ui-sans-serif, system-ui, sans-serif);
 }
 
 .blobio-chat-settings-toggle,
@@ -11395,12 +11390,12 @@ html.${this.className} body::after {
   align-items: center;
   justify-content: center;
   box-sizing: border-box;
-  border: 1px solid rgba(130, 255, 166, 0.72);
+  border: 1px solid var(--blobio-border-strong, #3f3f46);
   background: rgba(0, 0, 0, 0.74);
-  color: #ecfff1;
+  color: var(--blobio-fg, #fafafa);
   text-align: center;
-  text-shadow: 0 0 5px rgba(255, 255, 255, 0.76), 0 0 12px rgba(77, 255, 126, 0.74);
-  box-shadow: inset 0 0 9px rgba(79, 255, 130, 0.12), 0 0 12px rgba(79, 255, 130, 0.26);
+  
+  box-shadow: none;
   cursor: pointer;
 }
 
@@ -11411,7 +11406,7 @@ html.${this.className} body::after {
   padding: 0;
   border-radius: 5px;
   font-size: 22px;
-  font-weight: 900;
+  font-weight: 600;
   line-height: 1;
 }
 
@@ -11421,14 +11416,14 @@ html.${this.className} body::after {
   max-height: var(--blobio-chat-settings-panel-max-height, min(520px, calc(100vh - 16px)));
   box-sizing: border-box;
   padding: 10px;
-  border: 1px solid rgba(130, 255, 166, 0.62);
+  border: 1px solid var(--blobio-border-strong, #3f3f46);
   border-radius: 8px;
   background: rgba(0, 0, 0, 0.78);
-  box-shadow: inset 0 0 18px rgba(79, 255, 130, 0.11), 0 0 16px rgba(79, 255, 130, 0.24);
+  box-shadow: none;
   overflow-x: hidden;
   overflow-y: auto;
   scrollbar-width: thin;
-  scrollbar-color: rgba(100, 232, 133, 0.9) rgba(0, 18, 10, 0.72);
+  scrollbar-color: var(--blobio-border-strong, #3f3f46) transparent;
 }
 
 .blobio-chat-settings-root.is-open .blobio-chat-settings-panel {
@@ -11444,7 +11439,7 @@ html.${this.className} body::after {
   padding: 7px 10px;
   border-radius: 6px;
   font-size: 14px;
-  font-weight: 800;
+  font-weight: 600;
   transition: border-color 300ms ease, box-shadow 300ms ease, color 300ms ease;
 }
 
@@ -11453,7 +11448,7 @@ html.${this.className} body::after {
   position: absolute;
   inset: 0;
   z-index: 0;
-  background: linear-gradient(135deg, rgba(18, 104, 47, 0.9), rgba(47, 226, 101, 0.28) 58%, rgba(7, 43, 22, 0.82));
+  background: rgba(12, 12, 15, 0.9);
   opacity: 0;
   transition: opacity 300ms ease;
   pointer-events: none;
@@ -11465,8 +11460,8 @@ html.${this.className} body::after {
 }
 
 .blobio-chat-settings-category-button.has-active-setting {
-  border-color: rgba(151, 255, 181, 0.96);
-  box-shadow: inset 0 0 12px rgba(65, 255, 122, 0.2), 0 0 15px rgba(65, 255, 122, 0.42);
+  border-color: var(--blobio-border-strong, #3f3f46);
+  box-shadow: none;
 }
 
 .blobio-chat-settings-category-button.has-active-setting::before {
@@ -11480,7 +11475,7 @@ html.${this.className} body::after {
   z-index: 0;
   border-radius: inherit;
   pointer-events: none;
-  background: linear-gradient(110deg, rgba(65, 235, 110, .52), rgba(69, 237, 116, .24) 60%, transparent);
+  background: var(--blobio-primary, #fafafa);
   opacity: 0;
   transition: opacity 300ms ease;
 }
@@ -11505,7 +11500,7 @@ html.${this.className} body::after {
   z-index: -1;
   border-radius: inherit;
   pointer-events: none;
-  background: linear-gradient(110deg, rgba(26, 141, 62, .48), rgba(69, 237, 116, .16) 60%, transparent);
+  background: rgba(12, 12, 15, 0.6);
   opacity: 0;
   transition: opacity 300ms ease;
 }
@@ -11534,10 +11529,10 @@ html.${this.className} body::after {
   width: 330px;
   box-sizing: border-box;
   padding: 10px;
-  border: 1px solid rgba(130, 255, 166, 0.62);
+  border: 1px solid var(--blobio-border-strong, #3f3f46);
   border-radius: 8px;
   background: rgba(0, 0, 0, 0.82);
-  box-shadow: inset 0 0 18px rgba(79, 255, 130, 0.11), 0 0 16px rgba(79, 255, 130, 0.24);
+  box-shadow: none;
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
@@ -11559,17 +11554,17 @@ html.${this.className} body::after {
   border-radius: 5px;
   color: #ffb0b0;
   font-size: 12px;
-  font-weight: 900;
-  text-shadow: 0 0 6px rgba(255, 48, 48, 0.54);
+  font-weight: 600;
+  
   transition: color 260ms ease, background-color 260ms ease, border-color 260ms ease, box-shadow 260ms ease, text-shadow 260ms ease;
 }
 
 .blobio-chat-font-toggle.is-enabled {
-  color: #ecfff1;
-  border-color: rgba(137, 255, 170, 0.9);
-  background: linear-gradient(135deg, rgba(13, 95, 41, 0.92), rgba(30, 157, 68, 0.76));
-  text-shadow: 0 0 5px rgba(255, 255, 255, 0.84), 0 0 11px rgba(62, 255, 114, 0.9);
-  box-shadow: inset 0 0 9px rgba(79, 255, 130, 0.2), 0 0 14px rgba(79, 255, 130, 0.42);
+  color: var(--blobio-fg, #fafafa);
+  border-color: var(--blobio-border-strong, #3f3f46);
+  background: rgba(12, 12, 15, 0.92);
+  
+  box-shadow: none;
 }
 
 .blobio-chat-font-label {
@@ -11579,14 +11574,14 @@ html.${this.className} body::after {
   min-height: 28px;
   box-sizing: border-box;
   padding: 6px 8px;
-  border: 1px solid rgba(130, 255, 166, 0.44);
+  border: 1px solid var(--blobio-border-strong, #3f3f46);
   border-radius: 5px;
-  background: rgba(3, 34, 18, 0.72);
-  color: #ecfff1;
+  background: rgba(12, 12, 15, 0.72);
+  color: var(--blobio-fg, #fafafa);
   font-size: 13px;
-  font-weight: 800;
+  font-weight: 600;
   text-align: center;
-  text-shadow: 0 0 5px rgba(255, 255, 255, 0.7), 0 0 11px rgba(77, 255, 126, 0.7);
+  
 }
 
 .blobio-chat-font-controls {
@@ -11599,7 +11594,7 @@ html.${this.className} body::after {
 
 .blobio-chat-font-range {
   width: 100%;
-  accent-color: rgb(74, 229, 111);
+  accent-color: var(--blobio-fg, #fafafa);
   transition: opacity 220ms ease;
 }
 
@@ -11607,14 +11602,14 @@ html.${this.className} body::after {
   width: 58px;
   min-height: 28px;
   box-sizing: border-box;
-  border: 1px solid rgba(130, 255, 166, 0.54);
+  border: 1px solid var(--blobio-border-strong, #3f3f46);
   border-radius: 5px;
   background: rgba(0, 0, 0, 0.76);
-  color: #ecfff1;
-  font-weight: 800;
+  color: var(--blobio-fg, #fafafa);
+  font-weight: 600;
   text-align: center;
   outline: none;
-  box-shadow: inset 0 0 7px rgba(79, 255, 130, 0.12);
+  box-shadow: none;
   transition: opacity 220ms ease, border-color 220ms ease;
 }
 
@@ -11639,17 +11634,17 @@ html.${this.className} body::after {
   max-width: 280px;
   box-sizing: border-box;
   padding: 8px 10px;
-  border: 1px solid rgba(177, 255, 198, 0.72);
+  border: 1px solid var(--blobio-border-strong, #3f3f46);
   border-radius: 7px;
-  background: rgba(0, 18, 10, 0.94);
-  color: #f4fff6;
-  font-family: Arial, sans-serif;
+  background: rgba(12, 12, 15, 0.94);
+  color: var(--blobio-fg, #fafafa);
+  font-family: var(--blobio-font, ui-sans-serif, system-ui, sans-serif);
   font-size: 12px;
-  font-weight: 800;
+  font-weight: 600;
   line-height: 1.35;
   text-align: center;
-  text-shadow: 0 0 6px rgba(255, 255, 255, 0.78), 0 0 12px rgba(77, 255, 126, 0.78);
-  box-shadow: inset 0 0 12px rgba(79, 255, 130, 0.14), 0 0 16px rgba(79, 255, 130, 0.42);
+  
+  box-shadow: none;
   opacity: 0;
   pointer-events: none;
   transform: translateY(3px);
@@ -11672,14 +11667,14 @@ html.${this.className} body::after {
 
 .blobio-chat-settings-panel::-webkit-scrollbar-track {
   border-radius: 8px;
-  background: rgba(0, 18, 10, 0.72);
+  background: rgba(12, 12, 15, 0.72);
 }
 
 .blobio-chat-settings-panel::-webkit-scrollbar-thumb {
-  border: 1px solid rgba(200, 255, 214, 0.52);
+  border: 1px solid var(--blobio-border-strong, #3f3f46);
   border-radius: 8px;
-  background: linear-gradient(180deg, rgba(111, 244, 145, 0.95), rgba(42, 150, 78, 0.95));
-  box-shadow: 0 0 7px rgba(79, 255, 130, 0.42);
+  background: var(--blobio-primary, #fafafa);
+  box-shadow: none;
 }
 
 .blobio-muted-players-category {
@@ -11711,9 +11706,9 @@ html.${this.className} body::after {
 
 .blobio-muted-players-empty {
   padding: 10px;
-  border: 1px dashed rgba(130, 255, 166, 0.36);
+  border: 1px dashed var(--blobio-border-strong, #3f3f46);
   border-radius: 6px;
-  color: rgba(236, 255, 241, 0.72);
+  color: var(--blobio-fg, #fafafa);
   font-size: 12px;
   text-align: center;
 }
@@ -11724,37 +11719,37 @@ html.${this.className} body::after {
   width: 100%;
   box-sizing: border-box;
   padding: 7px 9px;
-  border: 1px solid rgba(130, 255, 166, 0.46);
+  border: 1px solid var(--blobio-border-strong, #3f3f46);
   border-radius: 6px;
   background: rgba(0, 0, 0, 0.7);
-  color: #ecfff1;
+  color: var(--blobio-fg, #fafafa);
   cursor: pointer;
   text-align: left;
-  box-shadow: inset 0 0 8px rgba(79, 255, 130, 0.08);
+  box-shadow: none;
   transition: border-color 180ms ease, background-color 180ms ease, box-shadow 180ms ease;
 }
 
 .blobio-muted-player-chip:hover {
-  border-color: rgba(151, 255, 181, 0.8);
+  border-color: var(--blobio-border-strong, #3f3f46);
 }
 
 .blobio-muted-player-chip.is-selected {
   border-color: rgba(111, 199, 255, 0.96);
   background: rgba(18, 73, 105, 0.78);
-  box-shadow: inset 0 0 10px rgba(83, 188, 255, 0.18), 0 0 10px rgba(83, 188, 255, 0.3);
+  box-shadow: none;
 }
 
 .blobio-muted-player-name {
   overflow: hidden;
   color: #ffffff;
   font-size: 13px;
-  font-weight: 800;
+  font-weight: 600;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
 .blobio-muted-player-uid {
-  color: rgba(213, 255, 225, 0.82);
+  color: var(--blobio-fg, #fafafa);
   font-size: 12px;
   font-weight: 700;
 }
@@ -11764,7 +11759,7 @@ html.${this.className} body::after {
   min-width: 0;
   box-sizing: border-box;
   padding: 5px 7px;
-  border: 1px solid rgba(151, 255, 181, 0.88);
+  border: 1px solid var(--blobio-border-strong, #3f3f46);
   border-radius: 4px;
   background: rgba(0, 0, 0, 0.82);
   color: #ffffff;
@@ -11776,19 +11771,19 @@ html.${this.className} body::after {
   min-width: 0;
   box-sizing: border-box;
   padding: 6px 8px;
-  border: 1px solid rgba(130, 255, 166, 0.54);
+  border: 1px solid var(--blobio-border-strong, #3f3f46);
   border-radius: 5px;
   background: rgba(0, 0, 0, 0.78);
   color: #ffffff;
   font-size: 12px;
-  font-weight: 800;
+  font-weight: 600;
   outline: none;
 }
 
 .blobio-muted-no-uid-name-add {
-  border-color: rgba(137, 255, 170, 0.9);
-  background: linear-gradient(135deg, rgba(13, 95, 41, 0.95), rgba(30, 157, 68, 0.8));
-  box-shadow: 0 0 10px rgba(79, 255, 130, 0.25);
+  border-color: var(--blobio-border-strong, #3f3f46);
+  background: rgba(12, 12, 15, 0.95);
+  box-shadow: none;
 }
 
 .blobio-muted-no-uid-name-chip {
@@ -11804,7 +11799,7 @@ html.${this.className} body::after {
   background: rgba(112, 17, 17, 0.86);
   color: #ffffff;
   font-size: 11px;
-  font-weight: 900;
+  font-weight: 600;
   cursor: pointer;
 }
 
@@ -11825,14 +11820,14 @@ html.${this.className} body::after {
   border-radius: 5px;
   color: #ffffff;
   font-size: 12px;
-  font-weight: 900;
+  font-weight: 600;
   cursor: pointer;
 }
 
 .blobio-muted-player-add-name {
-  border-color: rgba(137, 255, 170, 0.9);
-  background: linear-gradient(135deg, rgba(13, 95, 41, 0.95), rgba(30, 157, 68, 0.8));
-  box-shadow: 0 0 10px rgba(79, 255, 130, 0.25);
+  border-color: var(--blobio-border-strong, #3f3f46);
+  background: rgba(12, 12, 15, 0.95);
+  box-shadow: none;
 }
 
 .blobio-muted-player-add-name:disabled {
@@ -11843,7 +11838,7 @@ html.${this.className} body::after {
 .blobio-muted-player-unmute {
   border-color: rgba(255, 124, 124, 0.9);
   background: linear-gradient(135deg, rgba(112, 17, 17, 0.95), rgba(180, 43, 43, 0.82));
-  box-shadow: 0 0 10px rgba(255, 67, 67, 0.22);
+  box-shadow: none;
 }
 
 .blobio-hotkey-category {
@@ -11856,23 +11851,23 @@ html.${this.className} body::after {
   min-height: 36px;
   box-sizing: border-box;
   padding: 8px 10px;
-  border: 1px solid rgba(123, 255, 162, 0.94);
+  border: 1px solid var(--blobio-border-strong, #3f3f46);
   border-radius: 6px;
   background: rgba(0, 0, 0, 0.84);
   color: #ffffff;
   font: 700 13px Arial, sans-serif;
   outline: none;
-  box-shadow: inset 0 0 10px rgba(67, 255, 122, 0.14), 0 0 13px rgba(67, 255, 122, 0.34);
+  box-shadow: none;
   transition: border-color 180ms ease, box-shadow 180ms ease;
 }
 
 .blobio-hotkey-text-input::placeholder {
-  color: rgba(221, 255, 231, 0.62);
+  color: var(--blobio-fg, #fafafa);
 }
 
 .blobio-hotkey-text-input:focus {
-  border-color: rgb(149, 255, 180);
-  box-shadow: inset 0 0 12px rgba(67, 255, 122, 0.2), 0 0 17px rgba(67, 255, 122, 0.52);
+  border-color: var(--blobio-border-strong, #3f3f46);
+  box-shadow: none;
 }
 
 .blobio-hotkey-list {
@@ -11886,9 +11881,9 @@ html.${this.className} body::after {
 
 .blobio-hotkey-empty {
   padding: 10px;
-  border: 1px dashed rgba(130, 255, 166, 0.36);
+  border: 1px dashed var(--blobio-border-strong, #3f3f46);
   border-radius: 6px;
-  color: rgba(236, 255, 241, 0.72);
+  color: var(--blobio-fg, #fafafa);
   font-size: 12px;
   text-align: center;
 }
@@ -11904,11 +11899,11 @@ html.${this.className} body::after {
 .blobio-hotkey-bind,
 .blobio-hotkey-action {
   box-sizing: border-box;
-  border: 1px solid rgba(130, 255, 166, 0.5);
+  border: 1px solid var(--blobio-border-strong, #3f3f46);
   border-radius: 6px;
   background: rgba(0, 0, 0, 0.74);
-  color: #ecfff1;
-  font-family: Arial, sans-serif;
+  color: var(--blobio-fg, #fafafa);
+  font-family: var(--blobio-font, ui-sans-serif, system-ui, sans-serif);
   cursor: pointer;
 }
 
@@ -11918,22 +11913,22 @@ html.${this.className} body::after {
   overflow: hidden;
   padding: 7px 9px;
   font-size: 12px;
-  font-weight: 800;
+  font-weight: 600;
   text-align: left;
   text-overflow: ellipsis;
   white-space: nowrap;
-  box-shadow: inset 0 0 8px rgba(79, 255, 130, 0.08);
+  box-shadow: none;
   transition: border-color 180ms ease, background-color 180ms ease, box-shadow 180ms ease;
 }
 
 .blobio-hotkey-load:hover {
-  border-color: rgba(151, 255, 181, 0.84);
+  border-color: var(--blobio-border-strong, #3f3f46);
 }
 
 .blobio-hotkey-load.is-selected {
   border-color: rgba(255, 112, 112, 0.96);
   background: rgba(88, 17, 17, 0.76);
-  box-shadow: inset 0 0 10px rgba(255, 70, 70, 0.16), 0 0 10px rgba(255, 70, 70, 0.28);
+  box-shadow: none;
 }
 
 .blobio-hotkey-bind {
@@ -11941,10 +11936,10 @@ html.${this.className} body::after {
   min-height: 38px;
   padding: 0;
   font-size: 12px;
-  font-weight: 900;
+  font-weight: 600;
   text-align: center;
-  text-shadow: 0 0 6px rgba(255, 255, 255, 0.7), 0 0 10px rgba(67, 255, 122, 0.52);
-  box-shadow: inset 0 0 8px rgba(79, 255, 130, 0.1);
+  
+  box-shadow: none;
   transition: border-color 180ms ease, box-shadow 180ms ease, background-color 180ms ease;
 }
 
@@ -11953,15 +11948,15 @@ html.${this.className} body::after {
 }
 
 .blobio-hotkey-bind:focus-visible {
-  border-color: rgba(151, 255, 181, 0.98);
-  box-shadow: inset 0 0 10px rgba(79, 255, 130, 0.2), 0 0 13px rgba(79, 255, 130, 0.46);
+  border-color: var(--blobio-border-strong, #3f3f46);
+  box-shadow: none;
 }
 
 .blobio-hotkey-bind:hover,
 .blobio-hotkey-bind.is-listening {
-  border-color: rgba(151, 255, 181, 0.98);
-  background: rgba(9, 68, 31, 0.88);
-  box-shadow: inset 0 0 10px rgba(79, 255, 130, 0.2), 0 0 13px rgba(79, 255, 130, 0.46);
+  border-color: var(--blobio-border-strong, #3f3f46);
+  background: rgba(12, 12, 15, 0.88);
+  box-shadow: none;
 }
 
 .blobio-hotkey-bind.is-listening {
@@ -11974,7 +11969,7 @@ html.${this.className} body::after {
   min-height: 33px;
   padding: 7px 10px;
   font-size: 12px;
-  font-weight: 900;
+  font-weight: 600;
 }
 
 .blobio-hotkey-action.is-visible {
@@ -11982,15 +11977,15 @@ html.${this.className} body::after {
 }
 
 .blobio-hotkey-apply {
-  border-color: rgba(137, 255, 170, 0.92);
-  background: linear-gradient(135deg, rgba(13, 95, 41, 0.96), rgba(30, 157, 68, 0.82));
-  box-shadow: 0 0 11px rgba(79, 255, 130, 0.28);
+  border-color: var(--blobio-border-strong, #3f3f46);
+  background: rgba(12, 12, 15, 0.96);
+  box-shadow: none;
 }
 
 .blobio-hotkey-remove {
   border-color: rgba(255, 124, 124, 0.94);
   background: linear-gradient(135deg, rgba(112, 17, 17, 0.96), rgba(180, 43, 43, 0.84));
-  box-shadow: 0 0 11px rgba(255, 67, 67, 0.26);
+  box-shadow: none;
 }
 
 @keyframes blobio-hotkey-listening {
@@ -12020,15 +12015,15 @@ html.${this.className} body::after {
 }
 
 .blobio-chat-notification.is-success {
-  border-color: rgba(137, 255, 170, 0.94);
-  background: rgba(10, 91, 38, 0.94);
-  box-shadow: 0 0 14px rgba(79, 255, 130, 0.4);
+  border-color: var(--blobio-border-strong, #3f3f46);
+  background: rgba(12, 12, 15, 0.94);
+  box-shadow: none;
 }
 
 .blobio-chat-notification.is-error {
   border-color: rgba(255, 124, 124, 0.98);
   background: rgba(121, 13, 13, 0.96);
-  box-shadow: 0 0 14px rgba(255, 54, 54, 0.48);
+  box-shadow: none;
   animation: blobio-chat-error-flash 520ms ease-in-out 2;
 }
 
@@ -12049,7 +12044,7 @@ html.${this.className} body::after {
   overflow-x: hidden;
   overflow-y: auto;
   scrollbar-width: thin;
-  scrollbar-color: rgba(100, 232, 133, 0.9) rgba(0, 18, 10, 0.72);
+  scrollbar-color: var(--blobio-border-strong, #3f3f46) transparent;
 }
 
 .blobio-chat-settings-category::-webkit-scrollbar {
@@ -12058,14 +12053,14 @@ html.${this.className} body::after {
 
 .blobio-chat-settings-category::-webkit-scrollbar-track {
   border-radius: 8px;
-  background: rgba(0, 18, 10, 0.72);
+  background: rgba(12, 12, 15, 0.72);
 }
 
 .blobio-chat-settings-category::-webkit-scrollbar-thumb {
-  border: 1px solid rgba(200, 255, 214, 0.52);
+  border: 1px solid var(--blobio-border-strong, #3f3f46);
   border-radius: 8px;
-  background: linear-gradient(180deg, rgba(111, 244, 145, 0.95), rgba(42, 150, 78, 0.95));
-  box-shadow: 0 0 7px rgba(79, 255, 130, 0.42);
+  background: var(--blobio-primary, #fafafa);
+  box-shadow: none;
 }
 
 .blobio-chat-appearance-category,
@@ -12100,7 +12095,7 @@ html.${this.className} body::after {
   gap: 8px 10px;
   padding-top: 12px;
   margin-top: 12px;
-  border-top: 1px solid rgba(130, 255, 166, 0.24);
+  border-top: 1px solid var(--blobio-border-strong, #3f3f46);
 }
 
 .blobio-hud-section:first-child {
@@ -12115,11 +12110,11 @@ html.${this.className} body::after {
   align-items: center;
   gap: 9px;
   min-height: 22px;
-  color: #f4fff6;
+  color: var(--blobio-fg, #fafafa);
   font-size: 15px;
-  font-weight: 900;
+  font-weight: 600;
   text-align: center;
-  text-shadow: 0 0 7px rgba(255, 255, 255, 0.78), 0 0 14px rgba(77, 255, 126, 0.72);
+  
 }
 
 .blobio-hud-section-title::before,
@@ -12127,7 +12122,7 @@ html.${this.className} body::after {
   content: '';
   flex: 1 1 auto;
   height: 1px;
-  background: linear-gradient(90deg, transparent, rgba(141, 255, 173, 0.68), transparent);
+  background: var(--blobio-primary, #fafafa);
 }
 
 .blobio-hud-section .blobio-ui-setting-group + .blobio-ui-setting-group {
@@ -12155,10 +12150,10 @@ html.${this.className} body::after {
   gap: 3px;
   min-width: 0;
   padding: 3px;
-  border: 1px solid rgba(147, 255, 177, 0.56);
+  border: 1px solid var(--blobio-border-strong, #3f3f46);
   border-radius: 999px;
-  background: rgba(0, 18, 10, 0.82);
-  box-shadow: inset 0 0 9px rgba(79, 255, 130, 0.12), 0 0 9px rgba(79, 255, 130, 0.2);
+  background: rgba(12, 12, 15, 0.82);
+  box-shadow: none;
 }
 
 .blobio-hud-mode-choices[data-count="3"],
@@ -12178,10 +12173,10 @@ html.${this.className} body::after {
   border: 0;
   border-radius: 999px;
   background: transparent;
-  color: #c8f5d4;
+  color: var(--blobio-fg, #fafafa);
   font: inherit;
   font-size: 11px;
-  font-weight: 800;
+  font-weight: 600;
   line-height: 1.15;
   white-space: nowrap;
   cursor: pointer;
@@ -12192,14 +12187,14 @@ html.${this.className} body::after {
 }
 
 .blobio-hud-mode-choices button.is-selected {
-  background: linear-gradient(145deg, #baffca, #35c968);
-  color: #06331d;
-  box-shadow: 0 0 8px rgba(79, 255, 130, 0.42);
+  background: var(--blobio-primary, #fafafa);
+  color: var(--blobio-fg-muted, #a1a1aa);
+  box-shadow: none;
 }
 
 .blobio-hud-mode-choices button:hover:not(.is-selected),
 .blobio-hud-mode-choices button:focus-visible:not(.is-selected) {
-  background: rgba(100, 232, 133, 0.17);
+  background: rgba(250, 250, 250, 0.04);
   outline: none;
 }
 
@@ -12225,7 +12220,7 @@ html.${this.className} body::after {
 .blobio-ui-setting-group + .blobio-ui-setting-group {
   margin-top: 10px;
   padding-top: 10px;
-  border-top: 1px solid rgba(130, 255, 166, 0.2);
+  border-top: 1px solid var(--blobio-border-strong, #3f3f46);
 }
 
 .blobio-cell-pause-setting {
@@ -12252,10 +12247,10 @@ html.${this.className} body::after {
   width: 32px;
   height: 32px;
   overflow: hidden;
-  border: 1px solid rgba(170, 255, 192, 0.72);
+  border: 1px solid var(--blobio-border-strong, #3f3f46);
   border-radius: 50%;
   background: conic-gradient(red, yellow, lime, cyan, blue, magenta, red);
-  box-shadow: 0 0 10px rgba(79, 255, 130, 0.28);
+  box-shadow: none;
   cursor: pointer;
 }
 
@@ -12279,11 +12274,11 @@ html.${this.className} body::after {
 
 .blobio-ui-alpha-value {
   min-width: 44px;
-  color: #ecfff1;
+  color: var(--blobio-fg, #fafafa);
   font-size: 12px;
-  font-weight: 800;
+  font-weight: 600;
   text-align: center;
-  text-shadow: 0 0 8px rgba(77, 255, 126, 0.68);
+  
 }
 
 .blobio-ui-color-setting.is-disabled .blobio-ui-color-controls {
@@ -12303,11 +12298,11 @@ html.${this.className} body::after {
 }
 
 .blobio-animation-speed-value {
-  color: #ecfff1;
+  color: var(--blobio-fg, #fafafa);
   font-size: 12px;
-  font-weight: 800;
+  font-weight: 600;
   text-align: right;
-  text-shadow: 0 0 8px rgba(77, 255, 126, 0.68);
+  
   font-variant-numeric: tabular-nums;
 }
 
@@ -12315,38 +12310,38 @@ html.${this.className} body::after {
   grid-column: 1 / -1;
   justify-self: stretch;
   min-height: 28px;
-  border: 1px solid rgba(147, 255, 177, 0.58);
+  border: 1px solid var(--blobio-border-strong, #3f3f46);
   border-radius: 6px;
-  background: rgba(0, 22, 13, 0.84);
-  color: #ecfff1;
+  background: rgba(12, 12, 15, 0.84);
+  color: var(--blobio-fg, #fafafa);
   font: inherit;
   font-size: 12px;
-  font-weight: 900;
+  font-weight: 600;
   cursor: pointer;
-  outline: 1px solid rgba(176, 255, 198, 0.32);
+  outline: 1px solid var(--blobio-border-strong, #3f3f46);
   outline-offset: 2px;
-  box-shadow: inset 0 0 8px rgba(79, 255, 130, 0.12), 0 0 11px rgba(79, 255, 130, 0.34);
+  box-shadow: none;
 }
 
 .blobio-animation-speed-mode:hover,
 .blobio-animation-speed-mode:focus-visible {
-  border-color: rgba(196, 255, 211, 0.82);
-  background: rgba(5, 48, 25, 0.92);
-  outline-color: rgba(217, 255, 226, 0.72);
-  box-shadow: inset 0 0 9px rgba(79, 255, 130, 0.18), 0 0 15px rgba(79, 255, 130, 0.52);
+  border-color: var(--blobio-border-strong, #3f3f46);
+  background: rgba(12, 12, 15, 0.92);
+  outline-color: var(--blobio-border-strong, #3f3f46);
+  box-shadow: none;
 }
 
 .blobio-animation-speed-mode[data-mode="unsafe"] {
   border-color: rgba(255, 190, 113, 0.76);
   background: rgba(48, 26, 5, 0.88);
-  box-shadow: inset 0 0 8px rgba(255, 170, 67, 0.13), 0 0 9px rgba(255, 170, 67, 0.22);
+  box-shadow: none;
 }
 
 .blobio-animation-speed-range-label {
   grid-column: 1 / -1;
-  color: rgba(223, 255, 230, 0.82);
+  color: var(--blobio-fg, #fafafa);
   font-size: 11px;
-  font-weight: 800;
+  font-weight: 600;
   text-align: left;
   font-variant-numeric: tabular-nums;
 }
@@ -12355,21 +12350,21 @@ html.${this.className} body::after {
   grid-column: 1 / -1;
   justify-self: stretch;
   min-height: 30px;
-  border: 1px solid rgba(147, 255, 177, 0.52);
+  border: 1px solid var(--blobio-border-strong, #3f3f46);
   border-radius: 6px;
-  background: rgba(0, 18, 10, 0.78);
-  color: #dfffe6;
+  background: rgba(12, 12, 15, 0.78);
+  color: var(--blobio-fg, #fafafa);
   font: inherit;
   font-size: 12px;
-  font-weight: 800;
+  font-weight: 600;
   cursor: pointer;
-  box-shadow: inset 0 0 8px rgba(79, 255, 130, 0.12), 0 0 8px rgba(79, 255, 130, 0.18);
+  box-shadow: none;
 }
 
 .blobio-animation-speed-reset:hover,
 .blobio-animation-speed-reset:focus-visible {
-  border-color: rgba(196, 255, 211, 0.78);
-  background: rgba(5, 48, 25, 0.9);
+  border-color: var(--blobio-border-strong, #3f3f46);
+  background: rgba(12, 12, 15, 0.9);
 }
 
 .blobio-animation-speed-setting.is-disabled .blobio-animation-speed-controls {
@@ -12383,25 +12378,25 @@ html.${this.className} body::after {
 .blobio-hud-mode-button {
   width: 100%;
   min-height: 28px;
-  border: 1px solid rgba(147, 255, 177, 0.58);
+  border: 1px solid var(--blobio-border-strong, #3f3f46);
   border-radius: 6px;
-  background: rgba(0, 22, 13, 0.84);
-  color: #ecfff1;
+  background: rgba(12, 12, 15, 0.84);
+  color: var(--blobio-fg, #fafafa);
   font: inherit;
   font-size: 12px;
-  font-weight: 900;
+  font-weight: 600;
   cursor: pointer;
-  outline: 1px solid rgba(176, 255, 198, 0.32);
+  outline: 1px solid var(--blobio-border-strong, #3f3f46);
   outline-offset: 2px;
-  box-shadow: inset 0 0 8px rgba(79, 255, 130, 0.12), 0 0 11px rgba(79, 255, 130, 0.34);
+  box-shadow: none;
 }
 
 .blobio-hud-mode-button:hover,
 .blobio-hud-mode-button:focus-visible {
-  border-color: rgba(196, 255, 211, 0.82);
-  background: rgba(5, 48, 25, 0.92);
-  outline-color: rgba(217, 255, 226, 0.72);
-  box-shadow: inset 0 0 9px rgba(79, 255, 130, 0.18), 0 0 15px rgba(79, 255, 130, 0.52);
+  border-color: var(--blobio-border-strong, #3f3f46);
+  background: rgba(12, 12, 15, 0.92);
+  outline-color: var(--blobio-border-strong, #3f3f46);
+  box-shadow: none;
 }
 
 .blobio-hud-size-setting,
@@ -12426,39 +12421,39 @@ html.${this.className} body::after {
 
 .blobio-themed-range::-webkit-slider-runnable-track {
   height: 6px;
-  border: 1px solid rgba(147, 255, 177, 0.58);
+  border: 1px solid var(--blobio-border-strong, #3f3f46);
   border-radius: 999px;
-  background: linear-gradient(90deg, rgba(18, 94, 43, 0.92), rgba(78, 232, 116, 0.9));
-  box-shadow: inset 0 0 5px rgba(0, 0, 0, 0.58), 0 0 7px rgba(79, 255, 130, 0.24);
+  background: rgba(12, 12, 15, 0.92);
+  box-shadow: none;
 }
 
 .blobio-themed-range::-webkit-slider-thumb {
   width: 16px;
   height: 16px;
   margin-top: -6px;
-  border: 1px solid rgba(220, 255, 229, 0.95);
+  border: 1px solid var(--blobio-border-strong, #3f3f46);
   border-radius: 50%;
   appearance: none;
   -webkit-appearance: none;
-  background: linear-gradient(145deg, #baffca, #35c968);
-  box-shadow: 0 0 9px rgba(79, 255, 130, 0.72), inset 0 0 5px rgba(255, 255, 255, 0.42);
+  background: var(--blobio-primary, #fafafa);
+  box-shadow: none;
 }
 
 .blobio-themed-range::-moz-range-track {
   height: 6px;
-  border: 1px solid rgba(147, 255, 177, 0.58);
+  border: 1px solid var(--blobio-border-strong, #3f3f46);
   border-radius: 999px;
-  background: linear-gradient(90deg, rgba(18, 94, 43, 0.92), rgba(78, 232, 116, 0.9));
-  box-shadow: inset 0 0 5px rgba(0, 0, 0, 0.58), 0 0 7px rgba(79, 255, 130, 0.24);
+  background: rgba(12, 12, 15, 0.92);
+  box-shadow: none;
 }
 
 .blobio-themed-range::-moz-range-thumb {
   width: 16px;
   height: 16px;
-  border: 1px solid rgba(220, 255, 229, 0.95);
+  border: 1px solid var(--blobio-border-strong, #3f3f46);
   border-radius: 50%;
-  background: linear-gradient(145deg, #baffca, #35c968);
-  box-shadow: 0 0 9px rgba(79, 255, 130, 0.72), inset 0 0 5px rgba(255, 255, 255, 0.42);
+  background: var(--blobio-primary, #fafafa);
+  box-shadow: none;
 }
 
 .blobio-themed-range:disabled {
@@ -12506,7 +12501,7 @@ html.${this.className} body::after {
   grid-template-columns: auto minmax(0, 1fr) 42px;
   align-items: center;
   gap: 8px;
-  color: #ecfff1;
+  color: var(--blobio-fg, #fafafa);
   font-size: 12px;
   font-weight: 700;
 }
@@ -12775,15 +12770,15 @@ iframe.blobio-captcha-anchor-hidden,
   padding: 3px 4px;
   box-sizing: border-box;
   overflow: hidden;
-  border: 1px solid rgba(147, 255, 177, 0.58);
+  border: 1px solid var(--blobio-border-strong, #3f3f46);
   border-radius: 999px;
-  background: rgba(0, 18, 10, 0.82);
-  color: #c8f5d4;
+  background: rgba(12, 12, 15, 0.82);
+  color: var(--blobio-fg, #fafafa);
   font: inherit;
   font-size: 12px;
-  font-weight: 800;
+  font-weight: 600;
   cursor: pointer;
-  box-shadow: inset 0 0 9px rgba(79, 255, 130, 0.12), 0 0 9px rgba(79, 255, 130, 0.2);
+  box-shadow: none;
 }
 
 .blobio-chat-settings-root .blobio-plus-mode-button::before {
@@ -12794,8 +12789,8 @@ iframe.blobio-captcha-anchor-hidden,
   width: calc((100% - 8px) / 2);
   height: 22px;
   border-radius: 999px;
-  background: linear-gradient(145deg, #baffca, #35c968);
-  box-shadow: 0 0 9px rgba(79, 255, 130, 0.56);
+  background: var(--blobio-primary, #fafafa);
+  box-shadow: none;
   transition: transform 180ms ease;
 }
 
@@ -12812,7 +12807,7 @@ iframe.blobio-captcha-anchor-hidden,
 
 .blobio-chat-settings-root .blobio-plus-mode-button:not(.is-tasks) > span:first-child,
 .blobio-chat-settings-root .blobio-plus-mode-button.is-tasks > span:last-child {
-  color: #06331d;
+  color: var(--blobio-fg-muted, #a1a1aa);
 }
 
 .blobio-chat-settings-panel.is-tasks .blobio-plus-settings-list,
@@ -12823,7 +12818,7 @@ iframe.blobio-captcha-anchor-hidden,
 .blobio-chat-settings-panel.is-tasks .blobio-plus-tasks-view {
   display: grid;
   gap: 8px;
-  color: #eaffee;
+  color: var(--blobio-fg, #fafafa);
   font-size: 12px;
 }
 
@@ -12838,9 +12833,9 @@ iframe.blobio-captcha-anchor-hidden,
 }
 
 .blobio-plus-tasks-reset {
-  color: #c4ffdc;
+  color: var(--blobio-fg, #fafafa);
   font-size: 13px;
-  font-weight: 800;
+  font-weight: 600;
   text-align: center;
 }
 
@@ -12848,15 +12843,15 @@ iframe.blobio-captcha-anchor-hidden,
   display: grid;
   gap: 7px;
   padding: 9px;
-  border: 1px solid rgba(59, 194, 109, 0.62);
+  border: 1px solid var(--blobio-border, #27272a);
   border-radius: 7px;
-  background: linear-gradient(135deg, rgba(5, 75, 48, 0.87), rgba(0, 42, 29, 0.93));
-  box-shadow: inset 0 0 12px rgba(74, 220, 136, 0.07);
+  background: rgba(12, 12, 15, 0.93);
+  box-shadow: none;
 }
 
 .blobio-plus-task.is-complete {
-  border-color: rgba(102, 232, 145, 0.78);
-  background: linear-gradient(135deg, rgba(11, 103, 62, 0.92), rgba(0, 59, 39, 0.94));
+  border-color: var(--blobio-border-strong, #3f3f46);
+  background: rgba(12, 12, 15, 0.94);
 }
 
 .blobio-plus-task-top {
@@ -12879,7 +12874,7 @@ iframe.blobio-captcha-anchor-hidden,
   flex: none;
   color: #ffe38a;
   font-size: 14px;
-  font-weight: 800;
+  font-weight: 600;
 }
 
 .blobio-plus-task-reward img {
@@ -12892,20 +12887,20 @@ iframe.blobio-captcha-anchor-hidden,
   height: 6px;
   overflow: hidden;
   border-radius: 999px;
-  background: rgba(0, 20, 12, 0.8);
-  box-shadow: inset 0 0 0 1px rgba(101, 245, 143, 0.22);
+  background: rgba(12, 12, 15, 0.8);
+  box-shadow: none;
 }
 
 .blobio-plus-task-progress > span {
   display: block;
   height: 100%;
   border-radius: inherit;
-  background: linear-gradient(90deg, #55e88b, #9bffd0 55%, #5bffa3);
-  box-shadow: 0 0 8px rgba(91, 255, 163, 0.55);
+  background: var(--blobio-primary, #fafafa);
+  box-shadow: none;
 }
 
 .blobio-plus-task-count {
-  color: #c7f5d9;
+  color: var(--blobio-fg, #fafafa);
   font-size: 11px;
   text-align: right;
 }
@@ -16472,7 +16467,7 @@ ${TASK_COMPLETED_CSS}
   overflow: hidden;
   border-radius: calc(13px * var(--blobio-keystroke-scale, 1));
   color: var(--blobio-keystroke-font);
-  font-family: Arial, sans-serif;
+  font-family: var(--blobio-font, ui-sans-serif, system-ui, sans-serif);
   pointer-events: none;
   user-select: none;
   -webkit-user-select: none;
@@ -17687,24 +17682,24 @@ ${TASK_COMPLETED_CSS}
   max-height: calc(100vh - 24px) !important;
   overflow-y: auto !important;
   scrollbar-width: thin;
-  scrollbar-color: #4cae70 rgba(4, 27, 15, .45);
+  scrollbar-color: var(--blobio-border-strong, #3f3f46) transparent;
   padding: 26px !important;
   left: 50% !important;
   top: 50% !important;
   transform: translate(-50%, -50%) !important;
-  border: 1px solid rgba(79, 191, 119, .65) !important;
+  border: 1px solid var(--blobio-border-strong, #3f3f46) !important;
   border-radius: 22px !important;
-  background: linear-gradient(155deg, rgba(18, 58, 43, .66), rgba(9, 29, 22, .68) 75%) !important;
+  background: rgba(12, 12, 15, 0.68) !important;
   backdrop-filter: blur(3px);
-  box-shadow: 0 24px 70px rgba(0, 0, 0, .48), 0 0 22px rgba(37, 181, 94, .13) !important;
-  color: #effff2 !important;
-  font-family: Arial, sans-serif !important;
+  box-shadow: 0 24px 70px rgba(0, 0, 0, .48) !important;
+  color: var(--blobio-fg, #fafafa) !important;
+  font-family: var(--blobio-font, ui-sans-serif, system-ui, sans-serif) !important;
   z-index: 1000 !important;
 }
 #exit-dialog.blobio-exit-results::-webkit-scrollbar { width: 8px; }
-#exit-dialog.blobio-exit-results::-webkit-scrollbar-track { background: rgba(4, 27, 15, .45); }
+#exit-dialog.blobio-exit-results::-webkit-scrollbar-track { background: rgba(12, 12, 15, 0.6); }
 #exit-dialog.blobio-exit-results::-webkit-scrollbar-thumb {
-  border-radius: 999px; background: #4cae70;
+  border-radius: 999px; background: var(--blobio-accent, #27272a);
 }
 #exit-dialog.blobio-exit-results > .blobio-exit-original-score { display: none !important; }
 #exit-dialog.blobio-exit-results .dialog-bg { margin: 0; }
@@ -17720,40 +17715,40 @@ ${TASK_COMPLETED_CSS}
 #exit-dialog.blobio-exit-results .blobio-exit-content { position: relative; }
 #exit-dialog.blobio-exit-results .blobio-exit-content div { margin-bottom: 0; }
 #exit-dialog.blobio-exit-results .blobio-exit-title {
-  width: auto; margin: 0 0 17px; color: #f3fff5;
-  font-size: 27px; font-weight: 800; text-align: center;
-  text-shadow: 0 0 12px rgba(169, 255, 190, .35);
+  width: auto; margin: 0 0 17px; color: var(--blobio-fg, #fafafa);
+  font-size: 27px; font-weight: 600; text-align: center;
+  
 }
 #exit-dialog.blobio-exit-results .blobio-exit-title::after {
   content: ''; display: block; width: 76%; height: 2px;
   margin: 16px auto 0; border-radius: 999px;
-  background: linear-gradient(90deg, transparent, #70d895, transparent);
-  box-shadow: 0 0 9px rgba(91, 222, 138, .25);
+  background: var(--blobio-primary, #fafafa);
+  box-shadow: none;
 }
 #exit-dialog.blobio-exit-results .blobio-exit-stats {
   display: grid; overflow: hidden;
-  border: 1px solid rgba(186, 238, 204, .10); border-radius: 12px;
-  background: linear-gradient(120deg, rgba(179, 255, 207, .11), rgba(226, 255, 237, .045) 65%, rgba(3, 24, 16, .22));
-  box-shadow: inset 0 1px rgba(255, 255, 255, .04);
+  border: 1px solid var(--blobio-border-strong, #3f3f46); border-radius: 12px;
+  background: rgba(12, 12, 15, 0.6);
+  box-shadow: none;
 }
 #exit-dialog.blobio-exit-results .blobio-exit-row {
   display: flex; align-items: center; justify-content: space-between; gap: 12px;
   width: auto; margin: 0; padding: 12px 16px;
-  color: #cfe8d6; font-size: 16px; font-weight: 500; text-align: left;
+  color: var(--blobio-fg, #fafafa); font-size: 16px; font-weight: 500; text-align: left;
   opacity: 0; transform: translateY(35px) rotate(-4deg);
 }
 #exit-dialog.blobio-exit-results .blobio-exit-row + .blobio-exit-row {
-  border-top: 1px solid rgba(186, 238, 204, .10);
+  border-top: 1px solid var(--blobio-border-strong, #3f3f46);
 }
 #exit-dialog.blobio-exit-results .blobio-exit-row.is-shown {
   animation: blobio-exit-rise 520ms cubic-bezier(.2, .85, .25, 1) both;
 }
 #exit-dialog.blobio-exit-results .blobio-exit-value {
-  color: #a7fac4; display: inline-block; margin-left: auto; white-space: nowrap; font-weight: 600;
+  color: var(--blobio-fg, #fafafa); display: inline-block; margin-left: auto; white-space: nowrap; font-weight: 600;
 }
 #exit-dialog.blobio-exit-results .blobio-exit-value.is-bumped { animation: blobio-exit-bump 440ms ease-out; }
 #exit-dialog.blobio-exit-results .blobio-exit-row.is-record .blobio-exit-value {
-  color: #ffe373; text-shadow: 0 0 10px rgba(255, 224, 82, .7);
+  color: #ffe373; 
 }
 #exit-dialog.blobio-exit-results .blobio-exit-level {
   position: absolute; z-index: 3; right: -11px; top: 50%;
@@ -17766,7 +17761,7 @@ ${TASK_COMPLETED_CSS}
 #exit-dialog.blobio-exit-results .blobio-exit-level span {
   grid-area: 1 / 1; z-index: 1; padding-top: 2px;
   color: #624100; font: 900 12px Arial, sans-serif;
-  text-shadow: 0 1px rgba(255, 255, 255, .55);
+  
 }
 #exit-dialog.blobio-exit-results .blobio-exit-level.is-level-up {
   animation: blobio-exit-level-glow 3600ms ease-in-out both;
@@ -17780,23 +17775,23 @@ ${TASK_COMPLETED_CSS}
 #exit-dialog.blobio-exit-results .blobio-exit-progress {
   position: relative; width: calc(100% - 12px); height: 25px; overflow: visible;
   margin: 23px 0 0;
-  border: 1px solid rgba(113, 229, 145, .48); border-radius: 999px;
-  background: linear-gradient(90deg, #03130c, #071b13 65%);
-  box-shadow: inset 0 2px 8px rgba(0, 0, 0, .3);
+  border: 1px solid var(--blobio-border-strong, #3f3f46); border-radius: 999px;
+  background: var(--blobio-card, #0c0c0f);
+  box-shadow: none;
 }
 #exit-dialog.blobio-exit-results .blobio-exit-progress-fill {
   height: 100%; width: 0; border-radius: inherit;
-  background: linear-gradient(90deg, #09371f, #207d4d 32%, #70e9a0 100%);
-  box-shadow: 0 0 11px rgba(89, 225, 137, .38);
+  background: var(--blobio-card, #0c0c0f);
+  box-shadow: none;
 }
 #exit-dialog.blobio-exit-results .blobio-exit-progress-label {
   position: absolute; inset: 0; display: grid; place-items: center;
-  color: #fff; font-size: 13px; font-weight: 700; text-shadow: 0 1px 3px #092216;
+  color: #fff; font-size: 13px; font-weight: 700; text-shadow: 0 1px 3px #09090b;
 }
 #exit-dialog.blobio-exit-results .blobio-exit-xp-chip {
   position: absolute; left: 50%; bottom: 13px; z-index: 2;
-  color: white; font-size: 19px; font-weight: 800; white-space: nowrap;
-  text-shadow: 0 0 12px #8df4a9; opacity: 0; pointer-events: none;
+  color: white; font-size: 19px; font-weight: 600; white-space: nowrap;
+   opacity: 0; pointer-events: none;
   transform: translate(-50%, -20px); transition: opacity 350ms ease, transform 350ms ease;
 }
 #exit-dialog.blobio-exit-results .blobio-exit-xp-chip.is-visible {
@@ -17831,25 +17826,25 @@ ${TASK_COMPLETED_CSS}
   transform: translateX(120%);
 }
 #exit-dialog.blobio-exit-results .blobio-exit-actions button:focus-visible {
-  outline: 2px solid #d7ffe3 !important; outline-offset: 2px;
+  outline: 2px solid var(--blobio-border-strong, #3f3f46) !important; outline-offset: 2px;
 }
 #exit-dialog.blobio-exit-results .blobio-exit-actions button:first-child {
   border: 1px solid rgba(255, 143, 153, .8) !important;
   background: linear-gradient(135deg, #96343b, #d35a59) !important;
-  box-shadow: 0 4px 15px rgba(191, 67, 73, .22), 0 0 13px rgba(255, 115, 128, .17);
+  box-shadow: none;
 }
 #exit-dialog.blobio-exit-results .blobio-exit-actions #restart-game {
-  border: 1px solid rgba(137, 255, 184, .8) !important;
-  background: linear-gradient(135deg, #1b7443, #39a96a) !important;
-  box-shadow: 0 4px 15px rgba(49, 177, 102, .22), 0 0 13px rgba(105, 255, 164, .17);
+  border: 1px solid var(--blobio-border-strong, #3f3f46) !important;
+  background: var(--blobio-muted, #18181b) !important;
+  box-shadow: none;
 }
 #exit-dialog.blobio-exit-results .blobio-exit-actions button:first-child:hover,
 #exit-dialog.blobio-exit-results .blobio-exit-actions button:first-child:focus-visible {
-  box-shadow: 0 7px 20px rgba(211, 78, 83, .37), 0 0 18px rgba(255, 115, 128, .24);
+  box-shadow: none;
 }
 #exit-dialog.blobio-exit-results .blobio-exit-actions #restart-game:hover,
 #exit-dialog.blobio-exit-results .blobio-exit-actions #restart-game:focus-visible {
-  box-shadow: 0 7px 20px rgba(69, 213, 123, .38), 0 0 18px rgba(105, 255, 164, .24);
+  box-shadow: none;
 }
 @keyframes blobio-exit-rise { to { opacity: 1; transform: translateY(0) rotate(0); } }
 @keyframes blobio-exit-bump { 50% { transform: scale(1.15); } }
@@ -17860,8 +17855,8 @@ ${TASK_COMPLETED_CSS}
   100% { transform: rotate(2160deg); }
 }
 @keyframes blobio-exit-level-glow {
-  0%, 100% { filter: drop-shadow(0 0 0 rgba(255, 211, 40, 0)); }
-  48%, 65% { filter: drop-shadow(0 0 15px rgba(255, 211, 40, .95)); }
+  0%, 100% { filter: none; }
+  48%, 65% { filter: none; }
 }
 @keyframes blobio-exit-level-pulse {
   0%, 34%, 66%, 90%, 100% { transform: scale(1); }
@@ -21358,7 +21353,7 @@ ${h} .blobio-watermark-extension {
     solid: { color: "#222222", alpha: 100 },
     gradient: {
       from: { color: "#141824", alpha: 100 },
-      to: { color: "#007e69", alpha: 100 },
+      to: { color: "#18181b", alpha: 100 },
       angle: 135
     }
   });
@@ -24892,7 +24887,7 @@ ${h} .blobio-watermark-extension {
   var MAIN_MENU_ALIGNMENT_CLASS = "blobio-main-menu-align-target";
   var MAIN_MENU_LAYERED_SELECT_CLASS = "blobio-menu-layered-select";
   function formatWatermarkVersionText(version, buildChannel = "public") {
-    const suffix = buildChannel === "beta" ? "-BETA" : "-Release";
+    const suffix = buildChannel === "beta" ? "-BETA" : "-Release-sheduxdev";
     return ` v${version}${suffix}`;
   }
   var MenuFeature = class {

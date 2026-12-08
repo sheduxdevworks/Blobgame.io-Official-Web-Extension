@@ -26,7 +26,7 @@ export const CHAT_SETTINGS_CSS = `
   display: flex;
   align-items: flex-start;
   gap: 10px;
-  font-family: Arial, sans-serif;
+  font-family: var(--blobio-font, ui-sans-serif, system-ui, sans-serif);
 }
 
 .blobio-chat-settings-toggle,
@@ -36,12 +36,12 @@ export const CHAT_SETTINGS_CSS = `
   align-items: center;
   justify-content: center;
   box-sizing: border-box;
-  border: 1px solid rgba(130, 255, 166, 0.72);
+  border: 1px solid var(--blobio-border-strong, #3f3f46);
   background: rgba(0, 0, 0, 0.74);
-  color: #ecfff1;
+  color: var(--blobio-fg, #fafafa);
   text-align: center;
-  text-shadow: 0 0 5px rgba(255, 255, 255, 0.76), 0 0 12px rgba(77, 255, 126, 0.74);
-  box-shadow: inset 0 0 9px rgba(79, 255, 130, 0.12), 0 0 12px rgba(79, 255, 130, 0.26);
+  
+  box-shadow: none;
   cursor: pointer;
 }
 
@@ -52,7 +52,7 @@ export const CHAT_SETTINGS_CSS = `
   padding: 0;
   border-radius: 5px;
   font-size: 22px;
-  font-weight: 900;
+  font-weight: 600;
   line-height: 1;
 }
 
@@ -62,14 +62,14 @@ export const CHAT_SETTINGS_CSS = `
   max-height: var(--blobio-chat-settings-panel-max-height, min(520px, calc(100vh - 16px)));
   box-sizing: border-box;
   padding: 10px;
-  border: 1px solid rgba(130, 255, 166, 0.62);
+  border: 1px solid var(--blobio-border-strong, #3f3f46);
   border-radius: 8px;
   background: rgba(0, 0, 0, 0.78);
-  box-shadow: inset 0 0 18px rgba(79, 255, 130, 0.11), 0 0 16px rgba(79, 255, 130, 0.24);
+  box-shadow: none;
   overflow-x: hidden;
   overflow-y: auto;
   scrollbar-width: thin;
-  scrollbar-color: rgba(100, 232, 133, 0.9) rgba(0, 18, 10, 0.72);
+  scrollbar-color: var(--blobio-border-strong, #3f3f46) transparent;
 }
 
 .blobio-chat-settings-root.is-open .blobio-chat-settings-panel {
@@ -85,7 +85,7 @@ export const CHAT_SETTINGS_CSS = `
   padding: 7px 10px;
   border-radius: 6px;
   font-size: 14px;
-  font-weight: 800;
+  font-weight: 600;
   transition: border-color 300ms ease, box-shadow 300ms ease, color 300ms ease;
 }
 
@@ -94,7 +94,7 @@ export const CHAT_SETTINGS_CSS = `
   position: absolute;
   inset: 0;
   z-index: 0;
-  background: linear-gradient(135deg, rgba(18, 104, 47, 0.9), rgba(47, 226, 101, 0.28) 58%, rgba(7, 43, 22, 0.82));
+  background: rgba(12, 12, 15, 0.9);
   opacity: 0;
   transition: opacity 300ms ease;
   pointer-events: none;
@@ -106,8 +106,8 @@ export const CHAT_SETTINGS_CSS = `
 }
 
 .blobio-chat-settings-category-button.has-active-setting {
-  border-color: rgba(151, 255, 181, 0.96);
-  box-shadow: inset 0 0 12px rgba(65, 255, 122, 0.2), 0 0 15px rgba(65, 255, 122, 0.42);
+  border-color: var(--blobio-border-strong, #3f3f46);
+  box-shadow: none;
 }
 
 .blobio-chat-settings-category-button.has-active-setting::before {
@@ -121,7 +121,7 @@ export const CHAT_SETTINGS_CSS = `
   z-index: 0;
   border-radius: inherit;
   pointer-events: none;
-  background: linear-gradient(110deg, rgba(65, 235, 110, .52), rgba(69, 237, 116, .24) 60%, transparent);
+  background: var(--blobio-primary, #fafafa);
   opacity: 0;
   transition: opacity 300ms ease;
 }
@@ -146,7 +146,7 @@ export const CHAT_SETTINGS_CSS = `
   z-index: -1;
   border-radius: inherit;
   pointer-events: none;
-  background: linear-gradient(110deg, rgba(26, 141, 62, .48), rgba(69, 237, 116, .16) 60%, transparent);
+  background: rgba(12, 12, 15, 0.6);
   opacity: 0;
   transition: opacity 300ms ease;
 }
@@ -175,10 +175,10 @@ export const CHAT_SETTINGS_CSS = `
   width: 330px;
   box-sizing: border-box;
   padding: 10px;
-  border: 1px solid rgba(130, 255, 166, 0.62);
+  border: 1px solid var(--blobio-border-strong, #3f3f46);
   border-radius: 8px;
   background: rgba(0, 0, 0, 0.82);
-  box-shadow: inset 0 0 18px rgba(79, 255, 130, 0.11), 0 0 16px rgba(79, 255, 130, 0.24);
+  box-shadow: none;
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
@@ -200,17 +200,17 @@ export const CHAT_SETTINGS_CSS = `
   border-radius: 5px;
   color: #ffb0b0;
   font-size: 12px;
-  font-weight: 900;
-  text-shadow: 0 0 6px rgba(255, 48, 48, 0.54);
+  font-weight: 600;
+  
   transition: color 260ms ease, background-color 260ms ease, border-color 260ms ease, box-shadow 260ms ease, text-shadow 260ms ease;
 }
 
 .blobio-chat-font-toggle.is-enabled {
-  color: #ecfff1;
-  border-color: rgba(137, 255, 170, 0.9);
-  background: linear-gradient(135deg, rgba(13, 95, 41, 0.92), rgba(30, 157, 68, 0.76));
-  text-shadow: 0 0 5px rgba(255, 255, 255, 0.84), 0 0 11px rgba(62, 255, 114, 0.9);
-  box-shadow: inset 0 0 9px rgba(79, 255, 130, 0.2), 0 0 14px rgba(79, 255, 130, 0.42);
+  color: var(--blobio-fg, #fafafa);
+  border-color: var(--blobio-border-strong, #3f3f46);
+  background: rgba(12, 12, 15, 0.92);
+  
+  box-shadow: none;
 }
 
 .blobio-chat-font-label {
@@ -220,14 +220,14 @@ export const CHAT_SETTINGS_CSS = `
   min-height: 28px;
   box-sizing: border-box;
   padding: 6px 8px;
-  border: 1px solid rgba(130, 255, 166, 0.44);
+  border: 1px solid var(--blobio-border-strong, #3f3f46);
   border-radius: 5px;
-  background: rgba(3, 34, 18, 0.72);
-  color: #ecfff1;
+  background: rgba(12, 12, 15, 0.72);
+  color: var(--blobio-fg, #fafafa);
   font-size: 13px;
-  font-weight: 800;
+  font-weight: 600;
   text-align: center;
-  text-shadow: 0 0 5px rgba(255, 255, 255, 0.7), 0 0 11px rgba(77, 255, 126, 0.7);
+  
 }
 
 .blobio-chat-font-controls {
@@ -240,7 +240,7 @@ export const CHAT_SETTINGS_CSS = `
 
 .blobio-chat-font-range {
   width: 100%;
-  accent-color: rgb(74, 229, 111);
+  accent-color: var(--blobio-fg, #fafafa);
   transition: opacity 220ms ease;
 }
 
@@ -248,14 +248,14 @@ export const CHAT_SETTINGS_CSS = `
   width: 58px;
   min-height: 28px;
   box-sizing: border-box;
-  border: 1px solid rgba(130, 255, 166, 0.54);
+  border: 1px solid var(--blobio-border-strong, #3f3f46);
   border-radius: 5px;
   background: rgba(0, 0, 0, 0.76);
-  color: #ecfff1;
-  font-weight: 800;
+  color: var(--blobio-fg, #fafafa);
+  font-weight: 600;
   text-align: center;
   outline: none;
-  box-shadow: inset 0 0 7px rgba(79, 255, 130, 0.12);
+  box-shadow: none;
   transition: opacity 220ms ease, border-color 220ms ease;
 }
 
@@ -280,17 +280,17 @@ export const CHAT_SETTINGS_CSS = `
   max-width: 280px;
   box-sizing: border-box;
   padding: 8px 10px;
-  border: 1px solid rgba(177, 255, 198, 0.72);
+  border: 1px solid var(--blobio-border-strong, #3f3f46);
   border-radius: 7px;
-  background: rgba(0, 18, 10, 0.94);
-  color: #f4fff6;
-  font-family: Arial, sans-serif;
+  background: rgba(12, 12, 15, 0.94);
+  color: var(--blobio-fg, #fafafa);
+  font-family: var(--blobio-font, ui-sans-serif, system-ui, sans-serif);
   font-size: 12px;
-  font-weight: 800;
+  font-weight: 600;
   line-height: 1.35;
   text-align: center;
-  text-shadow: 0 0 6px rgba(255, 255, 255, 0.78), 0 0 12px rgba(77, 255, 126, 0.78);
-  box-shadow: inset 0 0 12px rgba(79, 255, 130, 0.14), 0 0 16px rgba(79, 255, 130, 0.42);
+  
+  box-shadow: none;
   opacity: 0;
   pointer-events: none;
   transform: translateY(3px);
@@ -313,14 +313,14 @@ export const CHAT_SETTINGS_CSS = `
 
 .blobio-chat-settings-panel::-webkit-scrollbar-track {
   border-radius: 8px;
-  background: rgba(0, 18, 10, 0.72);
+  background: rgba(12, 12, 15, 0.72);
 }
 
 .blobio-chat-settings-panel::-webkit-scrollbar-thumb {
-  border: 1px solid rgba(200, 255, 214, 0.52);
+  border: 1px solid var(--blobio-border-strong, #3f3f46);
   border-radius: 8px;
-  background: linear-gradient(180deg, rgba(111, 244, 145, 0.95), rgba(42, 150, 78, 0.95));
-  box-shadow: 0 0 7px rgba(79, 255, 130, 0.42);
+  background: var(--blobio-primary, #fafafa);
+  box-shadow: none;
 }
 
 .blobio-muted-players-category {
@@ -352,9 +352,9 @@ export const CHAT_SETTINGS_CSS = `
 
 .blobio-muted-players-empty {
   padding: 10px;
-  border: 1px dashed rgba(130, 255, 166, 0.36);
+  border: 1px dashed var(--blobio-border-strong, #3f3f46);
   border-radius: 6px;
-  color: rgba(236, 255, 241, 0.72);
+  color: var(--blobio-fg, #fafafa);
   font-size: 12px;
   text-align: center;
 }
@@ -365,37 +365,37 @@ export const CHAT_SETTINGS_CSS = `
   width: 100%;
   box-sizing: border-box;
   padding: 7px 9px;
-  border: 1px solid rgba(130, 255, 166, 0.46);
+  border: 1px solid var(--blobio-border-strong, #3f3f46);
   border-radius: 6px;
   background: rgba(0, 0, 0, 0.7);
-  color: #ecfff1;
+  color: var(--blobio-fg, #fafafa);
   cursor: pointer;
   text-align: left;
-  box-shadow: inset 0 0 8px rgba(79, 255, 130, 0.08);
+  box-shadow: none;
   transition: border-color 180ms ease, background-color 180ms ease, box-shadow 180ms ease;
 }
 
 .blobio-muted-player-chip:hover {
-  border-color: rgba(151, 255, 181, 0.8);
+  border-color: var(--blobio-border-strong, #3f3f46);
 }
 
 .blobio-muted-player-chip.is-selected {
   border-color: rgba(111, 199, 255, 0.96);
   background: rgba(18, 73, 105, 0.78);
-  box-shadow: inset 0 0 10px rgba(83, 188, 255, 0.18), 0 0 10px rgba(83, 188, 255, 0.3);
+  box-shadow: none;
 }
 
 .blobio-muted-player-name {
   overflow: hidden;
   color: #ffffff;
   font-size: 13px;
-  font-weight: 800;
+  font-weight: 600;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
 .blobio-muted-player-uid {
-  color: rgba(213, 255, 225, 0.82);
+  color: var(--blobio-fg, #fafafa);
   font-size: 12px;
   font-weight: 700;
 }
@@ -405,7 +405,7 @@ export const CHAT_SETTINGS_CSS = `
   min-width: 0;
   box-sizing: border-box;
   padding: 5px 7px;
-  border: 1px solid rgba(151, 255, 181, 0.88);
+  border: 1px solid var(--blobio-border-strong, #3f3f46);
   border-radius: 4px;
   background: rgba(0, 0, 0, 0.82);
   color: #ffffff;
@@ -417,19 +417,19 @@ export const CHAT_SETTINGS_CSS = `
   min-width: 0;
   box-sizing: border-box;
   padding: 6px 8px;
-  border: 1px solid rgba(130, 255, 166, 0.54);
+  border: 1px solid var(--blobio-border-strong, #3f3f46);
   border-radius: 5px;
   background: rgba(0, 0, 0, 0.78);
   color: #ffffff;
   font-size: 12px;
-  font-weight: 800;
+  font-weight: 600;
   outline: none;
 }
 
 .blobio-muted-no-uid-name-add {
-  border-color: rgba(137, 255, 170, 0.9);
-  background: linear-gradient(135deg, rgba(13, 95, 41, 0.95), rgba(30, 157, 68, 0.8));
-  box-shadow: 0 0 10px rgba(79, 255, 130, 0.25);
+  border-color: var(--blobio-border-strong, #3f3f46);
+  background: rgba(12, 12, 15, 0.95);
+  box-shadow: none;
 }
 
 .blobio-muted-no-uid-name-chip {
@@ -445,7 +445,7 @@ export const CHAT_SETTINGS_CSS = `
   background: rgba(112, 17, 17, 0.86);
   color: #ffffff;
   font-size: 11px;
-  font-weight: 900;
+  font-weight: 600;
   cursor: pointer;
 }
 
@@ -466,14 +466,14 @@ export const CHAT_SETTINGS_CSS = `
   border-radius: 5px;
   color: #ffffff;
   font-size: 12px;
-  font-weight: 900;
+  font-weight: 600;
   cursor: pointer;
 }
 
 .blobio-muted-player-add-name {
-  border-color: rgba(137, 255, 170, 0.9);
-  background: linear-gradient(135deg, rgba(13, 95, 41, 0.95), rgba(30, 157, 68, 0.8));
-  box-shadow: 0 0 10px rgba(79, 255, 130, 0.25);
+  border-color: var(--blobio-border-strong, #3f3f46);
+  background: rgba(12, 12, 15, 0.95);
+  box-shadow: none;
 }
 
 .blobio-muted-player-add-name:disabled {
@@ -484,7 +484,7 @@ export const CHAT_SETTINGS_CSS = `
 .blobio-muted-player-unmute {
   border-color: rgba(255, 124, 124, 0.9);
   background: linear-gradient(135deg, rgba(112, 17, 17, 0.95), rgba(180, 43, 43, 0.82));
-  box-shadow: 0 0 10px rgba(255, 67, 67, 0.22);
+  box-shadow: none;
 }
 
 .blobio-hotkey-category {
@@ -497,23 +497,23 @@ export const CHAT_SETTINGS_CSS = `
   min-height: 36px;
   box-sizing: border-box;
   padding: 8px 10px;
-  border: 1px solid rgba(123, 255, 162, 0.94);
+  border: 1px solid var(--blobio-border-strong, #3f3f46);
   border-radius: 6px;
   background: rgba(0, 0, 0, 0.84);
   color: #ffffff;
   font: 700 13px Arial, sans-serif;
   outline: none;
-  box-shadow: inset 0 0 10px rgba(67, 255, 122, 0.14), 0 0 13px rgba(67, 255, 122, 0.34);
+  box-shadow: none;
   transition: border-color 180ms ease, box-shadow 180ms ease;
 }
 
 .blobio-hotkey-text-input::placeholder {
-  color: rgba(221, 255, 231, 0.62);
+  color: var(--blobio-fg, #fafafa);
 }
 
 .blobio-hotkey-text-input:focus {
-  border-color: rgb(149, 255, 180);
-  box-shadow: inset 0 0 12px rgba(67, 255, 122, 0.2), 0 0 17px rgba(67, 255, 122, 0.52);
+  border-color: var(--blobio-border-strong, #3f3f46);
+  box-shadow: none;
 }
 
 .blobio-hotkey-list {
@@ -527,9 +527,9 @@ export const CHAT_SETTINGS_CSS = `
 
 .blobio-hotkey-empty {
   padding: 10px;
-  border: 1px dashed rgba(130, 255, 166, 0.36);
+  border: 1px dashed var(--blobio-border-strong, #3f3f46);
   border-radius: 6px;
-  color: rgba(236, 255, 241, 0.72);
+  color: var(--blobio-fg, #fafafa);
   font-size: 12px;
   text-align: center;
 }
@@ -545,11 +545,11 @@ export const CHAT_SETTINGS_CSS = `
 .blobio-hotkey-bind,
 .blobio-hotkey-action {
   box-sizing: border-box;
-  border: 1px solid rgba(130, 255, 166, 0.5);
+  border: 1px solid var(--blobio-border-strong, #3f3f46);
   border-radius: 6px;
   background: rgba(0, 0, 0, 0.74);
-  color: #ecfff1;
-  font-family: Arial, sans-serif;
+  color: var(--blobio-fg, #fafafa);
+  font-family: var(--blobio-font, ui-sans-serif, system-ui, sans-serif);
   cursor: pointer;
 }
 
@@ -559,22 +559,22 @@ export const CHAT_SETTINGS_CSS = `
   overflow: hidden;
   padding: 7px 9px;
   font-size: 12px;
-  font-weight: 800;
+  font-weight: 600;
   text-align: left;
   text-overflow: ellipsis;
   white-space: nowrap;
-  box-shadow: inset 0 0 8px rgba(79, 255, 130, 0.08);
+  box-shadow: none;
   transition: border-color 180ms ease, background-color 180ms ease, box-shadow 180ms ease;
 }
 
 .blobio-hotkey-load:hover {
-  border-color: rgba(151, 255, 181, 0.84);
+  border-color: var(--blobio-border-strong, #3f3f46);
 }
 
 .blobio-hotkey-load.is-selected {
   border-color: rgba(255, 112, 112, 0.96);
   background: rgba(88, 17, 17, 0.76);
-  box-shadow: inset 0 0 10px rgba(255, 70, 70, 0.16), 0 0 10px rgba(255, 70, 70, 0.28);
+  box-shadow: none;
 }
 
 .blobio-hotkey-bind {
@@ -582,10 +582,10 @@ export const CHAT_SETTINGS_CSS = `
   min-height: 38px;
   padding: 0;
   font-size: 12px;
-  font-weight: 900;
+  font-weight: 600;
   text-align: center;
-  text-shadow: 0 0 6px rgba(255, 255, 255, 0.7), 0 0 10px rgba(67, 255, 122, 0.52);
-  box-shadow: inset 0 0 8px rgba(79, 255, 130, 0.1);
+  
+  box-shadow: none;
   transition: border-color 180ms ease, box-shadow 180ms ease, background-color 180ms ease;
 }
 
@@ -594,15 +594,15 @@ export const CHAT_SETTINGS_CSS = `
 }
 
 .blobio-hotkey-bind:focus-visible {
-  border-color: rgba(151, 255, 181, 0.98);
-  box-shadow: inset 0 0 10px rgba(79, 255, 130, 0.2), 0 0 13px rgba(79, 255, 130, 0.46);
+  border-color: var(--blobio-border-strong, #3f3f46);
+  box-shadow: none;
 }
 
 .blobio-hotkey-bind:hover,
 .blobio-hotkey-bind.is-listening {
-  border-color: rgba(151, 255, 181, 0.98);
-  background: rgba(9, 68, 31, 0.88);
-  box-shadow: inset 0 0 10px rgba(79, 255, 130, 0.2), 0 0 13px rgba(79, 255, 130, 0.46);
+  border-color: var(--blobio-border-strong, #3f3f46);
+  background: rgba(12, 12, 15, 0.88);
+  box-shadow: none;
 }
 
 .blobio-hotkey-bind.is-listening {
@@ -615,7 +615,7 @@ export const CHAT_SETTINGS_CSS = `
   min-height: 33px;
   padding: 7px 10px;
   font-size: 12px;
-  font-weight: 900;
+  font-weight: 600;
 }
 
 .blobio-hotkey-action.is-visible {
@@ -623,15 +623,15 @@ export const CHAT_SETTINGS_CSS = `
 }
 
 .blobio-hotkey-apply {
-  border-color: rgba(137, 255, 170, 0.92);
-  background: linear-gradient(135deg, rgba(13, 95, 41, 0.96), rgba(30, 157, 68, 0.82));
-  box-shadow: 0 0 11px rgba(79, 255, 130, 0.28);
+  border-color: var(--blobio-border-strong, #3f3f46);
+  background: rgba(12, 12, 15, 0.96);
+  box-shadow: none;
 }
 
 .blobio-hotkey-remove {
   border-color: rgba(255, 124, 124, 0.94);
   background: linear-gradient(135deg, rgba(112, 17, 17, 0.96), rgba(180, 43, 43, 0.84));
-  box-shadow: 0 0 11px rgba(255, 67, 67, 0.26);
+  box-shadow: none;
 }
 
 @keyframes blobio-hotkey-listening {
@@ -661,15 +661,15 @@ export const CHAT_SETTINGS_CSS = `
 }
 
 .blobio-chat-notification.is-success {
-  border-color: rgba(137, 255, 170, 0.94);
-  background: rgba(10, 91, 38, 0.94);
-  box-shadow: 0 0 14px rgba(79, 255, 130, 0.4);
+  border-color: var(--blobio-border-strong, #3f3f46);
+  background: rgba(12, 12, 15, 0.94);
+  box-shadow: none;
 }
 
 .blobio-chat-notification.is-error {
   border-color: rgba(255, 124, 124, 0.98);
   background: rgba(121, 13, 13, 0.96);
-  box-shadow: 0 0 14px rgba(255, 54, 54, 0.48);
+  box-shadow: none;
   animation: blobio-chat-error-flash 520ms ease-in-out 2;
 }
 
@@ -690,7 +690,7 @@ export const CHAT_SETTINGS_CSS = `
   overflow-x: hidden;
   overflow-y: auto;
   scrollbar-width: thin;
-  scrollbar-color: rgba(100, 232, 133, 0.9) rgba(0, 18, 10, 0.72);
+  scrollbar-color: var(--blobio-border-strong, #3f3f46) transparent;
 }
 
 .blobio-chat-settings-category::-webkit-scrollbar {
@@ -699,14 +699,14 @@ export const CHAT_SETTINGS_CSS = `
 
 .blobio-chat-settings-category::-webkit-scrollbar-track {
   border-radius: 8px;
-  background: rgba(0, 18, 10, 0.72);
+  background: rgba(12, 12, 15, 0.72);
 }
 
 .blobio-chat-settings-category::-webkit-scrollbar-thumb {
-  border: 1px solid rgba(200, 255, 214, 0.52);
+  border: 1px solid var(--blobio-border-strong, #3f3f46);
   border-radius: 8px;
-  background: linear-gradient(180deg, rgba(111, 244, 145, 0.95), rgba(42, 150, 78, 0.95));
-  box-shadow: 0 0 7px rgba(79, 255, 130, 0.42);
+  background: var(--blobio-primary, #fafafa);
+  box-shadow: none;
 }
 
 .blobio-chat-appearance-category,
@@ -741,7 +741,7 @@ export const CHAT_SETTINGS_CSS = `
   gap: 8px 10px;
   padding-top: 12px;
   margin-top: 12px;
-  border-top: 1px solid rgba(130, 255, 166, 0.24);
+  border-top: 1px solid var(--blobio-border-strong, #3f3f46);
 }
 
 .blobio-hud-section:first-child {
@@ -756,11 +756,11 @@ export const CHAT_SETTINGS_CSS = `
   align-items: center;
   gap: 9px;
   min-height: 22px;
-  color: #f4fff6;
+  color: var(--blobio-fg, #fafafa);
   font-size: 15px;
-  font-weight: 900;
+  font-weight: 600;
   text-align: center;
-  text-shadow: 0 0 7px rgba(255, 255, 255, 0.78), 0 0 14px rgba(77, 255, 126, 0.72);
+  
 }
 
 .blobio-hud-section-title::before,
@@ -768,7 +768,7 @@ export const CHAT_SETTINGS_CSS = `
   content: '';
   flex: 1 1 auto;
   height: 1px;
-  background: linear-gradient(90deg, transparent, rgba(141, 255, 173, 0.68), transparent);
+  background: var(--blobio-primary, #fafafa);
 }
 
 .blobio-hud-section .blobio-ui-setting-group + .blobio-ui-setting-group {
@@ -796,10 +796,10 @@ export const CHAT_SETTINGS_CSS = `
   gap: 3px;
   min-width: 0;
   padding: 3px;
-  border: 1px solid rgba(147, 255, 177, 0.56);
+  border: 1px solid var(--blobio-border-strong, #3f3f46);
   border-radius: 999px;
-  background: rgba(0, 18, 10, 0.82);
-  box-shadow: inset 0 0 9px rgba(79, 255, 130, 0.12), 0 0 9px rgba(79, 255, 130, 0.2);
+  background: rgba(12, 12, 15, 0.82);
+  box-shadow: none;
 }
 
 .blobio-hud-mode-choices[data-count="3"],
@@ -819,10 +819,10 @@ export const CHAT_SETTINGS_CSS = `
   border: 0;
   border-radius: 999px;
   background: transparent;
-  color: #c8f5d4;
+  color: var(--blobio-fg, #fafafa);
   font: inherit;
   font-size: 11px;
-  font-weight: 800;
+  font-weight: 600;
   line-height: 1.15;
   white-space: nowrap;
   cursor: pointer;
@@ -833,14 +833,14 @@ export const CHAT_SETTINGS_CSS = `
 }
 
 .blobio-hud-mode-choices button.is-selected {
-  background: linear-gradient(145deg, #baffca, #35c968);
-  color: #06331d;
-  box-shadow: 0 0 8px rgba(79, 255, 130, 0.42);
+  background: var(--blobio-primary, #fafafa);
+  color: var(--blobio-fg-muted, #a1a1aa);
+  box-shadow: none;
 }
 
 .blobio-hud-mode-choices button:hover:not(.is-selected),
 .blobio-hud-mode-choices button:focus-visible:not(.is-selected) {
-  background: rgba(100, 232, 133, 0.17);
+  background: rgba(250, 250, 250, 0.04);
   outline: none;
 }
 
@@ -866,7 +866,7 @@ export const CHAT_SETTINGS_CSS = `
 .blobio-ui-setting-group + .blobio-ui-setting-group {
   margin-top: 10px;
   padding-top: 10px;
-  border-top: 1px solid rgba(130, 255, 166, 0.2);
+  border-top: 1px solid var(--blobio-border-strong, #3f3f46);
 }
 
 .blobio-cell-pause-setting {
@@ -893,10 +893,10 @@ export const CHAT_SETTINGS_CSS = `
   width: 32px;
   height: 32px;
   overflow: hidden;
-  border: 1px solid rgba(170, 255, 192, 0.72);
+  border: 1px solid var(--blobio-border-strong, #3f3f46);
   border-radius: 50%;
   background: conic-gradient(red, yellow, lime, cyan, blue, magenta, red);
-  box-shadow: 0 0 10px rgba(79, 255, 130, 0.28);
+  box-shadow: none;
   cursor: pointer;
 }
 
@@ -920,11 +920,11 @@ export const CHAT_SETTINGS_CSS = `
 
 .blobio-ui-alpha-value {
   min-width: 44px;
-  color: #ecfff1;
+  color: var(--blobio-fg, #fafafa);
   font-size: 12px;
-  font-weight: 800;
+  font-weight: 600;
   text-align: center;
-  text-shadow: 0 0 8px rgba(77, 255, 126, 0.68);
+  
 }
 
 .blobio-ui-color-setting.is-disabled .blobio-ui-color-controls {
@@ -944,11 +944,11 @@ export const CHAT_SETTINGS_CSS = `
 }
 
 .blobio-animation-speed-value {
-  color: #ecfff1;
+  color: var(--blobio-fg, #fafafa);
   font-size: 12px;
-  font-weight: 800;
+  font-weight: 600;
   text-align: right;
-  text-shadow: 0 0 8px rgba(77, 255, 126, 0.68);
+  
   font-variant-numeric: tabular-nums;
 }
 
@@ -956,38 +956,38 @@ export const CHAT_SETTINGS_CSS = `
   grid-column: 1 / -1;
   justify-self: stretch;
   min-height: 28px;
-  border: 1px solid rgba(147, 255, 177, 0.58);
+  border: 1px solid var(--blobio-border-strong, #3f3f46);
   border-radius: 6px;
-  background: rgba(0, 22, 13, 0.84);
-  color: #ecfff1;
+  background: rgba(12, 12, 15, 0.84);
+  color: var(--blobio-fg, #fafafa);
   font: inherit;
   font-size: 12px;
-  font-weight: 900;
+  font-weight: 600;
   cursor: pointer;
-  outline: 1px solid rgba(176, 255, 198, 0.32);
+  outline: 1px solid var(--blobio-border-strong, #3f3f46);
   outline-offset: 2px;
-  box-shadow: inset 0 0 8px rgba(79, 255, 130, 0.12), 0 0 11px rgba(79, 255, 130, 0.34);
+  box-shadow: none;
 }
 
 .blobio-animation-speed-mode:hover,
 .blobio-animation-speed-mode:focus-visible {
-  border-color: rgba(196, 255, 211, 0.82);
-  background: rgba(5, 48, 25, 0.92);
-  outline-color: rgba(217, 255, 226, 0.72);
-  box-shadow: inset 0 0 9px rgba(79, 255, 130, 0.18), 0 0 15px rgba(79, 255, 130, 0.52);
+  border-color: var(--blobio-border-strong, #3f3f46);
+  background: rgba(12, 12, 15, 0.92);
+  outline-color: var(--blobio-border-strong, #3f3f46);
+  box-shadow: none;
 }
 
 .blobio-animation-speed-mode[data-mode="unsafe"] {
   border-color: rgba(255, 190, 113, 0.76);
   background: rgba(48, 26, 5, 0.88);
-  box-shadow: inset 0 0 8px rgba(255, 170, 67, 0.13), 0 0 9px rgba(255, 170, 67, 0.22);
+  box-shadow: none;
 }
 
 .blobio-animation-speed-range-label {
   grid-column: 1 / -1;
-  color: rgba(223, 255, 230, 0.82);
+  color: var(--blobio-fg, #fafafa);
   font-size: 11px;
-  font-weight: 800;
+  font-weight: 600;
   text-align: left;
   font-variant-numeric: tabular-nums;
 }
@@ -996,21 +996,21 @@ export const CHAT_SETTINGS_CSS = `
   grid-column: 1 / -1;
   justify-self: stretch;
   min-height: 30px;
-  border: 1px solid rgba(147, 255, 177, 0.52);
+  border: 1px solid var(--blobio-border-strong, #3f3f46);
   border-radius: 6px;
-  background: rgba(0, 18, 10, 0.78);
-  color: #dfffe6;
+  background: rgba(12, 12, 15, 0.78);
+  color: var(--blobio-fg, #fafafa);
   font: inherit;
   font-size: 12px;
-  font-weight: 800;
+  font-weight: 600;
   cursor: pointer;
-  box-shadow: inset 0 0 8px rgba(79, 255, 130, 0.12), 0 0 8px rgba(79, 255, 130, 0.18);
+  box-shadow: none;
 }
 
 .blobio-animation-speed-reset:hover,
 .blobio-animation-speed-reset:focus-visible {
-  border-color: rgba(196, 255, 211, 0.78);
-  background: rgba(5, 48, 25, 0.9);
+  border-color: var(--blobio-border-strong, #3f3f46);
+  background: rgba(12, 12, 15, 0.9);
 }
 
 .blobio-animation-speed-setting.is-disabled .blobio-animation-speed-controls {
@@ -1024,25 +1024,25 @@ export const CHAT_SETTINGS_CSS = `
 .blobio-hud-mode-button {
   width: 100%;
   min-height: 28px;
-  border: 1px solid rgba(147, 255, 177, 0.58);
+  border: 1px solid var(--blobio-border-strong, #3f3f46);
   border-radius: 6px;
-  background: rgba(0, 22, 13, 0.84);
-  color: #ecfff1;
+  background: rgba(12, 12, 15, 0.84);
+  color: var(--blobio-fg, #fafafa);
   font: inherit;
   font-size: 12px;
-  font-weight: 900;
+  font-weight: 600;
   cursor: pointer;
-  outline: 1px solid rgba(176, 255, 198, 0.32);
+  outline: 1px solid var(--blobio-border-strong, #3f3f46);
   outline-offset: 2px;
-  box-shadow: inset 0 0 8px rgba(79, 255, 130, 0.12), 0 0 11px rgba(79, 255, 130, 0.34);
+  box-shadow: none;
 }
 
 .blobio-hud-mode-button:hover,
 .blobio-hud-mode-button:focus-visible {
-  border-color: rgba(196, 255, 211, 0.82);
-  background: rgba(5, 48, 25, 0.92);
-  outline-color: rgba(217, 255, 226, 0.72);
-  box-shadow: inset 0 0 9px rgba(79, 255, 130, 0.18), 0 0 15px rgba(79, 255, 130, 0.52);
+  border-color: var(--blobio-border-strong, #3f3f46);
+  background: rgba(12, 12, 15, 0.92);
+  outline-color: var(--blobio-border-strong, #3f3f46);
+  box-shadow: none;
 }
 
 .blobio-hud-size-setting,
@@ -1067,39 +1067,39 @@ export const CHAT_SETTINGS_CSS = `
 
 .blobio-themed-range::-webkit-slider-runnable-track {
   height: 6px;
-  border: 1px solid rgba(147, 255, 177, 0.58);
+  border: 1px solid var(--blobio-border-strong, #3f3f46);
   border-radius: 999px;
-  background: linear-gradient(90deg, rgba(18, 94, 43, 0.92), rgba(78, 232, 116, 0.9));
-  box-shadow: inset 0 0 5px rgba(0, 0, 0, 0.58), 0 0 7px rgba(79, 255, 130, 0.24);
+  background: rgba(12, 12, 15, 0.92);
+  box-shadow: none;
 }
 
 .blobio-themed-range::-webkit-slider-thumb {
   width: 16px;
   height: 16px;
   margin-top: -6px;
-  border: 1px solid rgba(220, 255, 229, 0.95);
+  border: 1px solid var(--blobio-border-strong, #3f3f46);
   border-radius: 50%;
   appearance: none;
   -webkit-appearance: none;
-  background: linear-gradient(145deg, #baffca, #35c968);
-  box-shadow: 0 0 9px rgba(79, 255, 130, 0.72), inset 0 0 5px rgba(255, 255, 255, 0.42);
+  background: var(--blobio-primary, #fafafa);
+  box-shadow: none;
 }
 
 .blobio-themed-range::-moz-range-track {
   height: 6px;
-  border: 1px solid rgba(147, 255, 177, 0.58);
+  border: 1px solid var(--blobio-border-strong, #3f3f46);
   border-radius: 999px;
-  background: linear-gradient(90deg, rgba(18, 94, 43, 0.92), rgba(78, 232, 116, 0.9));
-  box-shadow: inset 0 0 5px rgba(0, 0, 0, 0.58), 0 0 7px rgba(79, 255, 130, 0.24);
+  background: rgba(12, 12, 15, 0.92);
+  box-shadow: none;
 }
 
 .blobio-themed-range::-moz-range-thumb {
   width: 16px;
   height: 16px;
-  border: 1px solid rgba(220, 255, 229, 0.95);
+  border: 1px solid var(--blobio-border-strong, #3f3f46);
   border-radius: 50%;
-  background: linear-gradient(145deg, #baffca, #35c968);
-  box-shadow: 0 0 9px rgba(79, 255, 130, 0.72), inset 0 0 5px rgba(255, 255, 255, 0.42);
+  background: var(--blobio-primary, #fafafa);
+  box-shadow: none;
 }
 
 .blobio-themed-range:disabled {
@@ -1147,7 +1147,7 @@ export const CHAT_SETTINGS_CSS = `
   grid-template-columns: auto minmax(0, 1fr) 42px;
   align-items: center;
   gap: 8px;
-  color: #ecfff1;
+  color: var(--blobio-fg, #fafafa);
   font-size: 12px;
   font-weight: 700;
 }
@@ -1416,15 +1416,15 @@ iframe.blobio-captcha-anchor-hidden,
   padding: 3px 4px;
   box-sizing: border-box;
   overflow: hidden;
-  border: 1px solid rgba(147, 255, 177, 0.58);
+  border: 1px solid var(--blobio-border-strong, #3f3f46);
   border-radius: 999px;
-  background: rgba(0, 18, 10, 0.82);
-  color: #c8f5d4;
+  background: rgba(12, 12, 15, 0.82);
+  color: var(--blobio-fg, #fafafa);
   font: inherit;
   font-size: 12px;
-  font-weight: 800;
+  font-weight: 600;
   cursor: pointer;
-  box-shadow: inset 0 0 9px rgba(79, 255, 130, 0.12), 0 0 9px rgba(79, 255, 130, 0.2);
+  box-shadow: none;
 }
 
 .blobio-chat-settings-root .blobio-plus-mode-button::before {
@@ -1435,8 +1435,8 @@ iframe.blobio-captcha-anchor-hidden,
   width: calc((100% - 8px) / 2);
   height: 22px;
   border-radius: 999px;
-  background: linear-gradient(145deg, #baffca, #35c968);
-  box-shadow: 0 0 9px rgba(79, 255, 130, 0.56);
+  background: var(--blobio-primary, #fafafa);
+  box-shadow: none;
   transition: transform 180ms ease;
 }
 
@@ -1453,7 +1453,7 @@ iframe.blobio-captcha-anchor-hidden,
 
 .blobio-chat-settings-root .blobio-plus-mode-button:not(.is-tasks) > span:first-child,
 .blobio-chat-settings-root .blobio-plus-mode-button.is-tasks > span:last-child {
-  color: #06331d;
+  color: var(--blobio-fg-muted, #a1a1aa);
 }
 
 .blobio-chat-settings-panel.is-tasks .blobio-plus-settings-list,
@@ -1464,7 +1464,7 @@ iframe.blobio-captcha-anchor-hidden,
 .blobio-chat-settings-panel.is-tasks .blobio-plus-tasks-view {
   display: grid;
   gap: 8px;
-  color: #eaffee;
+  color: var(--blobio-fg, #fafafa);
   font-size: 12px;
 }
 
@@ -1479,9 +1479,9 @@ iframe.blobio-captcha-anchor-hidden,
 }
 
 .blobio-plus-tasks-reset {
-  color: #c4ffdc;
+  color: var(--blobio-fg, #fafafa);
   font-size: 13px;
-  font-weight: 800;
+  font-weight: 600;
   text-align: center;
 }
 
@@ -1489,15 +1489,15 @@ iframe.blobio-captcha-anchor-hidden,
   display: grid;
   gap: 7px;
   padding: 9px;
-  border: 1px solid rgba(59, 194, 109, 0.62);
+  border: 1px solid var(--blobio-border, #27272a);
   border-radius: 7px;
-  background: linear-gradient(135deg, rgba(5, 75, 48, 0.87), rgba(0, 42, 29, 0.93));
-  box-shadow: inset 0 0 12px rgba(74, 220, 136, 0.07);
+  background: rgba(12, 12, 15, 0.93);
+  box-shadow: none;
 }
 
 .blobio-plus-task.is-complete {
-  border-color: rgba(102, 232, 145, 0.78);
-  background: linear-gradient(135deg, rgba(11, 103, 62, 0.92), rgba(0, 59, 39, 0.94));
+  border-color: var(--blobio-border-strong, #3f3f46);
+  background: rgba(12, 12, 15, 0.94);
 }
 
 .blobio-plus-task-top {
@@ -1520,7 +1520,7 @@ iframe.blobio-captcha-anchor-hidden,
   flex: none;
   color: #ffe38a;
   font-size: 14px;
-  font-weight: 800;
+  font-weight: 600;
 }
 
 .blobio-plus-task-reward img {
@@ -1533,20 +1533,20 @@ iframe.blobio-captcha-anchor-hidden,
   height: 6px;
   overflow: hidden;
   border-radius: 999px;
-  background: rgba(0, 20, 12, 0.8);
-  box-shadow: inset 0 0 0 1px rgba(101, 245, 143, 0.22);
+  background: rgba(12, 12, 15, 0.8);
+  box-shadow: none;
 }
 
 .blobio-plus-task-progress > span {
   display: block;
   height: 100%;
   border-radius: inherit;
-  background: linear-gradient(90deg, #55e88b, #9bffd0 55%, #5bffa3);
-  box-shadow: 0 0 8px rgba(91, 255, 163, 0.55);
+  background: var(--blobio-primary, #fafafa);
+  box-shadow: none;
 }
 
 .blobio-plus-task-count {
-  color: #c7f5d9;
+  color: var(--blobio-fg, #fafafa);
   font-size: 11px;
   text-align: right;
 }

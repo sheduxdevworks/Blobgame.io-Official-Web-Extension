@@ -419,8 +419,15 @@ ${s} .blobio-watermark-preview {
   font-weight: 500;
 }
 
-${s} .blobio-clan-text-main-row,
 ${s} .blobio-config-manager-main-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 34px;
+  align-items: center;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+${s} .blobio-clan-text-main-row {
   display: grid;
   grid-template-columns: auto minmax(0, 1fr) 34px;
   width: 100%;

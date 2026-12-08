@@ -92,6 +92,29 @@ ${h} #game-wrapper .custom-select:focus-within {
   outline-offset: 2px !important;
 }
 
+/* primary action */
+${h} .inputs-container a[href^="javascript"] {
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box !important;
+  border: 1px solid var(--blobio-primary) !important;
+  border-radius: var(--blobio-radius) !important;
+  background-color: var(--blobio-primary) !important;
+  background-image: none !important;
+  color: var(--blobio-primary-fg) !important;
+  font-family: var(--blobio-font) !important;
+  font-weight: 600 !important;
+  text-decoration: none !important;
+  text-shadow: none !important;
+  box-shadow: none !important;
+  transition: background-color 140ms var(--blobio-ease) !important;
+}
+
+${h} .inputs-container a[href^="javascript"]:hover {
+  background-color: #e4e4e7 !important;
+}
+
 ${h} #game-wrapper .custom-select-display,
 ${h} #game-wrapper .custom-select-option {
   color: var(--blobio-fg) !important;

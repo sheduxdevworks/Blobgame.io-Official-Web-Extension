@@ -18817,6 +18817,29 @@ ${h} #game-wrapper .custom-select:focus-within {
   outline-offset: 2px !important;
 }
 
+/* primary action */
+${h} .inputs-container a[href^="javascript"] {
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box !important;
+  border: 1px solid var(--blobio-primary) !important;
+  border-radius: var(--blobio-radius) !important;
+  background-color: var(--blobio-primary) !important;
+  background-image: none !important;
+  color: var(--blobio-primary-fg) !important;
+  font-family: var(--blobio-font) !important;
+  font-weight: 600 !important;
+  text-decoration: none !important;
+  text-shadow: none !important;
+  box-shadow: none !important;
+  transition: background-color 140ms var(--blobio-ease) !important;
+}
+
+${h} .inputs-container a[href^="javascript"]:hover {
+  background-color: #e4e4e7 !important;
+}
+
 ${h} #game-wrapper .custom-select-display,
 ${h} #game-wrapper .custom-select-option {
   color: var(--blobio-fg) !important;
@@ -19297,6 +19320,8 @@ ${h} .fleft.username .blobio-username-animated .blobio-username-letter {
 
 .blobio-update-items {
   margin: 0;
+  font-weight: 400;
+  text-align: left;
   padding-left: 15px;
   color: var(--blobio-fg);
   font-size: 12px;
@@ -19518,6 +19543,7 @@ ${TASK_COMPLETED_CSS}
 
 .blobio-tasks-empty {
   padding: 20px 8px;
+  font-weight: 400;
   color: var(--blobio-fg-muted);
   text-align: center;
 }
@@ -20866,8 +20892,15 @@ ${s} .blobio-watermark-preview {
   font-weight: 500;
 }
 
-${s} .blobio-clan-text-main-row,
 ${s} .blobio-config-manager-main-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 34px;
+  align-items: center;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+${s} .blobio-clan-text-main-row {
   display: grid;
   grid-template-columns: auto minmax(0, 1fr) 34px;
   width: 100%;

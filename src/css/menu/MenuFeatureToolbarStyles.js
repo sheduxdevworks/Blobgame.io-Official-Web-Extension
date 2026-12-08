@@ -262,6 +262,8 @@ export function buildMenuToolbarCss({ className, hiddenClass, toolbarClass }) {
 
 .blobio-update-items {
   margin: 0;
+  font-weight: 400;
+  text-align: left;
   padding-left: 15px;
   color: var(--blobio-fg);
   font-size: 12px;
@@ -483,6 +485,7 @@ ${TASK_COMPLETED_CSS}
 
 .blobio-tasks-empty {
   padding: 20px 8px;
+  font-weight: 400;
   color: var(--blobio-fg-muted);
   text-align: center;
 }
